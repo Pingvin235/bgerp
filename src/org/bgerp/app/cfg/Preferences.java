@@ -27,9 +27,6 @@ import ru.bgcrm.util.Utils;
 public class Preferences extends ConfigMap {
     private static final Log log = Log.getLog();
 
-    private static final String INSTRUCTION_DELIM = ":";
-    private static final String INSTRUCTION_INC = "inc";
-
     private static final Pattern VARIABLE_PATTERN = Pattern.compile("\\{@([\\w\\.:]+)\\}");
 
     /**
@@ -145,7 +142,7 @@ public class Preferences extends ConfigMap {
         if (line.startsWith("#"))
             return;
 
-        line = insertVariablesValues(line, data, validate);
+        line = insertVariables(line, data, validate);
 
         // end of multiline
         if (line.equals(context.endOfLine)) {
@@ -187,8 +184,15 @@ public class Preferences extends ConfigMap {
         }
     }
 
-    private String insertVariablesValues(String line, Map<String, String> data, boolean validate) throws BGMessageException {
+    private String insertVariables(String line, Map<String, String> data, boolean validate) throws BGMessageException {
+        final String delim = ":";
+        final String inc = "inc";
+
         StringBuffer result = null;
+
+        line = line
+            .replace(".+.", ".{@" + inc + delim + "cnt}.")
+            .replace(".-.", ".{@cnt}.");
 
         int pointer = 0;
 
@@ -203,9 +207,9 @@ public class Preferences extends ConfigMap {
             String variable = m.group(1);
 
             // instruction like @inc:
-            String[] tokens = variable.split(INSTRUCTION_DELIM);
+            String[] tokens = variable.split(delim);
             if (tokens.length == 2) {
-                if (INSTRUCTION_INC.equals(tokens[0])) {
+                if (inc.equals(tokens[0])) {
                     String val = data.get(tokens[1]);
                     if (val != null)
                         data.put(tokens[1], String.valueOf(Utils.parseInt(val) + 1));

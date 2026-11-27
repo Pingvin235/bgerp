@@ -1,0 +1,1 @@
+A: Plus-minus sequential configuration keys. https://bgerp.org/change/0/doc/kernel/iface.html#user-config-counter

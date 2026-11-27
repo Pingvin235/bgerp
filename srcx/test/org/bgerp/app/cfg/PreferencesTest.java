@@ -159,4 +159,33 @@ public class PreferencesTest {
         Assert.assertEquals(4320, config.getInt("close.before.minutes"));
         Assert.assertEquals(800, config.getInt("color.yellow.when.left.minutes"));
     }
+
+    @Test
+    public void testSequentialKeys() {
+        String data = """
+            prefix.+.key1=value11
+            prefix.-.key2=value12
+            prefix.+.key1=value21
+            prefix.-.key2=value22
+        """;
+
+        ConfigMap config = new Preferences(data);
+        Assert.assertEquals(2, config.getInt("cnt"));
+
+        var map = config.subIndexed("prefix.");
+
+        Assert.assertNull(map.get(0));
+
+        config = map.get(1);
+        Assert.assertNotNull(config);
+        Assert.assertEquals("value11", config.get("key1"));
+        Assert.assertEquals("value12", config.get("key2"));
+
+        config = map.get(2);
+        Assert.assertNotNull(config);
+        Assert.assertEquals("value21", config.get("key1"));
+        Assert.assertEquals("value22", config.get("key2"));
+
+        Assert.assertNull(map.get(3));
+    }
 }
