@@ -20,28 +20,30 @@ public class PreferencesTest {
 
     @Test
     public void testInit() {
-        String data = "var1=value1\n"
-                + "var1+=value2\n"
-                + "var2=value4\n"
-                + "var3=\n"
-                + "index=1\n"
-                + "object.{@index}.id=1\n"
-                + "object.{@index}.title=Title1\n"
-                + "object.{@inc:index}.id=2\n"
-                + "object.{@index}.title=Title2\n"
-                + "val=<<END\n"
-                + "line1\n"
-                + "line2\n"
-                + "END\n"
-                + "afterEnd=value8";
+        String data = """
+                var1=value1
+                var1+=value2
+                var2=value4
+                var3=
+                index=1
+                object.{@index}.id=1
+                object.{@index}.title=Title1
+                object.{@inc:index}.id=2
+                object.{@index}.title=Title2
+                val=<<END
+                line1
+                line2
+                END
+                afterEnd=value8\
+                """;
 
-        Preferences prefs = new Preferences(data);
-        assertEquals("value1value2", prefs.get("var1"));
-        assertEquals("", prefs.get("var3"));
-        assertEquals("1", prefs.get("object.1.id"));
-        assertEquals("Title1", prefs.get("object.1.title"));
-        assertEquals("2", prefs.get("object.2.id"));
-        assertEquals("line1\nline2\n", prefs.get("val"));
+        var config = new Preferences(data);
+        assertEquals("value1value2", config.get("var1"));
+        assertEquals("", config.get("var3"));
+        assertEquals("1", config.get("object.1.id"));
+        assertEquals("Title1", config.get("object.1.title"));
+        assertEquals("2", config.get("object.2.id"));
+        assertEquals("line1\nline2\n", config.get("val"));
     }
 
     @Test
@@ -49,18 +51,18 @@ public class PreferencesTest {
         String data = "CONST=const\n"
             + "key=value\n"
             + "key+=,{@CONST}";
-        Preferences prefs = new Preferences(data);
-        Assert.assertEquals("value,const", prefs.get("key"));
+        var config = new Preferences(data);
+        Assert.assertEquals("value,const", config.get("key"));
     }
 
     @Test
     public void testMultiline() {
-        Preferences prefs = new Preferences("var=<<END\n"
+        var config = new Preferences("var=<<END\n"
             + "line1  \n"
             + "\n"
             + "line2\n"
         + "END");
-        Assert.assertEquals("line1\n\nline2\n", prefs.get("var"));
+        Assert.assertEquals("line1\n\nline2\n", config.get("var"));
     }
 
     @Test
@@ -69,16 +71,16 @@ public class PreferencesTest {
             + "key+=,{@CONST}";
         String includeSecond = "key+=,2";
 
-        Preferences prefs = new Preferences("key+=,3", List.of(includeFirst, includeSecond), false);
-        Assert.assertEquals(Set.of(1, 2, 3), Utils.toIntegerSet(prefs.get("key")));
+        var config = new Preferences("key+=,3", List.of(includeFirst, includeSecond), false);
+        Assert.assertEquals(Set.of(1, 2, 3), Utils.toIntegerSet(config.get("key")));
     }
 
     @Test
     public void testOverwrite() throws Exception {
         String data = IOUtils.toString(this.getClass().getResourceAsStream("PreferencesTest.testOverwrite"), StandardCharsets.UTF_8);
 
-        Preferences prefs = new Preferences(data);
-        String value = prefs.get("rowConfig.1.expressionRow");
+        var config = new Preferences(data);
+        String value = config.get("rowConfig.1.expressionRow");
         Assert.assertNotNull(value);
         Assert.assertTrue(value.trim().startsWith("tr = \"<tr"));
         Assert.assertTrue(value.trim().endsWith("return tr;"));
@@ -86,15 +88,16 @@ public class PreferencesTest {
 
     @Test
     public void testProcessIncludes() throws Exception {
-        String dataInclude =
-                "LIB=<<END\n"
-                    + "a = 1;\n"
-                    + "return a + 1;\n"
-                + "END\n"
-                + "key1=val1\n"
-                + "key2={@key1}\n"
-                + "key5={@LIB}\n"
-                + "key.{@inc:cnt}=valFromInclude";
+        String dataInclude = """
+                LIB=<<END
+                    a = 1;
+                    return a + 1;
+                END
+                key1=val1
+                key2={@key1}
+                key5={@LIB}
+                key.{@inc:cnt}=valFromInclude\
+                """;
 
         String data =
                 "include.1=1\n"
