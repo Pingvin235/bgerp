@@ -46,13 +46,11 @@ public class ConfigAction extends BaseAction {
                 continue;
 
             Config parent = configMap.get(config.getParentId());
-            if (parent == null) {
-                log.warn("Not found parent config with ID: {}", config.getParentId());
-                continue;
+            // the null here can be in case of filtered resultList
+            if (parent != null) {
+                resultList.remove(config);
+                parent.addIncluded(config);
             }
-
-            resultList.remove(config);
-            parent.addIncluded(config);
         }
 
         return html(conSet, form, PATH_JSP + "/list.jsp");
