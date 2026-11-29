@@ -1,5 +1,5 @@
-filter.{@inc:cnt}.type=openClose
-filter.{@cnt}.defaultValue=open
+filter.+.type=openClose
+filter.-.defaultValue=open
 
 column.1.title=ID
 column.1.value=id

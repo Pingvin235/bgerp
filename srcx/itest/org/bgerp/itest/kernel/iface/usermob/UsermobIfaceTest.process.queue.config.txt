@@ -1,9 +1,9 @@
 showIn=usermob
 
-filter.{@inc:cnt}.type=openClose
-filter.{@cnt}.values=open
-filter.{@inc:cnt}.type=executors
-filter.{@cnt}.values=current
+filter.+.type=openClose
+filter.-.values=open
+filter.+.type=executors
+filter.-.values=current
 
 column.1.title=Address
 column.1.value=param:{@PROCESS_PARAM_ADDRESS_ID}

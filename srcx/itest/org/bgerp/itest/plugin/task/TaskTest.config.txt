@@ -1,7 +1,7 @@
 
-task:type.{@inc:cnt}.id=reminder
-task:type.{@cnt}.title=Deadline
-task:type.{@cnt}.doExpression=<<END
+task:type.+.id=reminder
+task:type.-.title=Deadline
+task:type.-.doExpression=<<END
     text =
         "Keep your attention to the process.<br></END>" +
         "Description:<br>" + process.getDescription();

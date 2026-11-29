@@ -1,9 +1,9 @@
-onProcessEvent.{@inc:cnt}.events=statusChanged:{@STATUS_PROGRESS_ID}
-onProcessEvent.{@cnt}.checkExpression=process.getDescription().contains("BLA")
-onProcessEvent.{@cnt}.checkErrorMessage=Process description must contain 'BLA'
-onProcessEvent.{@cnt}.doExpression=addExecutors({ctxUser.getId()})
+onProcessEvent.+.events=statusChanged:{@STATUS_PROGRESS_ID}
+onProcessEvent.-.checkExpression=process.getDescription().contains("BLA")
+onProcessEvent.-.checkErrorMessage=Process description must contain 'BLA'
+onProcessEvent.-.doExpression=addExecutors({ctxUser.getId()})
 # deprecated, implement method in ProcessChangeExpressionObject
-onProcessEvent.{@cnt}.commands=open
+onProcessEvent.-.commands=open
 
-onProcessEvent.{@inc:cnt}.events=statusChanging:{@STATUS_DONE_ID}
-onProcessEvent.{@cnt}.class=org.bgerp.plugin.custom.demo.event.listener.ProcessDefaultChangeListener
+onProcessEvent.+.events=statusChanging:{@STATUS_DONE_ID}
+onProcessEvent.-.class=org.bgerp.plugin.custom.demo.event.listener.ProcessDefaultChangeListener

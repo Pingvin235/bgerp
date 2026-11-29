@@ -1,4 +1,4 @@
-process.link.category.{@inc:cnt}.title=Link (Child) Made Processes
-process.link.category.{@cnt}.link=1
-process.link.category.{@cnt}.link.type=processMade
-process.link.category.{@cnt}.process.types={@PROCESS_TYPE_ID}
+process.link.category.+.title=Link (Child) Made Processes
+process.link.category.-.link=1
+process.link.category.-.link.type=processMade
+process.link.category.-.process.types={@PROCESS_TYPE_ID}

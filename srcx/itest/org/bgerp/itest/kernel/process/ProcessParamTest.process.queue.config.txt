@@ -1,19 +1,19 @@
-filter.{@inc:cnt}.type=param:{@PARAM_ADDRESS_ID}
-#filter.{@cnt}.title=Param type 'address'
-filter.{@inc:cnt}.type=param:{@PARAM_BLOB_ID}
-#filter.{@cnt}.title=Param type 'blob'
-filter.{@inc:cnt}.type=param:{@PARAM_DATE_ID}
-#filter.{@cnt}.title=Param type 'date'
-filter.{@inc:cnt}.type=param:{@PARAM_DATETIME_ID}
-#filter.{@cnt}.title=Param type 'datetime'
-filter.{@inc:cnt}.type=param:{@PARAM_LIST_ID}
-#filter.{@cnt}.title=Param type 'list'
-filter.{@inc:cnt}.type=param:{@PARAM_LISTCOUNT_ID}
-#filter.{@cnt}.title=Param type 'listcount'
-filter.{@inc:cnt}.type=param:{@PARAM_MONEY_ID}
-#filter.{@cnt}.title=Param type 'money'
-filter.{@inc:cnt}.type=param:{@PARAM_TEXT_ID}
-#filter.{@cnt}.title=Param type 'text'
+filter.+.type=param:{@PARAM_ADDRESS_ID}
+#filter.-.title=Param type 'address'
+filter.+.type=param:{@PARAM_BLOB_ID}
+#filter.-.title=Param type 'blob'
+filter.+.type=param:{@PARAM_DATE_ID}
+#filter.-.title=Param type 'date'
+filter.+.type=param:{@PARAM_DATETIME_ID}
+#filter.-.title=Param type 'datetime'
+filter.+.type=param:{@PARAM_LIST_ID}
+#filter.-.title=Param type 'list'
+filter.+.type=param:{@PARAM_LISTCOUNT_ID}
+#filter.-.title=Param type 'listcount'
+filter.+.type=param:{@PARAM_MONEY_ID}
+#filter.-.title=Param type 'money'
+filter.+.type=param:{@PARAM_TEXT_ID}
+#filter.-.title=Param type 'text'
 
 column.1.title=ID
 column.1.value=id
@@ -47,14 +47,14 @@ column.27.title=Param type 'treecount'
 column.27.value=param:{@PARAM_TREECOUNT_ID}
 
 # processors
-processor.{@inc:cnt}.title=Set param type 'list'
-processor.{@cnt}.class=DefaultMarkedProcessor
-processor.{@cnt}.commands=setParam:{@PARAM_LIST_ID}
+processor.+.title=Set param type 'list'
+processor.-.class=DefaultMarkedProcessor
+processor.-.commands=setParam:{@PARAM_LIST_ID}
 
-processor.{@inc:cnt}.title=Set param type 'date'
-processor.{@cnt}.class=DefaultMarkedProcessor
-processor.{@cnt}.commands=setParam:{@PARAM_DATE_ID}
+processor.+.title=Set param type 'date'
+processor.-.class=DefaultMarkedProcessor
+processor.-.commands=setParam:{@PARAM_DATE_ID}
 
-processor.{@inc:cnt}.title=Set param type 'datetime'
-processor.{@cnt}.class=DefaultMarkedProcessor
-processor.{@cnt}.commands=setParam:{@PARAM_DATETIME_ID}
+processor.+.title=Set param type 'datetime'
+processor.-.class=DefaultMarkedProcessor
+processor.-.commands=setParam:{@PARAM_DATETIME_ID}

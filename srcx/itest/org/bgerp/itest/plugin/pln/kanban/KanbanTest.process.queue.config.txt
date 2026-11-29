@@ -1,6 +1,6 @@
-filter.{@inc:cnt}.type=openClose
-filter.{@cnt}.defaultValue=open
-filter.{@inc:cnt}.type=status
+filter.+.type=openClose
+filter.-.defaultValue=open
+filter.+.type=status
 
 column.1.title=ID
 column.1.value=id

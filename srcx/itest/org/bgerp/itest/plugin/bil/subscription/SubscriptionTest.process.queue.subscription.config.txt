@@ -1,6 +1,6 @@
-filter.{@inc:cnt}.type=openClose
-filter.{@cnt}.defaultValue=open
-filter.{@inc:cnt}.type=param:{@PARAM_SUBSCRIPTION_ID}
+filter.+.type=openClose
+filter.-.defaultValue=open
+filter.+.type=param:{@PARAM_SUBSCRIPTION_ID}
 
 column.1.title=ID
 column.1.value=id

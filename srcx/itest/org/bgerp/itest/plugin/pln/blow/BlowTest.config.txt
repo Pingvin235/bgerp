@@ -28,12 +28,12 @@ END
 
 blow:board.1.openUrl=bgerp
 
-blow:board.1.filter.{@inc:cnt}.expression=<<END
+blow:board.1.filter.+.expression=<<END
      return "All: <b>[" + items.size() + "]</b>";
 END
 
-blow:board.1.filter.{@inc:cnt}.color=#31bc79
-blow:board.1.filter.{@cnt}.expression=<<END
+blow:board.1.filter.+.color=#31bc79
+blow:board.1.filter.-.expression=<<END
      count = 0;
      for (item : items) {
           if (item.getProcess().getStatusId() =~ [{@PROCESS_STATUS_PROGRESS_ID}]) {
@@ -44,8 +44,8 @@ blow:board.1.filter.{@cnt}.expression=<<END
     return "Progress: <b>[" + count + "]</b>";
 END
 
-blow:board.1.filter.{@inc:cnt}.color=#67c7db
-blow:board.1.filter.{@cnt}.expression=<<END
+blow:board.1.filter.+.color=#67c7db
+blow:board.1.filter.-.expression=<<END
      count = 0;
      for (item : items) {
           if (item.getProcess().getStatusId() =~ [{@PROCESS_STATUS_WAIT_ID}]) {

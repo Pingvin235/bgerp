@@ -30,9 +30,9 @@ messageType.50.saver.paramId={@PARAM_CUSTOMER_PHONE_ID}
 
 # ID from 200 to 249 reserved for plugin BGBilling
 
-message.template.{@inc:cnt}.title=Greetings from BGERP
-message.template.{@cnt}.subject=Hello from BGERP
-message.template.{@cnt}.text=<<END
+message.template.+.title=Greetings from BGERP
+message.template.-.subject=Hello from BGERP
+message.template.-.text=<<END
 Dear Friend,
 
 the Team BGERP wishes you all the best!

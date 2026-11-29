@@ -1,24 +1,24 @@
-process.link.category.{@inc:cnt}.title=Linked (Parent) Made Processes
-process.link.category.{@cnt}.link=0
-process.link.category.{@cnt}.link.type=processMade
-process.link.category.{@cnt}.process.types={@LINKED_MADE_PROCESS_TYPE_ID}
-process.link.category.{@cnt}.add=0
+process.link.category.+.title=Linked (Parent) Made Processes
+process.link.category.-.link=0
+process.link.category.-.link.type=processMade
+process.link.category.-.process.types={@LINKED_MADE_PROCESS_TYPE_ID}
+process.link.category.-.add=0
 
-process.link.category.{@inc:cnt}.title=Link (Child) Depend Processes
-process.link.category.{@cnt}.link=1
-process.link.category.{@cnt}.link.type=processDepend
-process.link.category.{@cnt}.process.types={@LINK_DEPEND_PROCESS_TYPE_ID}
-process.link.category.{@cnt}.add=1
-process.link.category.{@cnt}.add.process.statuses={@LINK_DEPEND_PROCESS_STATUS_ID}
+process.link.category.+.title=Link (Child) Depend Processes
+process.link.category.-.link=1
+process.link.category.-.link.type=processDepend
+process.link.category.-.process.types={@LINK_DEPEND_PROCESS_TYPE_ID}
+process.link.category.-.add=1
+process.link.category.-.add.process.statuses={@LINK_DEPEND_PROCESS_STATUS_ID}
 
-processCreateLink.{@inc:cnt}.title=Create and Link Depended Process
-processCreateLink.{@cnt}.processTypeId={@LINK_DEPEND_PROCESS_TYPE_ID}
-processCreateLink.{@cnt}.linkType=processDepend
-processCreateLink.{@cnt}.copyParams=*
-processCreateLink.{@cnt}.copyLinks=1
+processCreateLink.+.title=Create and Link Depended Process
+processCreateLink.-.processTypeId={@LINK_DEPEND_PROCESS_TYPE_ID}
+processCreateLink.-.linkType=processDepend
+processCreateLink.-.copyParams=*
+processCreateLink.-.copyLinks=1
 
-processCreateLink.{@inc:cnt}.title=Create and Link Disabled Item Must be Strikethrough
-processCreateLink.{@cnt}.processTypeId={@LINK_DEPEND_PROCESS_TYPE_ID}
-processCreateLink.{@cnt}.linkType=processDepend
-processCreateLink.{@cnt}.checkExpression=return false;
-processCreateLink.{@cnt}.checkErrorMessage=The item is disabled
+processCreateLink.+.title=Create and Link Disabled Item Must be Strikethrough
+processCreateLink.-.processTypeId={@LINK_DEPEND_PROCESS_TYPE_ID}
+processCreateLink.-.linkType=processDepend
+processCreateLink.-.checkExpression=return false;
+processCreateLink.-.checkErrorMessage=The item is disabled

@@ -1,2 +1,2 @@
-processCard.{@inc:cnt}.mode=card
-processCard.{@cnt}.components=description,params,links,header,executors
+processCard.+.mode=card
+processCard.-.components=description,params,links,header,executors

@@ -1,14 +1,14 @@
-wizard.createStep.{@inc:cnt}.class=FillParamsStep
-wizard.createStep.{@cnt}.title=Parameters
-wizard.createStep.{@cnt}.parameterIds={@PARAM_ADDRESS_ID},{@PARAM_LIST_ID}
+wizard.createStep.+.class=FillParamsStep
+wizard.createStep.-.title=Parameters
+wizard.createStep.-.parameterIds={@PARAM_ADDRESS_ID},{@PARAM_LIST_ID}
 
-wizard.createStep.{@inc:cnt}.class=AddressInfoStep
-wizard.createStep.{@cnt}.title=Address Info
-wizard.createStep.{@cnt}.addressParamId={@PARAM_ADDRESS_ID}
+wizard.createStep.+.class=AddressInfoStep
+wizard.createStep.-.title=Address Info
+wizard.createStep.-.addressParamId={@PARAM_ADDRESS_ID}
 
-wizard.createStep.{@inc:cnt}.class=JexlStep
-wizard.createStep.{@cnt}.title=Information
-wizard.createStep.{@cnt}.doExpression=<<END
+wizard.createStep.+.class=JexlStep
+wizard.createStep.-.title=Information
+wizard.createStep.-.doExpression=<<END
     message = "";
 
     message += "List value: <b>" + pp.val({@PARAM_LIST_ID}) + "</b><br/>";
@@ -17,11 +17,11 @@ wizard.createStep.{@cnt}.doExpression=<<END
     return {"filled": true, "message": message};
 END
 
-wizard.createStep.{@inc:cnt}.class=SetDescriptionStep
+wizard.createStep.+.class=SetDescriptionStep
 
-wizard.createStep.{@inc:cnt}.class=SetExecutorsStep
-wizard.createStep.{@cnt}.title=Executors
+wizard.createStep.+.class=SetExecutorsStep
+wizard.createStep.-.title=Executors
 
-wizard.createStep.{@inc:cnt}.class=SetStatusStep
-wizard.createStep.{@cnt}.okClose=1
-wizard.createStep.{@cnt}.title=Status
+wizard.createStep.+.class=SetStatusStep
+wizard.createStep.-.okClose=1
+wizard.createStep.-.title=Status

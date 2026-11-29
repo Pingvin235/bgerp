@@ -1,5 +1,5 @@
 
-report:report.{@inc:cnt}.title=Example JSP Report
-report:report.{@cnt}.jspFile=/WEB-INF/plugin/report/example.jsp
-report:report.{@inc:cnt}.title=Пример JSP Отчёта BGBilling
-report:report.{@cnt}.jspFile=/WEB-INF/plugin/report/example_bgbilling.jsp
+report:report.+.title=Example JSP Report
+report:report.-.jspFile=/WEB-INF/plugin/report/example.jsp
+report:report.+.title=Пример JSP Отчёта BGBilling
+report:report.-.jspFile=/WEB-INF/plugin/report/example_bgbilling.jsp

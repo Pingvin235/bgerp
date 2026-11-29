@@ -35,29 +35,29 @@ checkColumn=1
 media.print.columns=1,17,4,11,19
 
 # fine print configuration
-media.print.{@inc:cnt}.title=Print Special
+media.print.+.title=Print Special
 # column width proportion mapping
-media.print.{@cnt}.columns=1:2;4:10;9:4
-media.print.{@cnt}.orientation=portrait
+media.print.-.columns=1:2;4:10;9:4
+media.print.-.orientation=portrait
 
 # export to Excel
 media.xls.columns=1,17,4,11,19
 
-filter.{@inc:cnt}.type=openClose
-filter.{@cnt}.defaultValue=open
-filter.{@inc:cnt}.type=status
-filter.{@inc:cnt}.type=groups
-filter.{@inc:cnt}.title=Executors
-filter.{@cnt}.type=executors
-filter.{@inc:cnt}.type=code
-filter.{@inc:cnt}.type=create_date
-filter.{@inc:cnt}.type=close_date
-filter.{@inc:cnt}.type=status_date
-filter.{@inc:cnt}.type=linkedCustomer:title
-filter.{@inc:cnt}.type=description
-filter.{@inc:cnt}.type=create_user
-filter.{@inc:cnt}.type=close_user
-filter.{@inc:cnt}.type=type
+filter.+.type=openClose
+filter.-.defaultValue=open
+filter.+.type=status
+filter.+.type=groups
+filter.+.title=Executors
+filter.-.type=executors
+filter.+.type=code
+filter.+.type=create_date
+filter.+.type=close_date
+filter.+.type=status_date
+filter.+.type=linkedCustomer:title
+filter.+.type=description
+filter.+.type=create_user
+filter.+.type=close_user
+filter.+.type=type
 
 sort.mode.1.columnId=4
 sort.mode.1.title=Description
@@ -73,21 +73,21 @@ sort.combo.1.default=3
 sort.combo.2.default=2
 
 # processors
-processor.{@inc:cnt}.title=Set Status (DefaultMarkedProcessor)
-processor.{@cnt}.class=DefaultMarkedProcessor
-processor.{@cnt}.commands=setStatus:{@STATUS_OPEN_ID},{@STATUS_PROGRESS_ID},{@STATUS_WAIT_ID}
+processor.+.title=Set Status (DefaultMarkedProcessor)
+processor.-.class=DefaultMarkedProcessor
+processor.-.commands=setStatus:{@STATUS_OPEN_ID},{@STATUS_PROGRESS_ID},{@STATUS_WAIT_ID}
 
-processor.{@inc:cnt}.title=Delete Processes (DefaultMarkedProcessor)
-processor.{@cnt}.class=DefaultMarkedProcessor
-processor.{@cnt}.doExpression=delete()
+processor.+.title=Delete Processes (DefaultMarkedProcessor)
+processor.-.class=DefaultMarkedProcessor
+processor.-.doExpression=delete()
 
-processor.{@inc:cnt}.title=Print Report (DefaultMarkedProcessor)
-processor.{@cnt}.class=DefaultMarkedProcessor
+processor.+.title=Print Report (DefaultMarkedProcessor)
+processor.-.class=DefaultMarkedProcessor
 # ID 100 comes from configuration of plugin Document
-processor.{@cnt}.commands=print:100
+processor.-.commands=print:100
 
-processor.{@inc:cnt}.title=Description Prefix (DemoProcessor)
-processor.{@cnt}.class=DemoProcessor
+processor.+.title=Description Prefix (DemoProcessor)
+processor.-.class=DemoProcessor
 
 # TODO: Move to OpenIfaceTest everything below
 
