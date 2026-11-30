@@ -25,7 +25,7 @@
 
 				<div id="${configDialogId}" title="${node.title}" style="display:none; overflow:auto;">
 					${node.description}
-					<textarea id="${textareaId}" class="mt1 mb1 w100p" style="height:200px;">${permConf.getDataString().trim()}</textarea>
+					<textarea id="${textareaId}" class="mt1 mb1 w100p" rows="12" spellcheck="false">${permConf.getDataString().trim()}</textarea>
 					<br/>
 					<button class="btn-white" onclick="
 						$('#${configParamId}').val('${node.action}' + '#' + $('#${textareaId}').val());
