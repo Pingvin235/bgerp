@@ -1,12 +1,14 @@
 package org.bgerp.action.base;
 
 import org.bgerp.model.base.iface.Title;
+import org.bgerp.util.Dynamic;
 
 /**
  * Action with localized title
  *
  * @author Shamil Vakhitov
  */
+@Dynamic
 public class TitledAction implements Title {
     private final Class<? extends BaseAction> actionClass;
     private final Title titled;
@@ -24,11 +26,11 @@ public class TitledAction implements Title {
     }
 
     /**
-     * @return action class and method, separated by semicolon.
-     * 'null' - for unspecified method. The same format, as used in action.xml files.
+     * @return {@code <ACTION_PATH>:null, <ACTION_CLASS>:null} action new and old identifiers.
+     * The same format, as used in {@code action.xml} files.
      */
     public String getAction() {
-        return Actions.getByClass(actionClass).getId() + ":null";
+        return Actions.getByClass(actionClass).getId() + ":null, " + actionClass.getName() + ":null";
     }
 
     /**
