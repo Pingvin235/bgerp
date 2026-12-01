@@ -46,7 +46,6 @@ import com.fasterxml.jackson.databind.ObjectMapper;
 import com.fasterxml.jackson.databind.node.ObjectNode;
 import com.fasterxml.jackson.databind.util.StdDateFormat;
 
-import ru.bgcrm.model.user.User;
 import ru.bgcrm.plugin.bgbilling.proto.dao.PluginDAO;
 import ru.bgcrm.plugin.bgbilling.proto.model.BGServerFile;
 import ru.bgcrm.plugin.bgbilling.transfer.BillingUserAccount;
