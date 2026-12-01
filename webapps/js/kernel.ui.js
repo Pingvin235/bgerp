@@ -366,7 +366,7 @@ $$.ui = new function () {
 	/**
 	 * Code mirror highlight for textarea
 	 * @param {*} id textarea CSS ID
-	 * @param {*} mode optional mode, if not defined when used 'properties'
+	 * @param {*} mode optional mode, if not defined when used 'bgerp'
 	 */
 	const codeMirror = (id, mode) => {
 		const ta = document.getElementById(id);
@@ -375,7 +375,7 @@ $$.ui = new function () {
 		const taHeight = $ta.height();
 
 		const editor = CodeMirror.fromTextArea(ta, {
-			mode: mode ? mode : "properties",
+			mode: mode ? mode : "bgerp",
 			lineNumbers: true,
 			styleActiveLine: true,
 			matchBrackets: true

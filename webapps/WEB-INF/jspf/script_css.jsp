@@ -86,7 +86,7 @@
 <link type="text/css" href="/lib/codemirror-5.65.21/lib/codemirror.css" rel ="stylesheet">
 <link type="text/css" href="/lib/codemirror-5.65.21/bgerp.css" rel ="stylesheet">
 <script src="/lib/codemirror-5.65.21/lib/codemirror.js"></script>
-<script src="/lib/codemirror-5.65.21/mode/properties/properties.js"></script>
+<script src="/lib/codemirror-5.65.21/mode/bgerp/bgerp.js"></script>
 <script src="/lib/codemirror-5.65.21/mode/sql/sql.js"></script>
 <script src="/lib/codemirror-5.65.21/addon/selection/active-line.js"></script>
 <script src="/lib/codemirror-5.65.21/addon/selection/selection-pointer.js"></script>
