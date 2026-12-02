@@ -21,17 +21,18 @@
 
 				<input id="${configParamId}" name="permConfig" type="hidden" value="${node.action}#${permConf.getDataString()}"/>
 
-				<span id="${linkId}" onclick="$('#${configDialogId}').dialog();" style="cursor:pointer;">[${permConf.getDataString().trim()}]</span>
+				<span id="${linkId}" onclick="$('#${configDialogId}').dialog(); $$.ui.codeMirror('${textareaId}');" style="cursor:pointer;">[${permConf.getDataString().trim()}]</span>
 
 				<div id="${configDialogId}" title="${node.title}" style="display:none; overflow:auto;">
-					${node.description}
-					<textarea id="${textareaId}" class="mt1 mb1 w100p" rows="12" spellcheck="false">${permConf.getDataString().trim()}</textarea>
-					<br/>
-					<button class="btn-white" onclick="
-						$('#${configParamId}').val('${node.action}' + '#' + $('#${textareaId}').val());
-						$('#${linkId}').html( '[' + $('#${textareaId}').val() + ']');
-						$('#${configDialogId}').dialog('close');">OK</button>
-					<button class="btn-white ml1" onclick="$('#${configDialogId}').dialog('close');">${l.l("Cancel")}</button>
+					<div class="pb1">${node.description}</div>
+					<textarea id="${textareaId}" class="w100p" rows="12" spellcheck="false">${permConf.getDataString().trim()}</textarea>
+					<div class="pt1">
+						<button class="btn-white" onclick="
+							$('#${configParamId}').val('${node.action}' + '#' + $('#${textareaId}').val());
+							$('#${linkId}').html('[' + $('#${textareaId}').val() + ']');
+							$('#${configDialogId}').dialog('close');">OK</button>
+						<button class="btn-white ml1" onclick="$('#${configDialogId}').dialog('close');">${l.l("Cancel")}</button>
+					</div>
 				</div>
 			</u:sc>
 		</c:if>

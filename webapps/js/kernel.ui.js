@@ -370,6 +370,10 @@ $$.ui = new function () {
 	 */
 	const codeMirror = (id, mode) => {
 		const ta = document.getElementById(id);
+		if (!ta.checkVisibility()) {
+			return;
+		}
+
 		const $ta = $(ta);
 
 		const taHeight = $ta.height();
