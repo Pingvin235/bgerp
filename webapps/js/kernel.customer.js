@@ -49,11 +49,11 @@ $$.customer = new function() {
 }
 
 function buildOpenedCustomerList($selector, currentCustomer) {
-	var $ul = $selector.find('ul.drop');
+	const $ul = $selector.find('ul.drop');
 
 	$ul.html("");
 
-	var options;
+	let options;
 
 	if (currentCustomer && currentCustomer.id > 0) {
 		options = "<li value='-1'>----</li>";
@@ -66,8 +66,8 @@ function buildOpenedCustomerList($selector, currentCustomer) {
 		$selector.find('input[type=hidden]').attr("value", 0);
 	}
 
-	var openedCustomers = openedObjectList({ "typesInclude": ["customer"] });
-	for (var c in openedCustomers) {
+	const openedCustomers = openedObjectList({ "typesInclude": ["customer"] });
+	for (const c in openedCustomers) {
 		if (currentCustomer == undefined || openedCustomers[c].id != currentCustomer.id) {
 			options += "<li value='" + openedCustomers[c].id + "'>" + openedCustomers[c].title + "</li>";
 		}

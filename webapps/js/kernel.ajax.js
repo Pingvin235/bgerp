@@ -397,7 +397,7 @@ $$.ajax = new function () {
 	}
 
 	const processClientEvents = function (data) {
-		for (var i = 0; i < data.eventList.length; i++) {
+		for (let i = 0; i < data.eventList.length; i++) {
 			if (data.eventList[i] != null) {
 				$$.event.process(data.eventList[i]);
 			}
@@ -432,13 +432,13 @@ $$.ajax = new function () {
 			forms = [forms];
 		}
 
-		var commonUrl = "";
+		let commonUrl = "";
 
-		for (var k = 0; k < forms.length; k++) {
-			var form = forms[k];
+		for (let k = 0; k < forms.length; k++) {
+			const form = forms[k];
 
-			var param = $(form).attr('action');
-			var params = $(form).serializeAnything(excludeParams);
+			let param = $(form).attr('action');
+			const params = $(form).serializeAnything(excludeParams);
 			if (params.length > 0) {
 				if (commonUrl.indexOf('?') > 0 || param.indexOf('?') > 0) {
 					param += "&" + params;
@@ -448,8 +448,8 @@ $$.ajax = new function () {
 			}
 
 			// удаление параметров page
-			for (var i = 0; i < form.length; i++) {
-				var el = form.elements[i];
+			for (let i = 0; i < form.length; i++) {
+				const el = form.elements[i];
 				if (el.name == 'page.pageIndex') {
 					el.value = 1;
 				} else if (el.name.indexOf("page.") == 0) {

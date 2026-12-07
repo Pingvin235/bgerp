@@ -177,7 +177,7 @@ $$.ui = new function () {
 
 		const dateFrom = $dateFromHidden.val();
 		if (dateFrom) {
-			var parts = dateFrom.split('.');
+			const parts = dateFrom.split('.');
 			date = new Date(parts[2], parts[1] - 1, parts[0]);
 		}
 
@@ -420,7 +420,7 @@ $$.ui = new function () {
 
 				if (!$ftr.attr(attrBgColorOrig)) {
 					$ftr.attr(attrBgColorOrig, bgcolor);
-					for (var i = 0; i < rows; i++) {
+					for (let i = 0; i < rows; i++) {
 						$ftr.addClass(classHl);
 						$ftr = $ftr.next();
 					}
@@ -432,7 +432,7 @@ $$.ui = new function () {
 
 				const bgcolorOrig = $ftr.attr(attrBgColorOrig);
 				if (bgcolorOrig) {
-					for (var i = 0; i < rows; i++) {
+					for (let i = 0; i < rows; i++) {
 						$ftr.removeClass(classHl);
 						$ftr.removeAttr(attrBgColorOrig);
 						$ftr = $ftr.next();
@@ -482,7 +482,7 @@ function tableRowHl($table, rows) {
 }
 
 function optionTag(id, title, selected) {
-	var tag = "<option value='" + id + "'";
+	let tag = "<option value='" + id + "'";
 	if (selected) {
 		tag += " selected='1'";
 	}
@@ -500,7 +500,7 @@ function normalizeDivHeight(uiid) {
 }
 
 function moveBeforePrevVisible(element) {
-	var temp_pointer = $(element);
+	let temp_pointer = $(element);
 	do {
 		temp_pointer = temp_pointer.prev();
 	} while (temp_pointer.is(':hidden') || temp_pointer.is('table'));
@@ -508,7 +508,7 @@ function moveBeforePrevVisible(element) {
 }
 
 function moveAfterNextVisible(element) {
-	var temp_pointer = $(element);
+	let temp_pointer = $(element);
 	do {
 		temp_pointer = temp_pointer.next();
 	} while (temp_pointer.is(':hidden') || temp_pointer.is('table'));

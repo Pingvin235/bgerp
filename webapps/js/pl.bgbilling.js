@@ -182,14 +182,14 @@ function bgbilling_typeListNodeSelected($selectedElement,value)
 
 function bgbilling_updateRegisterList( billingId )
 {
-	var select = $('select[name=selectedRegisterId]:visible');
+	const select = $('select[name=selectedRegisterId]:visible');
 
 	const url = "/user/plugin/bgbilling/proto/cashcheck.do?" + $$.ajax.requestParamsToUrl({"method": "registratorList", "billingId": billingId});
 
 	$$.ajax.post(url).done((ajaxResponse) => {
 		select.children().remove();
-		var registratorList = ajaxResponse.data.registratorList;
-		for(var i=0; i<registratorList.length ; i++)
+		const registratorList = ajaxResponse.data.registratorList;
+		for(let i=0; i<registratorList.length ; i++)
 		{
 			select.append("<option value="+ registratorList[i].id +">" + registratorList[i].title + "</option>");
 		}

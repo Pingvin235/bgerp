@@ -121,11 +121,11 @@ function processQueueChanged(savedSetId) {
 
 function processQueueMarkFilledFilters($form) {
 	$$.ui.comboInputs($form.find('.filtersSelect')).each( function() {
-		var id = $(this).attr('id');
-		var $filterItem = $('#' + id + '.filter-item');
+		const id = $(this).attr('id');
+		const $filterItem = $('#' + id + '.filter-item');
 
 		// отметка жирным заполненных фильтров
-		var $span = $(this).parent().find("span");
+		const $span = $(this).parent().find("span");
 		$span.css("font-weight", "");
 
 		if ($filterItem.find('input[type=text]').val() ||
@@ -143,7 +143,7 @@ function processQueueFilterSetSelect(queueId) {
 
 function addToPanelScript(id, title, isNew)
 {
-	var checkedQueue = $('#processQueueSelect').find('input[type=hidden]').val();
+	const checkedQueue = $('#processQueueSelect').find('input[type=hidden]').val();
 
 	if ( isNew )
 	{
@@ -262,7 +262,7 @@ function showCommonFiltersMenu()
 
 function getCheckedProcessIds()
 {
-	var processIds='';
+	let processIds='';
 
 	$( '#processQueueData input[name=processId]:checked' ).each(function()
 	{
@@ -280,7 +280,7 @@ function moveFilterToRare( container, filterButtonId, firstLoad )
 		firstLoad = false;
 	}
 
-	var filterButton = $("div[id="+filterButtonId+"][draggable=true]");
+	const filterButton = $("div[id="+filterButtonId+"][draggable=true]");
 
 	if ( $(filterButton).attr("class") == "btn-blue" )
 	{
@@ -306,16 +306,16 @@ function moveFilterToRare( container, filterButtonId, firstLoad )
 
 function moveFilterToMain( container, filterButtonId, e )
 {
-	var xPosition = e.originalEvent.clientX;
+	const xPosition = e.originalEvent.clientX;
 	$$.debug('queueFilterDrag', "Drop to: ", xPosition);
 
-	var filterButton = $("div[id="+filterButtonId+"][draggable=true]");
+	const filterButton = $("div[id="+filterButtonId+"][draggable=true]");
 
-	var maxXPos = 0;
-	var $putBefore = undefined;
+	let maxXPos = 0;
+	let $putBefore = undefined;
 
 	$(container).find(">div.btn-white,>div.btn-blue").each(function(){
-		var x = $(this).position().left;
+		const x = $(this).position().left;
 		if( x < xPosition) {
 			maxXPos = x;
 			$putBefore = $(this);
@@ -340,15 +340,15 @@ function moveFilterToMain( container, filterButtonId, e )
 }
 
 function updateSavedFiltersOrder(container) {
-	var order = "";
+	let order = "";
 	$(container).find(">div.btn-white,>div.btn-blue").each(function(){
-		var id = $(this).attr("id");
+		const id = $(this).attr("id");
 		if (id) {
 			order += "&setId=" + id;
 		}
 	});
 
-	var queueId = $("#processQueueSelect > input[type=hidden]").val();
+	const queueId = $("#processQueueSelect > input[type=hidden]").val();
 	$$.ajax.post("/user/process/queue.do?method=queueSavedFilterSet&command=updateFiltersOrder&queueId=" + queueId + order);
 }
 
@@ -391,9 +391,9 @@ function filterHandleDrop(e) {
 	if (e.preventDefault) e.preventDefault();
 	if (e.stopPropagation) e.stopPropagation();
 
-	var filterButtonId = e.originalEvent.dataTransfer.getData('text/html');
-	var allDraggableButtons = $("#savedFilters div[draggable=true]").length;
-	var rareDraggableButtons = $("div.dropFilterArea ul div").length;
+	const filterButtonId = e.originalEvent.dataTransfer.getData('text/html');
+	const allDraggableButtons = $("#savedFilters div[draggable=true]").length;
+	const rareDraggableButtons = $("div.dropFilterArea ul div").length;
 
 	if ($(this).attr("id") == "savedFilters") {
 		moveFilterToMain(this, filterButtonId, e);
@@ -422,17 +422,17 @@ function updateSelectedFilterAndOpen( queueId, filterId )
 // counters
 
 function generateUrlForFilterCounter() {
-	var queueId = $("#processQueueSelect > input[type=hidden]").val();
+	const queueId = $("#processQueueSelect > input[type=hidden]").val();
 
-	var excludeRareFilters = [];
+	const excludeRareFilters = [];
 	$(".dropFilterArea .drop div[draggable='true']").each(function () {
 		excludeRareFilters.push($(this).attr("id"))
 	});
 
-	var urlArray = [];
+	const urlArray = [];
 	$("#processQueueFilter").find("form[id^=" + queueId + "-][action!='/user/process/queue.do']").each(function () {
-		var buttonId = $(this).attr("id").split("-")[1];
-		for (var i = 0; i < excludeRareFilters.length; i++) {
+		const buttonId = $(this).attr("id").split("-")[1];
+		for (let i = 0; i < excludeRareFilters.length; i++) {
 			if (buttonId == excludeRareFilters[i]) {
 				return;
 			}
@@ -441,10 +441,10 @@ function generateUrlForFilterCounter() {
 	});
 
 	$("#filterCounterPanel a").each(function () {
-		var filterButtonId = $(this).attr("id").split("-")[2];
-		var filterQueueId = $(this).attr("queue");
-		var filterUrl = $(this).attr("url");
-		var concatedUrl = filterButtonId + ":" + filterQueueId + ":" + filterUrl;
+		const filterButtonId = $(this).attr("id").split("-")[2];
+		const filterQueueId = $(this).attr("queue");
+		const filterUrl = $(this).attr("url");
+		const concatedUrl = filterButtonId + ":" + filterQueueId + ":" + filterUrl;
 
 		if ($.inArray(concatedUrl, urlArray) == -1 && filterButtonId != undefined && filterQueueId != undefined && filterUrl != undefined) {
 			urlArray.push(concatedUrl);

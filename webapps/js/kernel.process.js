@@ -85,20 +85,20 @@ function updateExecutors($groups, $executors, paramNameGroup, paramNameExecutor,
 			paramNameExecutor = "executor";
 		}
 
-		var groupValues = getCheckedValuesUrl($groups, paramNameGroup);
-		var executorValues = getCheckedValuesUrl($executors, paramNameExecutor);
+		let groupValues = getCheckedValuesUrl($groups, paramNameGroup);
+		const executorValues = getCheckedValuesUrl($executors, paramNameExecutor);
 
 		groupValues = groupValues.replace(new RegExp(
 			"&" + paramNameGroup + "=", 'g'), "&group=");
 
-		var url = "/user/directory/user.do?method=userList&page.pageIndex=-1"
+		let url = "/user/directory/user.do?method=userList&page.pageIndex=-1"
 			+ groupValues + executorValues;
 
 		if (paramNameExecutor) {
 			url += "&paramName=" + paramNameExecutor;
 		}
 
-		var $data = $executors.find("data");
+		const $data = $executors.find("data");
 		if ($data.length > 0) {
 			$executors = $data;
 		}
@@ -126,7 +126,7 @@ function openProcess(id) {
 }
 
 function objectsToLinkTable($uiid, processId, customerLinkRoles, selectedValues, additionalLinksForAdd) {
-	var objects = [];
+	let objects = [];
 
 	if (!(additionalLinksForAdd)) {
 		objects = openedObjectList({
@@ -138,13 +138,13 @@ function objectsToLinkTable($uiid, processId, customerLinkRoles, selectedValues,
 		objects = additionalLinksForAdd;
 	}
 
-	var html = '';
+	let html = '';
 
 	for (const d in objects) {
-		var data = objects[d];
+		const data = objects[d];
 
-		var objectType = data.objectType;
-		var objectId = data.id;
+		let objectType = data.objectType;
+		const objectId = data.id;
 
 		/* contract_ds-333
 		 * customer-333
@@ -152,7 +152,7 @@ function objectsToLinkTable($uiid, processId, customerLinkRoles, selectedValues,
 		 */
 
 		// для объектов типа contract_ds
-		var pos = objectType.lastIndexOf('_');
+		const pos = objectType.lastIndexOf('_');
 		if (pos > 0) {
 			objectType = objectType.substring(0, pos) + ":" + objectType.substring(pos + 1);
 		}

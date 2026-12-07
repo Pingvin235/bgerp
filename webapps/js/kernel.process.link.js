@@ -17,7 +17,7 @@ $$.process.link = new function () {
         const deferreds = [];
 
         const forms = $('#' + uiid + ' form:visible');
-        for (var i = 0; i < forms.length; i++) {
+        for (let i = 0; i < forms.length; i++) {
             const form = forms[i];
             if (form.check && form.check.checked)
                 deferreds.push($$.ajax.post(form));

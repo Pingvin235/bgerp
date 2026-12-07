@@ -73,7 +73,7 @@ $$.ui.combo = new function () {
 		const filter = (input) => {
 			const mask = input.value.toLowerCase();
 			$(input).closest('ul').find('li:gt(0)').each(function () {
-				var content = $(this).text().toLowerCase();
+				const content = $(this).text().toLowerCase();
 				$(this).toggle(content.indexOf(mask) >= 0);
 			});
 		}

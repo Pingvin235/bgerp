@@ -71,7 +71,7 @@ $(function () {
 
 function toPageId( formId, pageIndex, pageSize, pagePrefix )
 {
-	var form = document.getElementById( formId );
+	const form = document.getElementById( formId );
 	toPage( form, pageIndex, pageSize, pagePrefix);
 }
 
@@ -80,7 +80,7 @@ function toPageId( formId, pageIndex, pageSize, pagePrefix )
 // pagePrefix - префикс, с которым передаётся параметр нужной страницы и в запросе
 function toPage( form, pageIndex, pageSize, pagePrefix )
 {
-	var el = form.elements['page.pageIndex'];
+	let el = form.elements['page.pageIndex'];
 	if( !el )
 	{
 		el = document.createElement( "input" );
@@ -99,9 +99,9 @@ function toPage( form, pageIndex, pageSize, pagePrefix )
 
 function getCheckedValuesUrl( $selector, inputName )
 {
-	var values = "";
-	var $checked = $selector.find( " input:checked[name='" + inputName + "']" );
-	for( var i = 0; i < $checked.length; i++ )
+	let values = "";
+	const $checked = $selector.find( " input:checked[name='" + inputName + "']" );
+	for( let i = 0; i < $checked.length; i++ )
 	{
 		values += "&" + inputName + "=" + $checked[i].value;
 	}
@@ -117,10 +117,10 @@ function deleteLinksWithType( objectType, objectId, linkedObjectType )
 
 function addLink( objectType, objectId, linkedObjectType, linkedObjectId, linkedObjectTitle, params )
 {
-	var requestParams = { "objectType" : objectType, "linkedObjectType" : linkedObjectType, "linkedObjectId" : linkedObjectId, "linkedObjectTitle" : linkedObjectTitle };
+	const requestParams = { "objectType" : objectType, "linkedObjectType" : linkedObjectType, "linkedObjectId" : linkedObjectId, "linkedObjectTitle" : linkedObjectTitle };
 	if( params )
 	{
-		for( var i in params )
+		for( const i in params )
 		{
 			requestParams["c:" + i] = params[i];
 		}
@@ -138,11 +138,11 @@ function markOutTr(tr)
 }
 
 $$.encodeHtml = function (str) {
-	var i = str.length,
-		aRet = [];
+	let i = str.length;
+	const aRet = [];
 
 	while (i--) {
-		var iC = str[i].charCodeAt();
+		const iC = str[i].charCodeAt();
 		if (iC < 65 || iC > 127 || (iC > 90 && iC < 97)) {
 			aRet[i] = '&#' + iC + ';';
 		}
@@ -156,11 +156,11 @@ $$.encodeHtml = function (str) {
 
 function openedObjectList( params )
 {
-	var result = [];
+	const result = [];
 
-	var includeTypes = undefined;
-	var excludeTypes = undefined;
-	var selectedValues = undefined;
+	let includeTypes = undefined;
+	let excludeTypes = undefined;
+	let selectedValues = undefined;
 
 	if( params )
 	{
@@ -171,10 +171,10 @@ function openedObjectList( params )
 
 	$("#objectBuffer ul li").each( function()
 	{
-		var data = {};
+		const data = {};
 
-		var value = $(this).attr( "value" );
-		var pos = value.lastIndexOf( "-" );
+		const value = $(this).attr( "value" );
+		const pos = value.lastIndexOf( "-" );
 		if( pos <= 0 )
 		{
 			console.error( "Incorrect value: " + value );
@@ -202,7 +202,7 @@ function openedObjectList( params )
 		// в некоторых сущностях (договора биллинга) в id поле таба запоминается два значения через тире: billingId-contractId
 		// а в базе у них представление такое, что billingId уже добавляется через двоеточие к типу: contract:billingId
 		// поэтому здесь всё приводится к единой строке type-id, contract-billingId-id через тире, такое же ожидается в selectedValues
-		var fullKey = data.objectType + "-" + data.id;
+		const fullKey = data.objectType + "-" + data.id;
 		if( selectedValues && $.inArray( fullKey, selectedValues ) >= 0 )
 		{
 			return;
@@ -282,12 +282,12 @@ $$.hlFile = (id, url) => {
 }
 
 $(document).delegate('textarea.tabsupport', 'keydown', function(e) {
-	  var keyCode = e.keyCode || e.which;
+	  const keyCode = e.keyCode || e.which;
 
 	  if (keyCode == 9) {
 		e.preventDefault();
-		var start = $(this).get(0).selectionStart;
-		var end = $(this).get(0).selectionEnd;
+		const start = $(this).get(0).selectionStart;
+		const end = $(this).get(0).selectionEnd;
 
 		// set textarea value to: text before caret + tab + text after caret
 		$(this).val($(this).val().substring(0, start)

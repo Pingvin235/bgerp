@@ -34,8 +34,8 @@ $$.process.queue.filter = new function () {
 
 	const clearHiddenFilters = ($form) => {
 		$$.ui.comboInputs($form.find('.filtersSelect')).each( function() {
-			var id = $(this).attr('id');
-			var $filterItem = $('#' + id + '.filter-item');
+			const id = $(this).attr('id');
+			const $filterItem = $('#' + id + '.filter-item');
 
 			// очистка скрытых фильтров
 			if (!this.checked &&
