@@ -1,56 +1,37 @@
 package ru.bgcrm.model;
 
 import java.util.ArrayList;
-import java.util.Date;
 import java.util.List;
 import java.util.stream.Collectors;
 
 import org.bgerp.app.cfg.ConfigMap;
 import org.bgerp.app.cfg.Preferences;
+import org.bgerp.model.base.IdTitle;
+import org.bgerp.util.Dynamic;
 
 import ru.bgcrm.plugin.Plugin;
 import ru.bgcrm.plugin.PluginManager;
 
-public class Config implements LastModifySupport {
+/**
+ * Key-value system configuration.
+ *
+ * @author Shamil Vakhitov
+ */
+public class Config extends IdTitle implements LastModifySupport {
     public static final String INCLUDE_PREFIX = "include.";
 
-    private int id = -1;
-    @Deprecated
-    private int userId = -1;
-    private boolean active = false;
-    @Deprecated
-    private Date date;
+    private boolean active;
     /** Raw data */
     private String data;
-    private String title;
     /** Parent configuration ID */
     private int parentId;
-    /** List of included configurations */
-    private List<Config> includedList;
+    /** Included configurations */
+    private List<Config> includes;
     /** Parsed key-value pairs */
     private ConfigMap valueMap = new Preferences();
     private LastModify lastModify = new LastModify();
 
-    public int getId() {
-        return id;
-    }
-
-    public void setId(int id) {
-        this.id = id;
-    }
-
-    @Deprecated
-    public int getUserId() {
-        return userId;
-    }
-
-    @Deprecated
-    public void setUserId(int userId) {
-        this.userId = userId;
-    }
-
     /**
-     * Main active configuration
      * @return {@code true} if it's the main active configuration
      */
     public boolean isActive() {
@@ -61,16 +42,6 @@ public class Config implements LastModifySupport {
         this.active = active;
     }
 
-    @Deprecated
-    public Date getDate() {
-        return date;
-    }
-
-    @Deprecated
-    public void setDate(Date date) {
-        this.date = date;
-    }
-
     public String getData() {
         return data;
     }
@@ -78,14 +49,6 @@ public class Config implements LastModifySupport {
     public void setData(String data) {
         this.data = data;
         this.valueMap = new Preferences(data);
-    }
-
-    public String getTitle() {
-        return title;
-    }
-
-    public void setTitle(String title) {
-        this.title = title;
     }
 
     public int getParentId() {
@@ -101,18 +64,19 @@ public class Config implements LastModifySupport {
      * @param included the included configuration
      */
     public void addIncluded(Config included) {
-        if (includedList == null)
-            includedList = new ArrayList<>();
-        includedList.add(included);
-        includedList.sort((c1, c2) -> c1.title.compareTo(c2.title));
+        if (includes == null)
+            includes = new ArrayList<>();
+        includes.add(included);
+        includes.sort((c1, c2) -> c1.title.compareTo(c2.title));
     }
 
     /**
      * Included configurations, sorted by title
      * @return the included configurations
      */
-    public List<Config> getIncludedList() {
-        return includedList;
+    @Dynamic
+    public List<Config> getIncludes() {
+        return includes;
     }
 
     public ConfigMap getValueMap() {
@@ -131,6 +95,7 @@ public class Config implements LastModifySupport {
      * Comma separated list of enabled plugins titles
      * @return the comma separated titles
      */
+    @Dynamic
     public String getEnabledPluginsTitles() {
         var config = new Preferences(data);
         return
@@ -138,5 +103,10 @@ public class Config implements LastModifySupport {
             .filter(p -> !p.isSystem() && p.isEnabled(config, "0"))
             .map(Plugin::getTitle)
             .collect(Collectors.joining(", "));
+    }
+
+    @Deprecated
+    public List<Config> getIncludedList() {
+        return getIncludes();
     }
 }

@@ -47,10 +47,10 @@
 	</td>
 </tr>
 
-<c:if test="${not empty item.includedList}">
+<c:if test="${not empty item.includes}">
 	<c:set var="indentBefore" value="${indent}"/>
 	<c:set var="indent" scope="request" value="${indent}&nbsp;&nbsp;&nbsp;&nbsp;"/>
-	<c:forEach var="item" items="${item.includedList}">
+	<c:forEach var="item" items="${item.includes}">
 		<c:set var="item" scope="request" value="${item}"/>
 		<jsp:include page="config_item.jsp"/>
 	</c:forEach>
