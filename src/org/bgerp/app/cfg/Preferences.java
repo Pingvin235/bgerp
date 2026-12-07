@@ -6,6 +6,8 @@ import java.io.FileInputStream;
 import java.io.InputStreamReader;
 import java.nio.charset.StandardCharsets;
 import java.sql.SQLException;
+import java.util.ArrayList;
+import java.util.List;
 import java.util.Map;
 import java.util.Set;
 import java.util.concurrent.ConcurrentHashMap;
@@ -38,8 +40,38 @@ public class Preferences extends ConfigMap {
      * @throws SQLException
      */
     public static ConfigMap processIncludes(ConfigDAO configDao, String config, boolean validate) throws BGMessageException, SQLException {
-        Iterable<String> includes = Config.getIncludes(configDao, new Preferences(config), validate);
+        Iterable<String> includes = getIncludes(configDao, new Preferences(config), validate);
         return new Preferences(config, includes, validate);
+    }
+
+    /**
+     * Selects includes from global configuration like: {@code include.<ID>=1}
+     * @param configDao configuration retriever
+     * @param data configuration raw data, containing includes
+     * @param validate whether to throw an exception when the configuration is not found
+     * @throws BGMessageException validation failed
+     * @throws SQLException
+     */
+    private static Iterable<String> getIncludes(ConfigDAO configDao, ConfigMap data, boolean validate) throws BGMessageException, SQLException {
+        List<String> result = new ArrayList<>();
+
+        for (Map.Entry<String, String> me : data.sub(Config.INCLUDE_PREFIX).entrySet()) {
+            int configId = Utils.parseInt(me.getKey());
+
+            boolean load = Utils.parseBoolean(me.getValue());
+            if (load && configId > 0) {
+                Config config = configDao.getGlobalConfig(configId);
+                if (config == null) {
+                    String message = "Not found included config: {}";
+                    if (validate) throw new BGMessageException(message, configId);
+                    log.error(message, configId);
+                    continue;
+                }
+                result.add(config.getData());
+            }
+        }
+
+        return result;
     }
 
     protected final ConcurrentHashMap<String, String> data = new ConcurrentHashMap<>();
