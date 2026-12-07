@@ -50,9 +50,7 @@ public class HelpDeskAction extends BaseAction {
             if (contractLink == null)
                 throw new BGException("К процессу не привязан договор BGBilling.");
 
-            var pair = hdDao.getTopicWithMessages(topicLink.getLinkObjectId());
-
-            HdTopic topic = pair != null ? pair.getFirst() : null;
+            HdTopic topic = hdDao.getTopicWithMessages(topicLink.getLinkObjectId(), false);
             if (topic == null)
                 throw new BGException("Не найдена тема HelpDesk с кодом: " + topicLink.getLinkObjectId());
 

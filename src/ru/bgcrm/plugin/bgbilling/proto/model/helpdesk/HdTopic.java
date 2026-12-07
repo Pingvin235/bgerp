@@ -2,8 +2,11 @@ package ru.bgcrm.plugin.bgbilling.proto.model.helpdesk;
 
 import java.math.BigDecimal;
 import java.util.Date;
+import java.util.List;
 
 import org.bgerp.model.base.IdTitle;
+
+import com.fasterxml.jackson.annotation.JsonProperty;
 
 public class HdTopic extends IdTitle {
     private int contractId;
@@ -17,6 +20,7 @@ public class HdTopic extends IdTitle {
     private int statusId;
     private String contact;
     private boolean autoClose;
+    private List<HdMessage> messages;
 
     public int getContractId() {
         return contractId;
@@ -26,6 +30,7 @@ public class HdTopic extends IdTitle {
         this.contractId = contractId;
     }
 
+    @JsonProperty("contract")
     public String getContractTitle() {
         return contractTitle;
     }
@@ -50,6 +55,7 @@ public class HdTopic extends IdTitle {
         this.userId = userId;
     }
 
+    @JsonProperty("userName")
     public String getUserTitle() {
         return userTitle;
     }
@@ -66,6 +72,7 @@ public class HdTopic extends IdTitle {
         this.messageCount = messageCount;
     }
 
+    @JsonProperty("lastMessageDate")
     public Date getLastMessageTime() {
         return lastMessageTime;
     }
@@ -104,5 +111,13 @@ public class HdTopic extends IdTitle {
 
     public void setAutoClose(boolean autoClose) {
         this.autoClose = autoClose;
+    }
+
+    public List<HdMessage> getMessages() {
+        return messages;
+    }
+
+    public void setMessages(List<HdMessage> messages) {
+        this.messages = messages;
     }
 }

@@ -69,9 +69,7 @@ public class HelpDeskListener {
         MessageTypeHelpDesk mt = pair.getFirst();
         HelpDeskDAO hdDao = new HelpDeskDAO(e.getUser(), mt.getDbInfo());
 
-        var topicWithMessages = hdDao.getTopicWithMessages(topicId);
-
-        HdTopic topic = topicWithMessages != null ? topicWithMessages.getFirst() : null;
+        HdTopic topic = hdDao.getTopicWithMessages(topicId, false);
         if (topic == null) {
             throw new BGException("Не найден топик HelpDesk с кодом: " + topicId);
         }

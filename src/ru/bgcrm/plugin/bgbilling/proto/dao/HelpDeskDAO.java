@@ -18,6 +18,7 @@ import org.w3c.dom.Element;
 
 import com.fasterxml.jackson.databind.JsonNode;
 
+import ru.bgcrm.model.Page;
 import ru.bgcrm.model.Pair;
 import ru.bgcrm.plugin.bgbilling.DBInfo;
 import ru.bgcrm.plugin.bgbilling.Request;
@@ -36,104 +37,32 @@ public class HelpDeskDAO extends BillingDAO {
         super(user, dbInfo);
     }
 
-    /**
-     * Requests a single topic with related messages
-     * @param topicId the topic ID
-     * @return the topic - messages pair, or {@code null}
-     */
-    public Pair<HdTopic, List<HdMessage>> getTopicWithMessages(int topicId) {
-        Pair<HdTopic, List<HdMessage>> result = null;
-
-        Request req = new Request();
-        req.setModule(MODULE);
-        req.setAction("GetTopicMessage");
-        req.setAttribute("topicId", topicId);
-
-        Document doc = transferData.postData(req, user);
-        Element topicEl = XMLUtils.selectElement(doc, "/data/topic");
-        if (topicEl != null) {
-            HdTopic topic = new HdTopic();
-            topic.setId(topicId);
-            topic.setClosed(Utils.parseBoolean(topicEl.getAttribute("state")));
-            topic.setUserId(Utils.parseInt(topicEl.getAttribute("userId")));
-            topic.setStatusId(Utils.parseInt(topicEl.getAttribute("status")));
-            topic.setCost(Utils.parseBigDecimal(topicEl.getAttribute("cost")));
-            topic.setAutoClose(Utils.parseBoolean(topicEl.getAttribute("autoclose")));
-
-            List<HdMessage> list = new ArrayList<>();
-            for (Element rowEl : XMLUtils.selectElements(doc, "/data/table/data/row"))
-                list.add(parseHdMessage(rowEl));
-
-            result = new Pair<>(topic, list);
-        }
-
-        return result;
-    }
-
-    private HdMessage parseHdMessage(Element messageEl) {
-        HdMessage msg = new HdMessage();
-        msg.setId(Utils.parseInt(messageEl.getAttribute("id")));
-        msg.setTimeFrom(TimeUtils.parse(messageEl.getAttribute("fromDateTime"), TimeUtils.PATTERN_DDMMYYYYHHMMSS));
-        msg.setUserIdFrom(Utils.parseInt(messageEl.getAttribute("fromUserId")));
-        msg.setTimeTo(TimeUtils.parse(messageEl.getAttribute("toDateTime"), TimeUtils.PATTERN_DDMMYYYYHHMMSS));
-        msg.setUserIdTo(Utils.parseInt(messageEl.getAttribute("toUserId")));
-        if (messageEl.getAttribute("type").equals("входящее")) {
-            msg.setDirection(Message.DIRECTION_INCOMING);
-        } else {
-            msg.setDirection(Message.DIRECTION_OUTGOING);
-        }
-        return msg;
-    }
-
-    public void updateMessage(int topicId, HdMessage msg) {
-        Request req = new Request();
-        req.setModule(MODULE);
-        req.setAction("UpdateMessage");
-        req.setAttribute("id", msg.getId() > 0 ? msg.getId() : (dbInfo.versionCompare("10") > 0 ? 0 : "new"));
-        req.setAttribute("topicId", topicId);
-        req.setAttribute("body", msg.getText());
-
-        Document doc = transferData.postData(req, user);
-        Element messageEl = XMLUtils.selectElement(doc, "/data/message");
-        if (messageEl != null) {
-            msg.setId(Utils.parseInt(messageEl.getAttribute("id")));
-        }
-    }
-
-    public HdMessage getMessage(int topicId, int messageId) {
-        HdMessage result = null;
-
-        Request req = new Request();
-        req.setModule(MODULE);
-        req.setAction("GetMessage");
-        req.setAttribute("topicId", topicId);
-        req.setAttribute("id", messageId);
-
-        Document doc = transferData.postData(req, user);
-        Element messageEl = XMLUtils.selectElement(doc, "/data/message");
-        if (messageEl != null) {
-            result = new HdMessage();
-            result.setId(messageId);
-            result.setUserIdFrom(Utils.parseInt(messageEl.getAttribute("userIdFrom")));
-            result.setUserIdTo(Utils.parseInt(messageEl.getAttribute("userIdTo")));
-            result.setTimeFrom(TimeUtils.parse(messageEl.getAttribute("dateFrom"), TimeUtils.PATTERN_DDMMYYYYHHMMSS));
-            result.setTimeTo(TimeUtils.parse(messageEl.getAttribute("dateTo"), TimeUtils.PATTERN_DDMMYYYYHHMMSS));
-
-            Element bodyEl = XMLUtils.selectElement(messageEl, "body");
-            if (bodyEl != null) {
-                result.setText(linesToString(bodyEl));
-            }
-
-            for (Element fileEl : XMLUtils.selectElements(messageEl, "/data/files/data/row")) {
-                result.addAttach(new FileData(Utils.parseInt(fileEl.getAttribute("id")), fileEl.getAttribute("title"), fileEl.getAttribute("size")));
-            }
-        }
-
-        return result;
-    }
-
     public void searchTopicsWithMessages(Pageable<Pair<HdTopic, List<HdMessage>>> result, int topicId) {
-        if (dbInfo.versionCompare("7.2") >= 0) {
+        if (dbInfo.versionCompare("9.2") >= 0) {
+            final Page page = new Page().withPageSize(200000);
+
+            var req = new RequestJsonRpc(MODULE, "HelpdeskService", "topicSearch");
+            req.setParam("onlynew", false);
+            req.setParam("closed", false);
+            req.setParam("page", page);
+            if (topicId > 0)
+                req.setParam("topicId", topicId);
+
+            List<HdTopic> topics = readJsonValue(transferData.postDataReturn(req, user).get("list").traverse(),
+                    jsonTypeFactory.constructCollectionType(List.class, HdTopic.class));
+            for (var topic : topics) {
+                req = new RequestJsonRpc(MODULE, "HelpdeskService" , "searchTopicMessages");
+                req.setParamContractId(topic.getContractId());
+                req.setParam("topicId", topic.getId());
+                req.setParam("page", page);
+
+                List<HdMessage> messages = readJsonValue(transferData.postDataReturn(req, user).get("list").traverse(),
+                        jsonTypeFactory.constructCollectionType(List.class, HdMessage.class));
+
+
+                result.getList().add(new Pair<>(topic, messages));
+            }
+        } else if (dbInfo.versionCompare("7.2") >= 0) {
             Request req = new Request();
             req.setModule(MODULE);
             req.setAction("GetTopics");
@@ -166,6 +95,129 @@ public class HelpDeskDAO extends BillingDAO {
             throw new IllegalStateException("Unsupported BGBilling version");
     }
 
+    private HdMessage parseHdMessage(Element messageEl) {
+        HdMessage msg = new HdMessage();
+        msg.setId(Utils.parseInt(messageEl.getAttribute("id")));
+        msg.setTimeFrom(TimeUtils.parse(messageEl.getAttribute("fromDateTime"), TimeUtils.PATTERN_DDMMYYYYHHMMSS));
+        msg.setUserIdFrom(Utils.parseInt(messageEl.getAttribute("fromUserId")));
+        msg.setTimeTo(TimeUtils.parse(messageEl.getAttribute("toDateTime"), TimeUtils.PATTERN_DDMMYYYYHHMMSS));
+        msg.setUserIdTo(Utils.parseInt(messageEl.getAttribute("toUserId")));
+        if (messageEl.getAttribute("type").equals("входящее")) {
+            msg.setDirection(Message.DIRECTION_INCOMING);
+        } else {
+            msg.setDirection(Message.DIRECTION_OUTGOING);
+        }
+        return msg;
+    }
+
+    public HdTopic getTopicWithMessages(int topicId, boolean loadMessages) {
+        if (dbInfo.versionCompare("9.2") >= 0) {
+            var req = new RequestJsonRpc(MODULE, "HelpdeskService", "topicGet");
+            req.setParamContractId(0);
+            req.setParam("topicId", topicId);
+            req.setParam("loadMessages", loadMessages);
+
+            return jsonMapper.convertValue(transferData.postDataReturn(req, user), HdTopic.class);
+        } else {
+            HdTopic result = null;
+
+            Request req = new Request();
+            req.setModule(MODULE);
+            req.setAction("GetTopicMessage");
+            req.setAttribute("topicId", topicId);
+
+            Document doc = transferData.postData(req, user);
+            Element topicEl = XMLUtils.selectElement(doc, "/data/topic");
+            if (topicEl != null) {
+                result = new HdTopic();
+                result.setId(topicId);
+                result.setClosed(Utils.parseBoolean(topicEl.getAttribute("state")));
+                result.setUserId(Utils.parseInt(topicEl.getAttribute("userId")));
+                result.setStatusId(Utils.parseInt(topicEl.getAttribute("status")));
+                result.setCost(Utils.parseBigDecimal(topicEl.getAttribute("cost")));
+                result.setAutoClose(Utils.parseBoolean(topicEl.getAttribute("autoclose")));
+
+                List<HdMessage> list = new ArrayList<>();
+                for (Element rowEl : XMLUtils.selectElements(doc, "/data/table/data/row"))
+                    list.add(parseHdMessage(rowEl));
+
+                result.setMessages(list);
+            }
+
+            return result;
+        }
+    }
+
+    public HdMessage getMessage(int topicId, HdMessage message) {
+        if (dbInfo.versionCompare("9.2") >= 0) {
+            if (message.isIncludes()) {
+                var req = new RequestJsonRpc(MODULE, "HelpdeskService", "getMessageFileList");
+                req.setParam("messageId", message.getId());
+
+                List<FileData> files = readJsonValue(transferData.postDataReturn(req, user).traverse(),
+                        jsonTypeFactory.constructCollectionType(List.class, FileData.class));
+                for (var file : files) {
+                    message.addAttach(file);
+                }
+            }
+
+            return message;
+        } else {
+            HdMessage result = null;
+
+            Request req = new Request();
+            req.setModule(MODULE);
+            req.setAction("GetMessage");
+            req.setAttribute("topicId", topicId);
+            req.setAttribute("id", message.getId());
+
+            Document doc = transferData.postData(req, user);
+            Element messageEl = XMLUtils.selectElement(doc, "/data/message");
+            if (messageEl != null) {
+                result = new HdMessage();
+                result.setId(message.getId());
+                result.setUserIdFrom(Utils.parseInt(messageEl.getAttribute("userIdFrom")));
+                result.setUserIdTo(Utils.parseInt(messageEl.getAttribute("userIdTo")));
+                result.setTimeFrom(TimeUtils.parse(messageEl.getAttribute("dateFrom"), TimeUtils.PATTERN_DDMMYYYYHHMMSS));
+                result.setTimeTo(TimeUtils.parse(messageEl.getAttribute("dateTo"), TimeUtils.PATTERN_DDMMYYYYHHMMSS));
+
+                Element bodyEl = XMLUtils.selectElement(messageEl, "body");
+                if (bodyEl != null) {
+                    result.setText(linesToString(bodyEl));
+                }
+
+                for (Element fileEl : XMLUtils.selectElements(messageEl, "/data/files/data/row")) {
+                    result.addAttach(new FileData(Utils.parseInt(fileEl.getAttribute("id")), fileEl.getAttribute("title"), fileEl.getAttribute("size")));
+                }
+            }
+
+            return result;
+        }
+    }
+
+    public int updateMessage(int topicId, HdMessage msg) {
+        if (dbInfo.versionCompare("9.2") >= 0) {
+            var req = new RequestJsonRpc(MODULE, "HelpdeskService", "messageUpdate");
+            req.setParam("message", msg);
+            return transferData.postDataReturn(req, user).intValue();
+        } else {
+            Request req = new Request();
+            req.setModule(MODULE);
+            req.setAction("UpdateMessage");
+            req.setAttribute("id", msg.getId() > 0 ? msg.getId() : "new");
+            req.setAttribute("topicId", topicId);
+            req.setAttribute("body", msg.getText());
+
+            Document doc = transferData.postData(req, user);
+            Element messageEl = XMLUtils.selectElement(doc, "/data/message");
+            if (messageEl != null) {
+                msg.setId(Utils.parseInt(messageEl.getAttribute("id")));
+            }
+
+            return msg.getId();
+        }
+    }
+
     public void markMessageRead(int messageId) {
         if (dbInfo.versionCompare("9.2") >= 0) {
             var req = new RequestJsonRpc(MODULE, "HelpdeskService", "messageAdminReadSet");
@@ -183,13 +235,13 @@ public class HelpDeskDAO extends BillingDAO {
     }
 
     public void setTopicState(int topicId, boolean stateClose) {
-        Pair<HdTopic, List<HdMessage>> topic = getTopicWithMessages(topicId);
-        if (topic.getFirst() == null) {
+        HdTopic topic = getTopicWithMessages(topicId, false);
+        if (topic == null) {
             throw new BGException("Тема не найдена:" + topicId);
         }
 
         // in case the topic's state in the helpdesk is already the desired one
-        if (topic.getFirst().isClosed() == stateClose) {
+        if (topic.isClosed() == stateClose) {
             return;
         }
 

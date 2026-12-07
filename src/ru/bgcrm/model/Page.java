@@ -69,6 +69,11 @@ public class Page {
         this.pageSize = pageSize;
     }
 
+    public Page withPageSize(int value) {
+        pageSize = value;
+        return this;
+    }
+
     public int getPageCount() {
         return pageCount;
     }

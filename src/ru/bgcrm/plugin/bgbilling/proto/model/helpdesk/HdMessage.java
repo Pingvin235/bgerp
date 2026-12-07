@@ -6,8 +6,12 @@ import java.util.List;
 
 import org.bgerp.model.base.Id;
 import org.bgerp.model.file.FileData;
+import org.bgerp.model.msg.Message;
+
+import com.fasterxml.jackson.annotation.JsonProperty;
 
 public class HdMessage extends Id {
+    private int topicId = -1;
     /** Message.DIRECTION_INCOMING or Message.DIRECTION_OUTGOING */
     private int direction = 0;
     private int userIdFrom;
@@ -15,7 +19,16 @@ public class HdMessage extends Id {
     private int userIdTo;
     private Date timeTo;
     private String text;
+    private boolean includes;
     private final List<FileData> attachList = new ArrayList<>();
+
+    public int getTopicId() {
+        return topicId;
+    }
+
+    public void setTopicId(int topicId) {
+        this.topicId = topicId;
+    }
 
     public int getDirection() {
         return direction;
@@ -31,6 +44,7 @@ public class HdMessage extends Id {
 
     public void setUserIdFrom(int userIdFrom) {
         this.userIdFrom = userIdFrom;
+        this.direction = userIdFrom <= 0 ? Message.DIRECTION_INCOMING : Message.DIRECTION_OUTGOING;
     }
 
     public int getUserIdTo() {
@@ -41,6 +55,7 @@ public class HdMessage extends Id {
         this.userIdTo = userIdTo;
     }
 
+    @JsonProperty("dateFrom")
     public Date getTimeFrom() {
         return timeFrom;
     }
@@ -49,6 +64,7 @@ public class HdMessage extends Id {
         this.timeFrom = fromTime;
     }
 
+    @JsonProperty("dateTo")
     public Date getTimeTo() {
         return timeTo;
     }
@@ -57,6 +73,7 @@ public class HdMessage extends Id {
         this.timeTo = toTime;
     }
 
+    @JsonProperty("body")
     public String getText() {
         return text;
     }
@@ -71,5 +88,13 @@ public class HdMessage extends Id {
 
     public List<FileData> getAttachList() {
         return attachList;
+    }
+
+    public boolean isIncludes() {
+        return includes;
+    }
+
+    public void setIncludes(boolean includes) {
+        this.includes = includes;
     }
 }

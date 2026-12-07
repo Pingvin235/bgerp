@@ -276,9 +276,7 @@ public class MessageTypeHelpDesk extends MessageType {
 
                 int topicId = topicLink.getLinkObjectId();
 
-                var topicWithMessages = hdDao.getTopicWithMessages(topicId);
-
-                HdTopic topic = topicWithMessages != null ? topicWithMessages.getFirst() : null;
+                HdTopic topic = hdDao.getTopicWithMessages(topicId, false);
                 if (topic == null)
                     log.warn("Topic not found: {}", topicId);
                 else
@@ -336,10 +334,10 @@ public class MessageTypeHelpDesk extends MessageType {
             activeHdProcessTopicIds.remove(process.getId());
 
             if (process.getCloseTime() != null) {
-                var pair = hdDao.getTopicWithMessages(topic.getId());
+                var current = hdDao.getTopicWithMessages(topic.getId(), false);
 
                 // if the topic turned out to be closed, e.g. it was closed while this task was running, then reopen it
-                if (pair != null && !pair.getFirst().isClosed()) {
+                if (current != null && !current.isClosed()) {
                     log.info("Opening process: {} for topic: {}", process.getId(), topic.getId());
 
                     StatusChange status = new StatusChange();
@@ -385,10 +383,10 @@ public class MessageTypeHelpDesk extends MessageType {
         // processing messages and exact data, re-fetching lets us get the current state,
         // since before this, sometimes something changed during synchronization and the sync would reset changes in BGERP (the executor)
         if (hdMessages == null) {
-            Pair<HdTopic, List<HdMessage>> pair = hdDao.getTopicWithMessages(topic.getId());
-            if (pair != null) {
-                topic = pair.getFirst();
-                hdMessages = pair.getSecond();
+            HdTopic current = hdDao.getTopicWithMessages(topic.getId(), true);
+            if (current != null) {
+                topic = current;
+                hdMessages = current.getMessages();
             }
         }
 
@@ -443,7 +441,7 @@ public class MessageTypeHelpDesk extends MessageType {
                         message.setUserId(crmUserId);
                 }
 
-                topicMessage = hdDao.getMessage(topic.getId(), topicMessage.getId());
+                topicMessage = hdDao.getMessage(topic.getId(), topicMessage);
 
                 if (firstMessageAddInDescription) {
                     // something may have been changed in the DB
@@ -501,12 +499,12 @@ public class MessageTypeHelpDesk extends MessageType {
 
         HdMessage msg = new HdMessage();
         msg.setId(Utils.parseInt(message.getSystemId()));
+        msg.setTopicId(topicId);
+        msg.setTimeFrom(msg.getId() <= 0 ? new Date() : message.getFromTime());
         msg.setDirection(Message.DIRECTION_OUTGOING);
         msg.setText(message.getText());
 
-        hdDao.updateMessage(topicId, msg);
-
-        message.setSystemId(String.valueOf(msg.getId()));
+        message.setSystemId(String.valueOf(hdDao.updateMessage(topicId, msg)));
 
         Map<Integer, FileInfo> tmpFiles = SessionTemporaryFiles.getFiles(form, "tmpFileId");
         for (FileInfo fileInfo : tmpFiles.values()) {
@@ -521,7 +519,7 @@ public class MessageTypeHelpDesk extends MessageType {
         // attachments are pulled from the helpdesk
         message.getAttachList().clear();
 
-        msg = hdDao.getMessage(topicId, msg.getId());
+        msg = hdDao.getMessage(topicId, msg);
         for (FileData attach : msg.getAttachList()) {
             message.addAttach(attach);
         }
