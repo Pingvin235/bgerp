@@ -19,12 +19,12 @@ import java.util.Set;
 import org.apache.commons.collections4.CollectionUtils;
 import org.bgerp.app.cfg.Preferences;
 import org.bgerp.app.exception.BGMessageException;
+import org.bgerp.dao.ModifiedHelper;
 import org.bgerp.model.Pageable;
+import org.bgerp.model.base.LastMod;
 
 import ru.bgcrm.dao.CommonDAO;
 import ru.bgcrm.dao.ConfigDAO;
-import ru.bgcrm.dao.LastModifyDAO;
-import ru.bgcrm.model.LastModify;
 import ru.bgcrm.model.Page;
 import ru.bgcrm.model.process.queue.Queue;
 import ru.bgcrm.model.process.queue.QueueProcessStat;
@@ -90,7 +90,7 @@ public class QueueDAO extends CommonDAO {
         rs = ps.executeQuery();
         if (rs.next()) {
             result = getQueueFromRs(rs);
-            result.setLastModify(LastModifyDAO.getLastModify(rs));
+            result.setLastMod(ModifiedHelper.getLastMod(rs));
         }
         ps.close();
 
@@ -109,19 +109,19 @@ public class QueueDAO extends CommonDAO {
         PreparedStatement ps = null;
 
         if (queue.getId() <= 0) {
-            //TODO: add configuration validation
-            ps = con.prepareStatement("INSERT INTO queue SET title=?, config=?, " + LastModifyDAO.LAST_MODIFY_COLUMNS,
+            ps = con.prepareStatement("INSERT INTO queue SET title=?, config=?, " + ModifiedHelper.COLUMNS,
                     PreparedStatement.RETURN_GENERATED_KEYS);
             ps.setString(index++, queue.getTitle());
             ps.setString(index++, queue.getConfig());
-            LastModifyDAO.setLastModifyFields(ps, index++, index++, new LastModify(userId, new Date()));
+            queue.setLastMod(new LastMod(userId, new Date()));
+            ModifiedHelper.setLastModFields(ps, index++, index++, queue);
             ps.executeUpdate();
             queue.setId(lastInsertId(ps));
         } else {
-            ps = con.prepareStatement("UPDATE queue SET title=?, config=?, " + LastModifyDAO.LAST_MODIFY_COLUMNS + " WHERE id=?");
+            ps = con.prepareStatement("UPDATE queue SET title=?, config=?, " + ModifiedHelper.COLUMNS + " WHERE id=?");
             ps.setString(index++, queue.getTitle());
             ps.setString(index++, queue.getConfig());
-            LastModifyDAO.setLastModifyFields(ps, index++, index++, queue.getLastModify());
+            ModifiedHelper.setLastModFields(ps, index++, index++, queue);
             ps.setInt(index++, queue.getId());
             ps.executeUpdate();
         }

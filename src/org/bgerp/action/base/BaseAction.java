@@ -36,6 +36,8 @@ import org.bgerp.app.servlet.filter.AuthFilter;
 import org.bgerp.app.servlet.user.LoginStat;
 import org.bgerp.app.servlet.user.event.ActionRequestEvent;
 import org.bgerp.cache.UserCache;
+import org.bgerp.model.base.LastMod;
+import org.bgerp.model.base.iface.Modified;
 import org.bgerp.util.Log;
 import org.bgerp.util.log.SessionLogAppender;
 
@@ -47,7 +49,6 @@ import com.fasterxml.jackson.databind.ObjectWriter;
 import javassist.NotFoundException;
 import ru.bgcrm.dao.Locker;
 import ru.bgcrm.dao.user.UserDAO;
-import ru.bgcrm.model.LastModify;
 import ru.bgcrm.model.Lock;
 import ru.bgcrm.model.Page;
 import ru.bgcrm.model.user.PermissionNode;
@@ -383,24 +384,26 @@ public abstract class BaseAction extends DispatchAction {
 
     /**
      * Checks concurrent modifications by different users
-     * @param lastModify initial state of modified item
-     * @param form request with parameters {@code lastModifyUserId} and {@code lastModifyTime} for comparing to {@code lastModify}
+     * @param modified initial state of modified item
+     * @param form request with parameters {@code lastModUserId} and {@code lastModTime} for comparing to {@code lastMod}
      * @throws BGMessageException entity was stored by another user in between
      */
-    protected void checkModified(LastModify lastModify, DynActionForm form) throws BGMessageException {
-        if (lastModify.getTime() != null) {
-            int lastModifyUserId = Utils.parseInt(form.getParam("lastModifyUserId"), 0);
-            Date lastModifyTime = TimeUtils.parse(form.getParam("lastModifyTime"), TimeUtils.PATTERN_YYYYMMDDHHMMSS);
+    protected void checkModified(Modified modified, DynActionForm form) throws BGMessageException {
+        LastMod lastMod = modified == null ? new LastMod() : modified.getLastMod();
 
-            // equals doesn't work here, because lastModify.getTime() can be java.sql.Timestamp
-            if (lastModify.getTime().getTime() != lastModifyTime.getTime() || lastModify.getUserId() != lastModifyUserId) {
-                throw new BGMessageException("Объект был изменен пользователем \"{}\" {}", UserCache.getUser(form.getUserId()).getTitle(),
-                        TimeUtils.format(lastModify.getTime(), TimeUtils.FORMAT_TYPE_YMDHMS));
+        if (lastMod.getTime() != null) {
+            int lastModUserId = Utils.parseInt(form.getParam("lastModUserId"), 0);
+            Date lastModTime = TimeUtils.parse(form.getParam("lastModTime"), TimeUtils.PATTERN_YYYYMMDDHHMMSS);
+
+            // equals doesn't work here, because lastMod.getTime() can be java.sql.Timestamp
+            if (lastMod.getTime().getTime() != lastModTime.getTime() || lastMod.getUserId() != lastModUserId) {
+                throw new BGMessageException("Объект был изменен пользователем \"{}\" {}", UserCache.getUser(lastMod.getUserId()).getTitle(),
+                        TimeUtils.format(lastMod.getTime(), TimeUtils.FORMAT_TYPE_YMDHMS));
             }
         }
 
-        lastModify.setUserId(form.getUserId());
-        lastModify.setTime(new Date());
+        lastMod.setUserId(form.getUserId());
+        lastMod.setTime(new Date());
     }
 
     /**

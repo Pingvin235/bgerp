@@ -15,7 +15,7 @@
 	<c:set var="config" value="${frd.config}"/>
 	<c:set var="lastModifyUiid" value="${u:uiid()}"/>
 	<div id="${lastModifyUiid}">
-		<c:set var="lastModifyObject" value="${config}"/>
+		<c:set var="modified" value="${config}"/>
 		<%@ include file="/WEB-INF/jspf/last_modify_hiddens.jsp"%>
 	</div>
 

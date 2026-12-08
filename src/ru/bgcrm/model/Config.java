@@ -7,6 +7,8 @@ import java.util.stream.Collectors;
 import org.bgerp.app.cfg.ConfigMap;
 import org.bgerp.app.cfg.Preferences;
 import org.bgerp.model.base.IdTitle;
+import org.bgerp.model.base.LastMod;
+import org.bgerp.model.base.iface.Modified;
 import org.bgerp.util.Dynamic;
 
 import ru.bgcrm.plugin.Plugin;
@@ -17,7 +19,7 @@ import ru.bgcrm.plugin.PluginManager;
  *
  * @author Shamil Vakhitov
  */
-public class Config extends IdTitle implements LastModifySupport {
+public class Config extends IdTitle implements Modified {
     public static final String INCLUDE_PREFIX = "include.";
 
     private boolean active;
@@ -28,8 +30,8 @@ public class Config extends IdTitle implements LastModifySupport {
     /** Included configurations */
     private List<Config> includes;
     /** Parsed key-value pairs */
-    private ConfigMap valueMap = new Preferences();
-    private LastModify lastModify = new LastModify();
+    private ConfigMap valueMap;
+    private LastMod lastMod = new LastMod();
 
     /**
      * @return {@code true} if it's the main active configuration
@@ -83,12 +85,12 @@ public class Config extends IdTitle implements LastModifySupport {
         return valueMap;
     }
 
-    public LastModify getLastModify() {
-        return lastModify;
+    public LastMod getLastMod() {
+        return lastMod;
     }
 
-    public void setLastModify(LastModify lastModify) {
-        this.lastModify = lastModify;
+    public void setLastMod(LastMod value) {
+        this.lastMod = value;
     }
 
     /**

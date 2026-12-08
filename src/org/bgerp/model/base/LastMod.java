@@ -1,4 +1,4 @@
-package ru.bgcrm.model;
+package org.bgerp.model.base;
 
 import java.text.ParseException;
 import java.text.SimpleDateFormat;
@@ -9,23 +9,23 @@ import ru.bgcrm.util.TimeUtils;
 
 import com.fasterxml.jackson.annotation.JsonFormat;
 
-public class LastModify {
+public class LastMod {
     private int userId;
     @JsonFormat(shape = JsonFormat.Shape.STRING, pattern = TimeUtils.PATTERN_YYYYMMDDHHMMSS)
     private Date time;
 
-    public LastModify() {
+    public LastMod() {
     }
 
-    public LastModify(int userId, Date time) {
+    public LastMod(int userId, Date time) {
         this.userId = userId;
         this.time = time;
     }
 
-    public LastModify(DynActionForm form) {
+    public LastMod(DynActionForm form) {
         try {
-            this.userId = form.getParamInt("lastModifyUserId");
-            this.time = new SimpleDateFormat(TimeUtils.PATTERN_YYYYMMDDHHMMSS).parse(form.getParam("lastModifyTime"));
+            this.userId = form.getParamInt("lastModUserId");
+            this.time = new SimpleDateFormat(TimeUtils.PATTERN_YYYYMMDDHHMMSS).parse(form.getParam("lastModTime"));
         } catch (ParseException e) {
             this.userId = form.getUserId();
             this.time = new Date();

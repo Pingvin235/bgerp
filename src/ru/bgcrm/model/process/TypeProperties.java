@@ -10,11 +10,12 @@ import java.util.stream.Collectors;
 
 import org.bgerp.app.cfg.ConfigMap;
 import org.bgerp.app.cfg.Preferences;
+import org.bgerp.model.base.LastMod;
+import org.bgerp.model.base.iface.Modified;
 import org.bgerp.model.process.ProcessGroups;
 import org.bgerp.util.Dynamic;
 import org.bgerp.util.Log;
 
-import ru.bgcrm.model.LastModify;
 import ru.bgcrm.model.process.TransactionProperties.TransactionKey;
 import ru.bgcrm.util.Utils;
 
@@ -23,7 +24,7 @@ import ru.bgcrm.util.Utils;
  *
  * @author Shamil Vakhitov
  */
-public class TypeProperties {
+public class TypeProperties implements Modified {
     private static final Log log = Log.getLog();
 
     /** Creation status */
@@ -43,7 +44,7 @@ public class TypeProperties {
     /** Allowed groups */
     private ProcessGroups allowedGroups = new ProcessGroups();
 
-    private LastModify lastModify = new LastModify();
+    private LastMod lastMod = new LastMod();
 
     // first key - "from status", second key - "to status"
     private Map<TransactionKey, TransactionProperties> transactionPropertiesMap = new HashMap<>();
@@ -54,10 +55,10 @@ public class TypeProperties {
     public TypeProperties() {
     }
 
-    public TypeProperties(String data, String config, LastModify lastModify) {
+    public TypeProperties(String data, String config, LastMod lastMod) {
         transactionPropertiesMap.clear();
 
-        this.lastModify = lastModify;
+        this.lastMod = lastMod;
 
         Preferences configMap = new Preferences(data);
 
@@ -250,12 +251,12 @@ public class TypeProperties {
         this.allowedGroups = allowedGroups;
     }
 
-    public LastModify getLastModify() {
-        return lastModify;
+    public LastMod getLastMod() {
+        return lastMod;
     }
 
-    public void setLastModify(LastModify lastModify) {
-        this.lastModify = lastModify;
+    public void setLastMod(LastMod value) {
+        this.lastMod = value;
     }
 
     public Wizard getWizard() {

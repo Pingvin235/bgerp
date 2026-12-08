@@ -6,11 +6,11 @@ import org.bgerp.app.cfg.Preferences;
 import org.bgerp.app.cfg.Setup;
 import org.bgerp.itest.kernel.config.ConfigTest;
 import org.bgerp.itest.kernel.db.DbTest;
+import org.bgerp.model.base.LastMod;
 import org.testng.Assert;
 
 import ru.bgcrm.dao.ConfigDAO;
 import ru.bgcrm.model.Config;
-import ru.bgcrm.model.LastModify;
 import ru.bgcrm.model.user.User;
 import ru.bgcrm.plugin.Plugin;
 
@@ -19,7 +19,7 @@ public class ConfigHelper {
     public static Config createConfig(String title, String content) {
         Config config = new Config();
         config.setTitle(title);
-        config.setLastModify(new LastModify(User.USER_SYSTEM_ID, new Date()));
+        config.setLastMod(new LastMod(User.USER_SYSTEM_ID, new Date()));
         config.setData(content);
         return config;
     }
@@ -40,7 +40,7 @@ public class ConfigHelper {
         config.setParentId(ConfigTest.configMainId);
         config.setTitle(title);
         config.setData(content);
-        config.getLastModify().setTime(new Date());
+        config.getLastMod().setTime(new Date());
 
         dao.updateGlobalConfig(config);
 

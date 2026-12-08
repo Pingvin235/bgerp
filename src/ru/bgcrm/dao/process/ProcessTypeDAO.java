@@ -15,11 +15,11 @@ import java.util.Set;
 
 import org.bgerp.app.exception.BGException;
 import org.bgerp.cache.ProcessTypeCache;
+import org.bgerp.dao.ModifiedHelper;
 import org.bgerp.model.Pageable;
 import org.bgerp.util.sql.PreparedQuery;
 
 import ru.bgcrm.dao.CommonDAO;
-import ru.bgcrm.dao.LastModifyDAO;
 import ru.bgcrm.model.Page;
 import ru.bgcrm.model.process.ProcessType;
 import ru.bgcrm.model.process.Status;
@@ -266,7 +266,7 @@ public class ProcessTypeDAO extends CommonDAO {
             query.append(SQL_UPDATE);
             query.append(TABLE_PROCESS_TYPE);
             query.append(SQL_SET);
-            query.append("data=?, config=?, " + LastModifyDAO.LAST_MODIFY_COLUMNS);
+            query.append("data=?, config=?, " + ModifiedHelper.COLUMNS);
             query.append(SQL_WHERE);
             query.append("id=?");
 
@@ -275,7 +275,7 @@ public class ProcessTypeDAO extends CommonDAO {
             PreparedStatement ps = con.prepareStatement(query.toString());
             ps.setString(1, properties.serializeToData());
             ps.setString(2, properties.getConfig());
-            LastModifyDAO.setLastModifyFields(ps, 3, 4, type.getProperties().getLastModify());
+            ModifiedHelper.setLastModFields(ps, 3, 4, type.getProperties());
             ps.setInt(5, type.getId());
             ps.executeUpdate();
 
@@ -342,7 +342,7 @@ public class ProcessTypeDAO extends CommonDAO {
         type.setParentId(rs.getInt("parent_id"));
         type.setUseParentProperties(rs.getBoolean("use_parent_props"));
         if (loadFull) {
-            type.setProperties(new TypeProperties(rs.getString("data"), rs.getString("config"), LastModifyDAO.getLastModify(rs)));
+            type.setProperties(new TypeProperties(rs.getString("data"), rs.getString("config"), ModifiedHelper.getLastMod(rs)));
         }
 
         return type;

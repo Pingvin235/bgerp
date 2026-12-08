@@ -22,6 +22,7 @@ import org.bgerp.cache.ProcessQueueCache;
 import org.bgerp.cache.ProcessTypeCache;
 import org.bgerp.dao.param.ParamDAO;
 import org.bgerp.model.Pageable;
+import org.bgerp.model.base.LastMod;
 import org.bgerp.model.process.ProcessGroups;
 import org.bgerp.util.sql.LikePattern;
 
@@ -31,7 +32,6 @@ import ru.bgcrm.dao.process.ProcessTypeDAO;
 import ru.bgcrm.dao.process.QueueDAO;
 import ru.bgcrm.dao.process.StatusDAO;
 import ru.bgcrm.dao.user.UserPermsetDAO;
-import ru.bgcrm.model.LastModify;
 import ru.bgcrm.model.process.Process;
 import ru.bgcrm.model.process.ProcessType;
 import ru.bgcrm.model.process.Status;
@@ -280,10 +280,9 @@ public class ProcessAction extends BaseAction {
         queue.setTitle(form.getParam("title"));
         queue.setConfig(form.getParam("config"));
         queue.setProcessTypeIds(form.getParamValues("type"));
-        queue.setLastModify(new LastModify(form.getUserId(), new Date()));
+        queue.setLastMod(new LastMod(form.getUserId(), new Date()));
 
-        Queue oldQueue = queueDAO.getQueue(form.getId());
-        checkModified(oldQueue == null ? new LastModify() : oldQueue.getLastModify(), form);
+        checkModified(queueDAO.getQueue(form.getId()), form);
 
         queueDAO.updateQueue(queue, form.getUserId());
 
@@ -377,7 +376,7 @@ public class ProcessAction extends BaseAction {
                 throw new BGException("Попытка сохранения пустой конфигурации.");
             }
 
-            checkModified(properties.getLastModify(), form);
+            checkModified(properties, form);
 
             Preferences.processIncludes(configDao, properties.getConfig(), true);
 

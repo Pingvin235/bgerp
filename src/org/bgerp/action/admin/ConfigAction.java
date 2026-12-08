@@ -99,7 +99,8 @@ public class ConfigAction extends BaseAction {
 
         Preferences.processIncludes(configDAO, config.getData(), true);
 
-        checkModified(config.getLastModify(), form);
+        checkModified(config, form);
+
         configDAO.updateGlobalConfig(config);
 
         if (config.isActive())
@@ -126,9 +127,9 @@ public class ConfigAction extends BaseAction {
             config.setTitle(l.l("Новая конфигурация"));
         }
 
-        var dao = new ConfigDAO(conSet.getConnection());
-        checkModified(config.getLastModify(), form);
-        dao.updateGlobalConfig(config);
+        checkModified(config, form);
+
+        new ConfigDAO(conSet.getConnection()).updateGlobalConfig(config);
 
         EventProcessor.processEvent(new SetupChangedEvent(form), conSet);
 

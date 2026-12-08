@@ -12,6 +12,7 @@ import java.util.Set;
 import java.util.TreeMap;
 
 import org.apache.commons.collections4.CollectionUtils;
+import org.bgerp.dao.ModifiedHelper;
 import org.bgerp.model.Pageable;
 
 import ru.bgcrm.model.Config;
@@ -98,7 +99,7 @@ public class ConfigDAO extends CommonDAO {
         ResultSet rs = ps.executeQuery();
         while (rs.next()) {
             config = getGlobalConfigFromRs(rs);
-            LastModifyDAO.setLastModify(config, rs);
+            ModifiedHelper.setLastMod(config, rs);
         }
         ps.close();
 
@@ -180,12 +181,12 @@ public class ConfigDAO extends CommonDAO {
             query.append(SQL_INSERT_INTO);
             query.append(TABLE_CONFIG_GLOBAL);
             query.append(SQL_SET);
-            query.append("title=?, data=?, parent_id=?, " + LastModifyDAO.LAST_MODIFY_COLUMNS);
+            query.append("title=?, data=?, parent_id=?, " + ModifiedHelper.COLUMNS);
             PreparedStatement ps = con.prepareStatement(query.toString(), PreparedStatement.RETURN_GENERATED_KEYS);
             ps.setString(index++, config.getTitle());
             ps.setString(index++, config.getData());
             ps.setInt(index++, config.getParentId());
-            LastModifyDAO.setLastModifyFields(ps, index++, index++, config.getLastModify());
+            ModifiedHelper.setLastModFields(ps, index++, index++, config);
             ps.executeUpdate();
             config.setId(lastInsertId(ps));
             ps.close();
@@ -194,14 +195,14 @@ public class ConfigDAO extends CommonDAO {
             query.append(SQL_UPDATE);
             query.append(TABLE_CONFIG_GLOBAL);
             query.append(SQL_SET);
-            query.append("title=?, data=?, parent_id=?, " + LastModifyDAO.LAST_MODIFY_COLUMNS);
+            query.append("title=?, data=?, parent_id=?, " + ModifiedHelper.COLUMNS);
             query.append(SQL_WHERE);
             query.append("id=?");
             PreparedStatement ps = con.prepareStatement(query.toString());
             ps.setString(index++, config.getTitle());
             ps.setString(index++, config.getData());
             ps.setInt(index++, config.getParentId());
-            LastModifyDAO.setLastModifyFields(ps, index++, index++, config.getLastModify());
+            ModifiedHelper.setLastModFields(ps, index++, index++, config);
             ps.setInt(index++, config.getId());
             ps.executeUpdate();
             ps.close();

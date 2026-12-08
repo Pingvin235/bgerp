@@ -18,7 +18,7 @@
 	<input type="hidden" name="returnUrl" value="${form.returnUrl}"/>
 	<html:hidden property="id"/>
 
-	<c:set var="lastModifyObject" value="${frd.properties}"/>
+	<c:set var="modified" value="${frd.properties}"/>
 	<%@ include file="/WEB-INF/jspf/last_modify_hiddens.jsp"%>
 
 	<ul>

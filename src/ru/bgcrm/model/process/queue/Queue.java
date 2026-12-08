@@ -17,6 +17,8 @@ import org.bgerp.app.cfg.Preferences;
 import org.bgerp.app.cfg.bean.Bean;
 import org.bgerp.cache.ParameterCache;
 import org.bgerp.model.base.IdTitle;
+import org.bgerp.model.base.LastMod;
+import org.bgerp.model.base.iface.Modified;
 import org.bgerp.model.param.Parameter;
 import org.bgerp.model.process.queue.ProcessAction;
 import org.bgerp.model.process.queue.column.Column;
@@ -35,11 +37,10 @@ import org.bgerp.util.Dynamic;
 import org.bgerp.util.Log;
 
 import javassist.NotFoundException;
-import ru.bgcrm.model.LastModify;
 import ru.bgcrm.struts.form.DynActionForm;
 import ru.bgcrm.util.Utils;
 
-public class Queue extends IdTitle {
+public class Queue extends IdTitle implements Modified {
     private static final Log log = Log.getLog();
 
     public static final String MEDIA_HTML = "html";
@@ -65,7 +66,7 @@ public class Queue extends IdTitle {
     private final List<ProcessAction> actionList = new ArrayList<>();
     private final List<IdTitle> createAllowedProcessList = new ArrayList<>();
 
-    private LastModify lastModify = new LastModify();
+    private LastMod lastMod = new LastMod();
 
     public Queue() {}
 
@@ -246,12 +247,12 @@ public class Queue extends IdTitle {
         return createAllowedProcessList;
     }
 
-    public LastModify getLastModify() {
-        return lastModify;
+    public LastMod getLastMod() {
+        return lastMod;
     }
 
-    public void setLastModify(LastModify lastModify) {
-        this.lastModify = lastModify;
+    public void setLastMod(LastMod value) {
+        this.lastMod = value;
     }
 
     public String getOpenUrl() {
