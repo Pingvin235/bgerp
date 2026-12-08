@@ -24,8 +24,8 @@ public class CacheHolder<C extends Cache<C>> {
     public C getInstance() {
         synchronized (factory) {
             if (cache == null || !cache.isValid()) {
-                log.info("Creating new cache instance");
                 cache = factory.newInstance();
+                log.info("Created new cache instance of {}", cache.getClass().getSimpleName());
             }
         }
         return cache;
