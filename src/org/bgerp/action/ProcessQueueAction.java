@@ -286,7 +286,7 @@ public class ProcessQueueAction extends ProcessAction {
         new UserDAO(connectionSet.getConnection()).updatePersonalization(configBefore, form.getUser());
 
         if (!form.getUser().getQueueIds().contains(form.getId())) {
-            throw new BGMessageException("Вам не разрешён доступ к очереди процессов с ID={}", form.getId());
+            throw new BGMessageException("You are not allowed to access the process queue with ID={}", form.getId());
         }
 
         Queue queue = ProcessQueueCache.getQueue(form.getId(), form.getUser());

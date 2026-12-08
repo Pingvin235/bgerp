@@ -34,7 +34,7 @@
 	<jsp:useBean id="curdate" class="java.util.Date"/>
 
 	<button class="btn-white combo mr1 mb1" id="${uiidMoreButton}">
-		<div class="text-value">${l.l('Ещё')}</div>
+		<div class="text-value">${l.l('More')}</div>
 		<div class="icon ti-angle-down"></div>
 		<script>
 			$(function () {
@@ -84,7 +84,7 @@
 						${getSavedSetId}
 						$$.ajax.post('/user/process/queue.do?method=queueSavedFilterSet&queueId=${queue.id}&id=' + savedSetId + '&command=delete').done(() => {
 							processQueueFilterSetSelect(${queue.id})
-						})">${l.l('Удалить')}</a>
+						})">${l.l('Delete')}</a>
 				</li>
 				<li id="savedFilters" ${hideWhenFullFilter}>
 					<a onclick="
@@ -130,7 +130,7 @@
 				const savedSetId = $$.process.queue.filter.savedSetId('${queue.id}');
 				window.location.href = $$.ajax.formUrl($('#processQueueFilter form#' + ${queue.id} + '-' + savedSetId)) +'&xls=1';
 			</c:set>
-			<li><a onclick="${xls}">${l.l('Выгрузка в Excel')}</a></li>
+			<li><a onclick="${xls}">${l.l('Export to Excel')}</a></li>
 		</c:if>
 	</ui:popup-menu><%--
 	processors
@@ -150,7 +150,7 @@
 				<c:set var="doScript">
 					const processIds = getCheckedProcessIds();
 					if (!processIds) {
-						alert('${l.l('Выберите процессы!')}');
+						alert('${l.l('Select processes!')}');
 						return;
 					}
 
@@ -185,7 +185,7 @@
 		<input type="text" name="title" placeholder="${l.l('Title')}" size="20"/>
 
 		<ui:button type="ok"
-			onclick="if (this.form.title.value == '') { alert('${l.l('Введите название!')}'); return; }
+			onclick="if (this.form.title.value == '') { alert('${l.l('Input title!')}'); return; }
 					this.form.url.value = $$.ajax.formUrl($('#processQueueFilter').find('form#${queue.id}-0'), ['page.pageIndex', 'savedFilterSetId']);
 					$$.ajax.post(this).done(() => { processQueueFilterSetSelect(${queue.id}) })"/>
 		<ui:button type="cancel" onclick="$(this.form).hide()"/>
@@ -222,14 +222,14 @@
 		</script>
 
 		<%-- the functionality was hidden at 20.11.2026, remove it completely later if no one is interested about
-		<button class="btn-white btn-icon" onclick="showCommonFiltersMenu()" title="${l.l('Общие фильтры')}"><i class="ti-filter"></i></button>
+		<button class="btn-white btn-icon" onclick="showCommonFiltersMenu()" title="${l.l('Common filters')}"><i class="ti-filter"></i></button>
 		--%>
 
 		<div id="commonFiltersPanel" class="box" style="display:none;">
-			<button onclick="importFilterFromCommons()" title="${l.l('Импорт себе общего фильтра')}" class="btn-white btn-icon"><i class="ti-arrow-left"></i></button>
-			<button onclick="exportFilterToCommons()" title="${l.l('Экспорт своего фильтра в общие')}" class="btn-white btn-icon"><i class="ti-arrow-right"></i></button>
-			<button onclick="deleteFilterFromCommons()" title="${l.l('Удалить общий фильтр')}" class="btn-white btn-icon"><i class="ti-trash"></i></button>
-			<ui:combo-single name="currentCommonFilter" prefixText="${l.l('Общий фильтр')}:" list="${commonConfig.queueSavedCommonFilterSetsMap[queue.id]}"
+			<button onclick="importFilterFromCommons()" title="${l.l('Import common filter')}" class="btn-white btn-icon"><i class="ti-arrow-left"></i></button>
+			<button onclick="exportFilterToCommons()" title="${l.l('Export filter to common')}" class="btn-white btn-icon"><i class="ti-arrow-right"></i></button>
+			<button onclick="deleteFilterFromCommons()" title="${l.l('Delete common filter')}" class="btn-white btn-icon"><i class="ti-trash"></i></button>
+			<ui:combo-single name="currentCommonFilter" prefixText="${l.l('Common filter')}:" list="${commonConfig.queueSavedCommonFilterSetsMap[queue.id]}"
 				style="display: inline-block;" widthTextValue="100px"/>
 		</div>
 	</div>
@@ -320,7 +320,7 @@
 
 					<c:if test="${filterFromList.type == 'status'}">
 						<c:set var="filter" value="${filterFromList}"/>
-						<c:set var="title" value="${l.l('Статусы')}"/>
+						<c:set var="title" value="${l.l('Statuses')}"/>
 						<c:set var="code">
 							<u:sc>
 								<c:set var="paramName" value="status"/>
@@ -411,10 +411,10 @@
 							<c:set var="dateTo" value="${savedParamsFilters.get('dateCreateTo')}"/>
 						</c:if>
 
-						<c:set var="title" value="${l.l('Дата создания')}"/>
+						<c:set var="title" value="${l.l('Creation date')}"/>
 						<c:set var="code">
-							${l.l('Создан с')}&nbsp;<ui:date-time name="dateCreateFrom" value="${dateFrom}"/>
-							${l.l('по')}&nbsp;<ui:date-time name="dateCreateTo" value="${dateTo}"/>
+							${l.l('Created from')}&nbsp;<ui:date-time name="dateCreateFrom" value="${dateFrom}"/>
+							${l.l('to')}&nbsp;<ui:date-time name="dateCreateTo" value="${dateTo}"/>
 						</c:set>
 
 						<%@ include file="filter/item.jsp"%>
@@ -441,10 +441,10 @@
 							<c:set var="dateTo" value="${savedParamsFilters.get('dateCloseTo')}"/>
 						</c:if>
 
-						<c:set var="title" value="${l.l('Дата закрытия')}"/>
+						<c:set var="title" value="${l.l('Closing date')}"/>
 						<c:set var="code">
-							${l.l('Закрыт с')}&nbsp;<ui:date-time name="dateCloseFrom" value="${dateFrom}"/>
-							${l.l('по')}&nbsp;<ui:date-time name="dateCloseTo" value="${dateTo}"/>
+							${l.l('Closed from')}&nbsp;<ui:date-time name="dateCloseFrom" value="${dateFrom}"/>
+							${l.l('to')}&nbsp;<ui:date-time name="dateCloseTo" value="${dateTo}"/>
 						</c:set>
 
 						<%@ include file="filter/item.jsp"%>
@@ -463,10 +463,10 @@
 									prefixText="${l.l('Status')}:" widthTextValue="8em"/>
 
 								<c:set var="paramName" value="dateStatusFrom"/>
-								&nbsp;${l.l('с')}&nbsp;<ui:date-time name="${paramName}" value="${savedParamsFilters.get(paramName)}"/>
+								&nbsp;${l.l('from')}&nbsp;<ui:date-time name="${paramName}" value="${savedParamsFilters.get(paramName)}"/>
 
 								<c:set var="paramName" value="dateStatusTo"/>
-								${l.l('по')}&nbsp;<ui:date-time name="${paramName}" value="${savedParamsFilters.get(paramName)}"/>
+								${l.l('to')}&nbsp;<ui:date-time name="${paramName}" value="${savedParamsFilters.get(paramName)}"/>
 							</u:sc>
 						</c:set>
 
@@ -493,10 +493,10 @@
 						<c:set var="filter" value="${filterFromList}"/>
 						<c:set var="title">
 							<c:if test="${filterFromList.type == 'create_user'}">
-								${l.l('Создал')}
+								${l.l('Created by')}
 							</c:if>
 							<c:if test="${filterFromList.type == 'close_user'}">
-								${l.l('Закрыл')}
+								${l.l('Closed by')}
 							</c:if>
 						</c:set>
 						<c:set var="code">
@@ -542,7 +542,7 @@
 			<c:set var="id" value="${u:uiid()}"/>
 			<c:set var="onChange" value="$$.process.queue.filter.showSelected('${id}', '${selectorForm}')"/>
 
-			<ui:combo-check id="${id}" valuesHtml="${valuesHtml}" onChange="${onChange}" prefixText="${l.l('Фильтры')}:" styleClass="mr1 filtersSelect" widthTextValue="5em"/>
+			<ui:combo-check id="${id}" valuesHtml="${valuesHtml}" onChange="${onChange}" prefixText="${l.l('Filters')}:" styleClass="mr1 filtersSelect" widthTextValue="5em"/>
 
 			<script style="display: none;">
 				$(function () {
@@ -570,9 +570,9 @@
 						</c:if>
 					</c:forEach>
 
-					<ui:combo-single value="${value}" name="sort" prefixText="${l.l('Сорт.')}:" widthTextValue="50px" >
+					<ui:combo-single value="${value}" name="sort" prefixText="${l.l('Order')}:" widthTextValue="50px" >
 						<jsp:attribute name="valuesHtml">
-							<li value="0">- ${l.l('нет')} -</li>
+							<li value="0">- ${l.l('no')} -</li>
 							<c:forEach var="mode" items="${queue.sortSet.modeList}" varStatus="statusItem">
 								<li value="${mode.orderExpression}">${mode.title}</li>
 							</c:forEach>

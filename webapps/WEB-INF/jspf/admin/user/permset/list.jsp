@@ -14,7 +14,7 @@
 
 	<ui:input-text name="filter" styleClass="ml1" value="${form.param.filter}" placeholder="${l.l('Filter')}" size="40"
 		onChange="$$.ajax.loadContent(this)"
-		title="${l.l('Фильтр по наименованию, комментарию, конфигурации, параметрам действий')}"/>
+		title="${l.l('Filter by name, comment, configuration, action parameters')}"/>
 
 	<ui:page-control/>
 </html:form>
@@ -49,7 +49,7 @@
 						.done(() => $$.ajax.loadContent('${form.requestUrl}', this))"/>
 
 				<button type="button" class="btn-white btn-small icon"
-					title="${l.l('Заменить права набора на права из другого набора')}"
+					title="${l.l('Replace set permissions with permissions from another set')}"
 					onclick="$('#${uiid} > input').hide(); $('#${uiid} > form').css('display', 'inline');"><i class="ti-import"></i></button>
 
 				<html:form style="display: none;" action="/admin/user" onsubmit="return false;" styleClass="ml1">

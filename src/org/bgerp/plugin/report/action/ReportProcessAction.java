@@ -75,7 +75,7 @@ public class ReportProcessAction extends ReportActionBase {
 
     @Override
     public String getTitle() {
-        return org.bgerp.plugin.kernel.Plugin.INSTANCE.getLocalizer().l("Процессы");
+        return org.bgerp.plugin.kernel.Plugin.INSTANCE.getLocalizer().l("Processes");
     }
 
     @Override

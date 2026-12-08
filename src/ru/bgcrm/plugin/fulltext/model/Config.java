@@ -50,11 +50,11 @@ public class Config extends org.bgerp.app.cfg.Config {
 
         // TODO: Set up an entity title directory somewhere in the system?
         if (objectTypeMap.containsKey(Customer.OBJECT_TYPE))
-            objectTypeList.add(new IdStringTitle(Customer.OBJECT_TYPE, "Контрагент"));
+            objectTypeList.add(new IdStringTitle(Customer.OBJECT_TYPE, "Customer"));
         if (objectTypeMap.containsKey(Process.OBJECT_TYPE))
-            objectTypeList.add(new IdStringTitle(Process.OBJECT_TYPE, "Процесс"));
+            objectTypeList.add(new IdStringTitle(Process.OBJECT_TYPE, "Process"));
         if (objectTypeMap.containsKey(Message.OBJECT_TYPE))
-            objectTypeList.add(new IdStringTitle(Message.OBJECT_TYPE, "Сообщения"));
+            objectTypeList.add(new IdStringTitle(Message.OBJECT_TYPE, "Messages"));
     }
 
     public int getIndexDelay() {

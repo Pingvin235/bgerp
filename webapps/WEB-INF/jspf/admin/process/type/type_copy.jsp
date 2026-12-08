@@ -7,7 +7,7 @@
 	<input type="hidden" name="method" value="typeCopy"/>
 	<input type="hidden" name="id" value="${form.param.id}"/>
 	<div class="mb1">
-		<b>${l.l('Копировать свойства из')}:</b>
+		<b>${l.l('Copy properties from')}:</b>
 	</div>
 	<div class="mb1">
 		<ui:select-single

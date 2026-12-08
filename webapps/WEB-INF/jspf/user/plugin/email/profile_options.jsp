@@ -3,7 +3,7 @@
 
 <tr>
 	<td nowrap="nowrap">
-		${l.l('TagBox ввод Email в сообщениях')}
+		${l.l('TagBox input Email in messages')}
 	</td>
 	<td>
 		<c:set var="key" value="iface.email.message.tag-box.disable"/>

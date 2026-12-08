@@ -7,7 +7,7 @@
 	<tr>
 		<td width="30">&nbsp;</td>
 		<td width="30">ID</td>
-		<td width="100%">${l.l('Страна')}</td>
+		<td width="100%">${l.l('Country')}</td>
 	</tr>
 	<c:forEach var="item" items="${frd.list}" varStatus="status">
 		<tr>

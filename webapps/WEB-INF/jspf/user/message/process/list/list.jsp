@@ -37,7 +37,7 @@
 			<jsp:attribute name="valuesHtml">
 				<li value="0">${l.l('All')}</li>
 				<c:if test="${frd.tagIds.contains(u:int(TAG_ATTACH_ID))}">
-					<li value="${TAG_ATTACH_ID}">${l.l('Вложение')}</li>
+					<li value="${TAG_ATTACH_ID}">${l.l('Attach')}</li>
 				</c:if>
 				<c:if test="${frd.tagIds.contains(u:int(TAG_UNREAD_ID))}">
 					<li value="${TAG_UNREAD_ID}">${l.l('Unread')}</li>
@@ -133,11 +133,11 @@
 								<div>
 									#${message.id}&nbsp;${messageType.title}<c:if test="${not empty message.subject}"> | ${message.subject}</c:if>
 									<c:if test="${message.processId ne form.param.processId}">
-										&#32;${l.l('из')}&#32;<ui:process-link id="${message.processId}"/>
+										&#32;${l.l('of')}&#32;<ui:process-link id="${message.processId}"/>
 									</c:if>
 								</div>
 								<div class="mt05">
-									${l.l('Создано')}: ${tu.format(message.fromTime, 'ymdhm')} (<ui:user-link id="${message.userId}"/>)
+									${l.l('Created')}: ${tu.format(message.fromTime, 'ymdhm')} (<ui:user-link id="${message.userId}"/>)
 								</div>
 							</div>
 						</c:when>
@@ -224,7 +224,7 @@
 					<ui:popup-menu id="${menuUiid}" style="display: inline-block;">
 						<li><a href="#" onclick="$$.message.lineBreak(this, '${messageTextUiid}'); return false;">
 							<i class="ti-check" style="display: none;"></i>
-							${l.l('Вкл./выкл. разрывы строк')}
+							${l.l('Toggle line breaks')}
 						</a></li>
 						<ui:when type="user">
 							<c:if test="${allowedTags}">
@@ -254,22 +254,22 @@
 									">${l.l('Mark as unread')}</a></li>
 							</c:if>
 							<li>
-								<a href="#">${l.l('Изменить процесс на')}</a>
+								<a href="#">${l.l('Change process to')}</a>
 								<ul>
-									<li><a href="#" onclick="${actionButtonStartEditMerge} $('#${linkFormUiid}')${actionButtonStartEdit}">${l.l('Другой существующий')}</a></li>
+									<li><a href="#" onclick="${actionButtonStartEditMerge} $('#${linkFormUiid}')${actionButtonStartEdit}">${l.l('Another existing')}</a></li>
 
 									<c:if test="${messageType.processChangeSupport}">
 										<c:forTokens items = " ,processDepend,processMade,processLink" delims = "," var = "linkType">
 											<c:set var="linkTypeTitle">
 												<c:choose>
-													<c:when test="${linkType eq 'processDepend'}">${l.l('Зависящую')}</c:when>
-													<c:when test="${linkType eq 'processMade'}">${l.l('Порождённую')}</c:when>
-													<c:when test="${linkType eq 'processLink'}">${l.l('Ссылаемую')}</c:when>
-													<c:otherwise>${l.l('Независимую')}</c:otherwise>
+													<c:when test="${linkType eq 'processDepend'}">${l.l('Dependent')}</c:when>
+													<c:when test="${linkType eq 'processMade'}">${l.l('Made')}</c:when>
+													<c:when test="${linkType eq 'processLink'}">${l.l('Linked')}</c:when>
+													<c:otherwise>${l.l('Independent')}</c:otherwise>
 												</c:choose>
 											</c:set>
 											<c:set var="command">
-												if (confirm('${l.l('Изменить процесс сообщения на {} копию текущего процесса?', linkTypeTitle)}')) {
+												if (confirm('${l.l('Change process of the message to {} copy of the current process?', linkTypeTitle)}')) {
 													<c:url var="url" value="${form.requestURI}">
 														<c:param name="method" value="messageUpdateProcessToCopy"/>
 														<c:param name="id" value="${message.id}"/>
@@ -283,7 +283,7 @@
 												}
 												return false;
 											</c:set>
-											<li><a href="#" onclick="${command}">${l.l('{} копию текущего', linkTypeTitle)}</a></li>
+											<li><a href="#" onclick="${command}">${l.l('{} copy of the current', linkTypeTitle)}</a></li>
 										</c:forTokens>
 									</c:if>
 								</ul>
@@ -303,7 +303,7 @@
 										.load('${answerUrl}', $('#${editorContainerUiid}'))
 										.done(function () {$(window).scrollTop(150)});"/>
 
-								<li><a href="#" onclick="${answerCommand}return false;">${l.l('Ответить')}</a></li>
+								<li><a href="#" onclick="${answerCommand}return false;">${l.l('Replay')}</a></li>
 							</c:if>
 
 							<c:if test="${form.user.id == message.userId or ctxUser.checkPerm(ACTION_MODIFY_NOT_OWNED)}">
@@ -319,7 +319,7 @@
 									<li><a href="#" onclick="$$.lock.add('${message.lockEdit}').done(() => {
 											$$.ajax.load('${editUrl}', $('#${editorContainerUiid}')).done(() => $(window).scrollTop(150));
 										});
-										return false;">${l.l('Редактировать')}</a></li>
+										return false;">${l.l('Edit')}</a></li>
 								</c:if>
 
 								<c:if test="${messageType.isRemovable(message) and ctxUser.checkPerm('/user/message:processMessageDelete')}">
@@ -330,12 +330,12 @@
 
 									<li>
 										<a href="#" onclick="
-										if (confirm('${l.l('Удалить сообщение?')}'))
+										if (confirm('${l.l('Delete the message?')}'))
 											$$.ajax.post('${deleteUrl}').done(() => {
 												$$.ajax.load('${form.requestUrl}', $('#${formUiid}').parent());
 											});
 										return false;
-										"><i class="ti-trash"></i> ${l.l('Удалить')}</a>
+										"><i class="ti-trash"></i> ${l.l('Delete')}</a>
 									</li>
 								</c:if>
 							</c:if>
@@ -371,7 +371,7 @@
 			<c:if test="${not empty message.attachList}">
 				<tr>
 					<td style="border-top: none; display: block;">
-						${l.l('Вложения')}:
+						${l.l('Attachments')}:
 						<c:if test="${typeNote}">
 							<%@ include file="attachments.jsp"%>
 						</c:if>

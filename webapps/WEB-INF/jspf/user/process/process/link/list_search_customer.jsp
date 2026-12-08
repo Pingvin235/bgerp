@@ -1,7 +1,7 @@
 <%@ page contentType="text/html; charset=UTF-8"%>
 <%@ include file="/WEB-INF/jspf/taglibs.jsp"%>
 
-<h2>${l.l('Найдено')}: ${form.page.recordCount}, ${l.l('отображено')}: ${frd.list.size()}</h2>
+<h2>${l.l('Found')}: ${form.page.recordCount}, ${l.l('shown')}: ${frd.list.size()}</h2>
 
 <table class="data">
 	<tr>

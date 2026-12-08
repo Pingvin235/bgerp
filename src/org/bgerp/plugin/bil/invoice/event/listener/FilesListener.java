@@ -33,7 +33,7 @@ public class FilesListener {
             var l = Plugin.INSTANCE.getLocalizer();
 
             for (var invoice : result.getList())
-                e.addAnnouncedFile(new IdStringTitle(PREFIX + invoice.getId(), l.l("Счёт") + " " + invoice.getNumber()));
+                e.addAnnouncedFile(new IdStringTitle(PREFIX + invoice.getId(), l.l("Invoice") + " " + invoice.getNumber()));
         }, ProcessFilesEvent.class);
 
         EventProcessor.subscribe((e, conSet) -> {

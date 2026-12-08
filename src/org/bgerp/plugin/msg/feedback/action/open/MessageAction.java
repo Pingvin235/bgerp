@@ -104,7 +104,7 @@ public class MessageAction extends BaseAction {
 
         linkCustomers(conSet, email, processId);
 
-        form.getResponse().setMessage(l.l("Сообщение получено, ждите ответа на указанный Email"));
+        form.getResponse().setMessage(l.l("Message was received, wait for response on the email"));
 
         return json(conSet, form);
     }

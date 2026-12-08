@@ -43,10 +43,10 @@
 
 	<div id="title">
 		<div id="empty" class="status"></div>
-		<div title="${l.l('Буфер открытых объектов')}">
+		<div title="${l.l('Buffer of opened objects')}">
 			<ui:combo-single id="objectBuffer" name="object">
 				<jsp:attribute name="prefixText">
-					${l.l('Объектов в буфере')}:&nbsp;<span class="object-count">0</span>
+					${l.l('Objects in buffer')}:&nbsp;<span class="object-count">0</span>
 				</jsp:attribute>
 			</ui:combo-single>
 		</div>
@@ -68,15 +68,15 @@
 		<c:set var="uiidProfileMenu" value="${u:uiid()}"/>
 
 		<ul id="${uiidProfileMenu}" style="display: none;">
-			<li><ui:user-link id="${ctxUser.id}" text="${l.l('Профиль')}"/></li>
+			<li><ui:user-link id="${ctxUser.id}" text="${l.l('Profile')}"/></li>
 			<li><a href="/user/process/my" onclick="$$.shell.followLink(this.href, event)">${l.l('My Processes')}</a></li>
 			<%-- href is required for menu item --%>
-			<li><a href="#" onclick="$$.ajax.post('/login.do?method=logout').done(() => window.location.href = '/user'); return false;">${l.l('Выход')}</a></li>
+			<li><a href="#" onclick="$$.ajax.post('/login.do?method=logout').done(() => window.location.href = '/user'); return false;">${l.l('Logout')}</a></li>
 		</ul>
 
 		<ul id="activeContextMenu" style="display: none;">
-			<li><a href="#" onclick="$$.shell.closeOthers(); return false;">${l.l('Закрыть другие')}</a></li>
-			<li><a href="#" onclick="$$.shell.refreshCurrent(); return false;">${l.l('Обновить')}</a></li>
+			<li><a href="#" onclick="$$.shell.closeOthers(); return false;">${l.l('Close Others')}</a></li>
+			<li><a href="#" onclick="$$.shell.refreshCurrent(); return false;">${l.l('Refresh')}</a></li>
 		</ul>
 	</div>
 

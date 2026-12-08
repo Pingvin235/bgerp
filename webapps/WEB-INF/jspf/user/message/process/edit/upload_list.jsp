@@ -1,7 +1,7 @@
 <%@ page contentType="text/html; charset=UTF-8"%>
 <%@ include file="/WEB-INF/jspf/taglibs.jsp"%>
 
-<h2>${l.l('Вложения')}</h2>
+<h2>${l.l('Attachments')}</h2>
 <div class="upload-list in-mb05-all">
 	<%-- already stored attachments --%>
 	<c:forEach var="item" items="${message.attachList}">
@@ -17,7 +17,7 @@
 <div>
 	<ui:combo-single name="addFileId" style="width: 20em;">
 		<jsp:attribute name="valuesHtml">
-			<li value="0">${l.l('Выбрать файл')}</li>
+			<li value="0">${l.l('Select file')}</li>
 			<c:forEach var="file" items="${files}">
 				<li value="${file.id}">${file.title}</li>
 			</c:forEach>

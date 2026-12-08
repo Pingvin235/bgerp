@@ -20,8 +20,8 @@
 	<button class="btn-white icon" id="prev" onclick="return false"><i class="ti-angle-left"></i></button>
 	<button class="btn-white" id="month" onclick="return false"></button>
 	<button class="btn-white icon" id="next" onclick="return false"><i class="ti-angle-right"></i></button>
-	<input type="text" id="dayFrom" maxlength="2" name="${nameFrom}Day" value="${form.param[nameFrom.concat('Day')]}" placeholder="${l.l('с')}" title="${l.l('Day From')}"/>
-	<input type="text" id="dayTo" maxlength="2" name="${nameTo}Day" value="${form.param[nameTo.concat('Day')]}" placeholder="${l.l('по')}" title="${l.l('Day To')}"/>
+	<input type="text" id="dayFrom" maxlength="2" name="${nameFrom}Day" value="${form.param[nameFrom.concat('Day')]}" placeholder="${l.l('from')}" title="${l.l('Day From')}"/>
+	<input type="text" id="dayTo" maxlength="2" name="${nameTo}Day" value="${form.param[nameTo.concat('Day')]}" placeholder="${l.l('to')}" title="${l.l('Day To')}"/>
 </div>
 
 <script>

@@ -11,7 +11,7 @@
 	<h2>ID</h2>
 	<input type="text" readonly="readonly" value="${customer.id}"/>
 
-	<h2>${l.l('Название')}</h2>
+	<h2>${l.l('Title')}</h2>
 	<html:text property="title" value="${customer.title}" disabled="${customer.titlePatternId ne -1}"/>
 
 	<h2>${l.l('Title pattern')}</h2>
@@ -32,10 +32,10 @@
 	<h2>${l.l('Personal title pattern')}</h2>
 	<html:text property="titlePattern" disabled="${customer.titlePatternId ne 0}" value="${customer.titlePattern}"/>
 
-	<h2>${l.l('Группа параметров')}</h2>
+	<h2>${l.l('Parameter group')}</h2>
 	<ui:combo-single name="parameterGroupId" value="${customer.paramGroupId}">
 		<jsp:attribute name="valuesHtml">
-			<li value="0">${l.l('Группа не установлена (все параметры)')}</li>
+			<li value="0">${l.l('Group not set (all parameters)')}</li>
 			<c:forEach var="item" items="${parameterGroupList}">
 				<li value="${item.id}">${item.title}</li>
 			</c:forEach>

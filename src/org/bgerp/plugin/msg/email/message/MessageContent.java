@@ -138,11 +138,11 @@ public class MessageContent {
             return null;
 
         text
-            .append(l.l("Историю переписки вы можете посмотреть в приложенном файле History.txt"))
+            .append(l.l("Exchange history you can see in History.txt attachment."))
             .append("\n");
 
         var history = new StringBuilder(1000)
-            .append(l.l("История сообщений по процессу #{}", processId))
+            .append(l.l("Messages history for process #{}", processId))
             .append(":\n------------------------------------------");
 
         var typeConfig = setup.getConfig(MessageTypeConfig.class);
@@ -199,7 +199,7 @@ public class MessageContent {
         var url = config.url(process);
         if (Utils.notBlankString(url)) {
             text
-                .append(l.l("Карточка процесса: {}", url))
+                .append(l.l("Process card: {}", url))
                 .append("\n");
         }
     }

@@ -10,13 +10,13 @@
 	<input type="text" name="id" style="width: 100%" value="${message.id}" disabled="disabled"/>
 
 	<c:if test="${not empty message.createTime }">
-		<h2>${l.l('Создано')}</h2>
+		<h2>${l.l('Created')}</h2>
 		<h3>${tu.format(message.createTime, 'ymdhms')}</h3>
 	</c:if>
 
 	<c:choose>
 		<c:when test="${not empty message.sentTime }">
-			<h2>${l.l('Отправлено')}</h2>
+			<h2>${l.l('Sent')}</h2>
 			<h3>${tu.format(message.sentTime, 'ymdhms')}</h3>
 
 			<c:set var="disabled">disabled="disabled"</c:set>

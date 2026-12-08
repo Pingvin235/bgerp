@@ -26,7 +26,7 @@
 		<jsp:attribute name="valuesHtml">
 			<li value="${STATUS_ACTIVE}">${l.l('Active')}</li>
 			<li value="${STATUS_DISABLED}">${l.l('Blocked')}</li>
-			<li value="${STATUS_EXTERNAL}">${l.l('Внешние')}</li>
+			<li value="${STATUS_EXTERNAL}">${l.l('External')}</li>
 			<li value="-1">${l.l('All')}</li>
 		</jsp:attribute>
 	</ui:combo-single>
@@ -39,11 +39,11 @@
 			value="${form.param.group}"
 			onChange="${showCode}" placeholder="${l.l('Group')}" style="width: 15em;"/>
 
-		<ui:date-time name="date" placeholder="${l.l('Гр. на дату')}" value="${form.param.date}"/>
+		<ui:date-time name="date" placeholder="${l.l('Gr. on date')}" value="${form.param.date}"/>
 	</c:if>
 
 	<ui:select-single list="${ctxUserPermsetList}" name="permset" value="${form.param.permset}"
-		onChange="${showCode}" placeholder="${l.l('Набор прав')}" style="width: 15em;"/>
+		onChange="${showCode}" placeholder="${l.l('Permission set')}" style="width: 15em;"/>
 
 	<ui:button type="out" onclick="$$.ajax.loadContent(this);"/>
 
@@ -91,7 +91,7 @@
 				<c:choose>
 					<c:when test="${item.status eq STATUS_ACTIVE}">${l.l('Active')}</c:when>
 					<c:when test="${item.status eq STATUS_DISABLED}">${l.l('Blocked')}</c:when>
-					<c:when test="${item.status eq STATUS_EXTERNAL}">${l.l('Внешний')}</c:when>
+					<c:when test="${item.status eq STATUS_EXTERNAL}">${l.l('External')}</c:when>
 					<c:otherwise>${l.l('Неизвестный статус')} (${item.status})</c:otherwise>
 				</c:choose>
 			</td>

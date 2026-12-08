@@ -6,7 +6,7 @@
 <c:set var="paramLinkId" value="${u:uiid()}"></c:set>
 <c:set var="nextCommand" value="; $$.ajax.load(this.form, $('#${paramLinkId}').parent())"/>
 
-<h1>${l.l('Лог изменений параметров')}</h1>
+<h1>${l.l('Parameter change log')}</h1>
 
 <html:form action="/user/parameter" style="width: 100%;" styleId="${paramLinkId}">
 	<table style="width: 100%;" id="${paramLinkId}">
@@ -24,7 +24,7 @@
 		<tr>
 			<td>${l.l('Date')}</td>
 			<td>${l.l('User')}</td>
-			<td>${l.l('Параметр')}</td>
+			<td>${l.l('Parameter')}</td>
 			<td width="100%">${l.l('Value')}</td>
 		</tr>
 		<c:forEach var="logItem" items="${log}">

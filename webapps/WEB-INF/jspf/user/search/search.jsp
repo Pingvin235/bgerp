@@ -9,7 +9,7 @@
 		<u:sc>
 			<c:set var="onChange" value="$$.search.onObjectSelect()"/>
 
-			<ui:combo-single id="searchForm" name="searchMode" prefixText="${l.l('Искать')}:" onChange="${onChange}">
+			<ui:combo-single id="searchForm" name="searchMode" prefixText="${l.l('Search')}:" onChange="${onChange}">
 				<jsp:attribute name="valuesHtml">
 					<c:if test="${empty allowedForms or allowedForms.contains('customer')}">
 						<li value="customer">${l.l('Customer')}</li>
@@ -36,12 +36,12 @@
 				<html:hidden property="searchBy" />
 
 				<ui:input-text
-					name="title" placeholder="${l.l('Title')}" title="${l.l('Для поиска введите подстороку названия и нажмите Enter')}"
+					name="title" placeholder="${l.l('Title')}" title="${l.l('For searching input title substring and press Enter')}"
 					onChange="this.form.searchBy.value='title';
 							  $$.ajax.load(this.form, '#searchResult')"/>
 
 				<ui:input-text
-					name="id" placeholder="ID" title="${l.l('Для поиска введите код контрагента и нажмите Enter')}"
+					name="id" placeholder="ID" title="${l.l('For searching input customer ID and press Enter')}"
 					onChange="this.form.searchBy.value='id';
 							$$.ajax.load(this.form, '#searchResult')"/>
 
@@ -52,7 +52,7 @@
 				<%@ include file="search_text_filter.jsp"%>
 
 				<div>
-					<button type="button" class="btn-white" onclick="$('#searchForm-customer').each (function(){this.reset(); });">${l.l('Очистить')}</button>
+					<button type="button" class="btn-white" onclick="$('#searchForm-customer').each (function(){this.reset(); });">${l.l('Clear')}</button>
 				</div>
 			</html:form>
 
@@ -60,8 +60,8 @@
 				<html:hidden property="method" value="processSearch" />
 				<html:hidden property="searchBy" />
 
-				<ui:input-text name="id" placeholder="${l.l('Поиск процесса по ID')}"
-							title="${l.l('Для поиска введите код процесса и нажмите Enter')}"
+				<ui:input-text name="id" placeholder="${l.l('Search by Process ID')}"
+							title="${l.l('For searching input process ID and press Enter')}"
 							onChange="this.form.searchBy.value='id';
 									  $$.ajax.load(this.form, $('#searchResult')); return false;" />
 
@@ -70,9 +70,9 @@
 						<%@ include file="process_search_constants.jsp"%>
 						<ui:combo-single name="mode" styleClass="w100p">
 							<jsp:attribute name="valuesHtml">
-								<li value="${MODE_USER_CREATED}">${l.l('Cозданные мной')}</li>
-								<li value="${MODE_USER_CLOSED}">${l.l('Закрытые мной')}</li>
-								<li value="${MODE_USER_STATUS_CHANGED}">${l.l('Статус изменён мной')}</li>
+								<li value="${MODE_USER_CREATED}">${l.l('Created by me')}</li>
+								<li value="${MODE_USER_CLOSED}">${l.l('Closed by me')}</li>
+								<li value="${MODE_USER_STATUS_CHANGED}">${l.l('Status changed by me')}</li>
 							</jsp:attribute>
 						</ui:combo-single>
 					</u:sc>
@@ -120,5 +120,5 @@
 	})
 </script>
 
-<shell:title text="${l.l('Поиск')}"/>
+<shell:title text="${l.l('Search')}"/>
 <shell:state help="kernel#search-usage"/>

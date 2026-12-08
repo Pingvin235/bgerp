@@ -4,4 +4,4 @@
 <div id="loginErrorMessage" style="color: #FF0000;"></div>
 <input name="j_username" type="text" placeholder="${l.l('Login')}" class="w100p"/>
 <input name="j_password" type="password" placeholder="${l.l('Password')}" class="w100p"/>
-<button type="submit" class="mt05 btn-grey w100p">${l.l('Войти')}</button>
+<button type="submit" class="mt05 btn-grey w100p">${l.l('Login')}</button>

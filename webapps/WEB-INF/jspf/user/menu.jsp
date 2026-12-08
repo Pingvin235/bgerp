@@ -1,16 +1,16 @@
 <%@ page contentType="text/html; charset=UTF-8"%>
 <%@ include file="/WEB-INF/jspf/taglibs.jsp"%>
 
-<ui:menu-item title="${l.l('Поиск')}" href="search" icon="ti-search" action="/user/search:null" />
+<ui:menu-item title="${l.l('Search')}" href="search" icon="ti-search" action="/user/search:null" />
 
 <ui:menu-item title="${l.l('News')}" href="news" icon="ti-bell" action="/user/news:newsList" />
 
 <ui:menu-item title="${l.l('Addresses')}" href="directory/address" icon="ti-book"
 	action="/user/directory/address:null" />
 
-<ui:menu-item title="${l.l('Сообщения')}" href="message/queue" icon="ti-email" action="/user/message:messageList" />
+<ui:menu-item title="${l.l('Messages')}" href="message/queue" icon="ti-email" action="/user/message:messageList" />
 
-<ui:menu-group title="${l.l('Процессы')}" icon="ti-control-shuffle">
+<ui:menu-group title="${l.l('Processes')}" icon="ti-control-shuffle">
 	<ui:menu-item title="${l.l('Process Queues')}" href="process/queue" action="/user/process/queue:queue" />
 
 	<ui:menu-item title="${l.l('My Processes')}" href="process/my" action="/user/process:userProcessList" />
@@ -19,15 +19,15 @@
 </ui:menu-group>
 
 <ui:menu-group title="${l.l('Customer')}" icon="ti-face-smile">
-	<ui:menu-item title="${l.l('Создать')}" action="/user/customer:customerCreate" command="$$.customer.createAndEdit()"/>
+	<ui:menu-item title="${l.l('Create')}" action="/user/customer:customerCreate" command="$$.customer.createAndEdit()"/>
 </ui:menu-group>
 
 <ui:menu-item title="Log" href="log" icon="ti-receipt" action="/user/log:null" />
 
 <plugin:include endpoint="<%=ru.bgcrm.plugin.Endpoint.USER_MENU_ITEMS%>"/>
 
-<ui:menu-group title="${l.l('Администрирование')}" icon="ti-settings">
-	<ui:menu-group title="${l.l('Приложение')}" icon="ti-package">
+<ui:menu-group title="${l.l('Administration')}" icon="ti-settings">
+	<ui:menu-group title="${l.l('App')}" icon="ti-package">
 		<ui:menu-item title="${l.l('Status')}" href="admin/app/status" action="/admin/app:status" />
 
 		<ui:menu-item title="${l.l('Maintenance')}" href="admin/app/maintenance"
@@ -48,11 +48,11 @@
 		<ui:menu-item title="${l.l('Groups')}" href="admin/user/group" action="/admin/user:groupList" />
 	</ui:menu-group>
 
-	<ui:menu-group title="${l.l('Процессы')}" icon="ti-control-shuffle">
-		<ui:menu-item title="${l.l('Статусы процессов')}" href="admin/process/status"
+	<ui:menu-group title="${l.l('Processes')}" icon="ti-control-shuffle">
+		<ui:menu-item title="${l.l('Statuses')}" href="admin/process/status"
 			action="/admin/process:statusList" />
 
-		<ui:menu-item title="${l.l('Типы процессов')}" href="admin/process/type"
+		<ui:menu-item title="${l.l('Process Types')}" href="admin/process/type"
 			action="/admin/process:typeList" />
 
 		<ui:menu-item title="${l.l('Process Queues')}" href="admin/process/queue"

@@ -37,7 +37,7 @@
 		</div>
 	</c:when>
 	<c:otherwise>
-		<button class="btn-green" id="${uiid}addButton" onclick="${script};" title="${l.l('Привязать')}">+</button>
+		<button class="btn-green" id="${uiid}addButton" onclick="${script};" title="${l.l('Link')}">+</button>
 	</c:otherwise>
 </c:choose>
 
@@ -82,7 +82,7 @@
 <div id="${uiid}">
 	<div id="linkObjects" style="display: none;">
 		<div id="linkTable" class="mt1">
-			<h1>${l.l('Привязать объект из буфера')}</h1>
+			<h1>${l.l('Link object from buffer')}</h1>
 
 			<table class="data">
 				<tr>
@@ -95,7 +95,7 @@
 		</div>
 
 		<div id="linkTableCoupled" class="mt1">
-			<h1>${l.l('Привязать связанный с уже привязаным объектом')}</h1>
+			<h1>${l.l('Link a transitive linked object')}</h1>
 
 			<table class="data">
 				<tr>
@@ -107,7 +107,7 @@
 			</table>
 		</div>
 
-		<h1>${l.l('Привязать иной объект')}</h1>
+		<h1>${l.l('Link another object')}</h1>
 
 		<c:set var="linkObjectItems" scope="request" value=""/>
 		<c:set var="linkObjectForms" scope="request" value=""/>
@@ -120,9 +120,9 @@
 			name="param" prefixText="${l.l('Type')}:" style="width: 100%;"
 			onChange="$$.process.link.showForm('${uiid}', this.value);">
 			<jsp:attribute name="valuesHtml">
-				<li value="none">-- ${l.l('нет')} --</li>
+				<li value="none">-- ${l.l('no')} --</li>
 				${linkObjectItems}
-				<li value="custom">${l.l('Произвольный объект')}</li>
+				<li value="custom">${l.l('Arbitrary object')}</li>
 			</jsp:attribute>
 		</ui:combo-single>
 
@@ -140,7 +140,7 @@
 						<input style="width: 100%;" name="linkedObjectId" placeholder="ID"/>
 					</div>
 					<div style="width: 50%;" class="pl05">
-						<input style="width: 100%;" name="linkedObjectTitle" placeholder="${l.l('Заголовок')}"/>
+						<input style="width: 100%;" name="linkedObjectTitle" placeholder="${l.l('Title')}"/>
 					</div>
 				</div>
 			</form>

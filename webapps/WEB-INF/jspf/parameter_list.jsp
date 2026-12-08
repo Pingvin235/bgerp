@@ -27,7 +27,7 @@
 <table id="${tableId}" class="hdata">
 	<c:if test="${showTr}">
 		<tr class="header">
-			<td>${l.l('Название')}</td>
+			<td>${l.l('Title')}</td>
 			<td width="100%">${l.l('Value')}</td>
 		</tr>
 	</c:if>

@@ -17,7 +17,7 @@ public class BGIllegalArgumentException extends BGMessageException {
      * @param name
      */
     public BGIllegalArgumentException(String name) {
-        super("Ошибка в параметрах запроса");
+        super("Error in request parameters");
         this.name = name;
     }
 

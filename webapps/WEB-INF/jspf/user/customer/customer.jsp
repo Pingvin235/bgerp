@@ -25,7 +25,7 @@
 				<c:param name="returnUrl" value="${form.requestUrl}"></c:param>
 			</c:url>
 
-			<button class="btn-white btn-small ml1 mr1" onclick="$$.ajax.load('${entityLogCommand}',  $('#${uiid}').parent());">${l.l('Лог изменений')}</button>
+			<button class="btn-white btn-small ml1 mr1" onclick="$$.ajax.load('${entityLogCommand}',  $('#${uiid}').parent());">${l.l('Change log')}</button>
 
 			<p:check action="/user/customer:customerMerge">
 				<u:sc>
@@ -41,7 +41,7 @@
 
 							var customerList = openedObjectList( {'selected': ['customer-${customer.id}'], 'typesInclude' : ['customer'] } );
 
-							var html = '<li value=\'-1\'>-- ${l.l('выберите контрагента')} --</li>';
+							var html = '<li value=\'-1\'>-- ${l.l('choose customer')} --</li>';
 							$.each(customerList, function() {
 								html += '<li value=\'' + this.id + '\'>' + this.title + '</li>';
 							});
@@ -49,27 +49,27 @@
 							$('#${mergeCustomersUiid} ul.drop' ).html( html );
 							$$.ui.combo.single.init( $('#${mergeCustomersUiid}') );
 						</c:set>
-						<button class="btn-white btn-small mr1" onclick="${script}" id="${mergeButtonUiid}">${l.l('Слияние')}</button>
+						<button class="btn-white btn-small mr1" onclick="${script}" id="${mergeButtonUiid}">${l.l('Merge')}</button>
 
 						<div style="display:none" id="${mergeFormUiid}">
 							<form action="customer.do">
 								<input type="hidden" name="method" value="customerMerge"/>
 								<input type="hidden" name="customerId" value="${customer.id}"/>
 
-								${l.l('Слить с')}:
+								${l.l('Merge with')}:
 								<ui:combo-single name="mergingCustomerId" id="${mergeCustomersUiid}"/>
 
 								<button type="button" class="btn-grey ml1"
 									onclick="
 									if (!(this.form.mergingCustomerId.value > 0)) {
-										alert('${l.l('Выберите контрагента')}');
+										alert('${l.l('Choose customer')}');
 										return false;
 									}
-									if (!confirm('${l.l('Вы уверены, что хотите объединить?')}'))
+									if (!confirm('${l.l('Are you sure want to merge?')}'))
 										return false;
 
 									$$.ajax.post(this).done(() => {
-										alert('${l.l('Слияние прошло успешно')}');
+										alert('${l.l('Merging has successfully done')}');
 										$$.shell.removeCommandDiv('customer-'.concat(this.form.mergingCustomerId.value));
 										$$.ajax.loadContent('${form.requestUrl}', this);
 									})">OK</button>
@@ -127,11 +127,11 @@
 				<c:param name="id" value="${customer.id}"/>
 			</c:url>
 
-			$tabs.tabs("add", "${url}", "${l.l('Процессы')}");
+			$tabs.tabs("add", "${url}", "${l.l('Processes')}");
 
 			<plugin:include endpoint="user.customer.tabs.jsp"/>
 
-			// обновление вкладки "Процессы", если она открыта
+			// обновление вкладки "Processes", если она открыта
 			const $contentDiv = $('#content > #customer-${customer.id}');
 
 			$contentDiv.data('onShow', function() {

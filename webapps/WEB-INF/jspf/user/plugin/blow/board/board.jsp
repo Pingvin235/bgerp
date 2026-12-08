@@ -21,13 +21,13 @@
 <ui:combo-single id="${uiid}"
 	value="${boardId}"
 	widthTextValue="15em"
-	prefixText="${l.l('План')}:"
+	prefixText="${l.l('Board')}:"
 	list="${frd.boards}"
 	onChange="$$.ajax.loadContent('${showUrl}&id=' + this.value, this)"/>
 
 <shell:state moveSelector="#${uiid}" help="plugin/pln/blow#usage"/>
 
-<shell:title text="${l.l('Blow план')}"/>
+<shell:title text="${l.l('Blow Board')}"/>
 
 <c:if test="${boardId gt 0}">
 	<c:url var="url" value="${showUrl}">

@@ -161,7 +161,7 @@ public class ProcessAction extends BaseAction {
             throw new BGMessageException("Пустое имя.");
         }
         if (!processTypeDAO.checkType(type.getId(), type.getParentId(), type.getTitle())) {
-            throw new BGMessageException("Такое имя уже существует в данной ветке.");
+            throw new BGMessageException("Such name already exists here.");
         }
 
         processTypeDAO.updateProcessType(type, form.getUserId());
@@ -193,7 +193,7 @@ public class ProcessAction extends BaseAction {
             ProcessType type = typeDAO.getProcessType(id);
 
             if (!typeDAO.checkType(0, parentId, type.getTitle())) {
-                throw new BGMessageException("Такое имя уже существует в данной ветке.");
+                throw new BGMessageException("Such name already exists here.");
             }
 
             if (parentId == id) {
@@ -302,7 +302,7 @@ public class ProcessAction extends BaseAction {
         queue.setProcessTypeIds(dao.getQueueProcessTypeIds(queue.getId()));
 
         queue.setId(-1);
-        queue.setTitle(queue.getTitle() + " " + l.l("Копия"));
+        queue.setTitle(queue.getTitle() + " " + l.l("Copy"));
 
         dao.updateQueue(queue, form.getUserId());
 

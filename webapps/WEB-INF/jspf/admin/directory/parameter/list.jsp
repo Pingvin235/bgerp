@@ -22,8 +22,8 @@
 			<td width="30">&#160;</td>
 			<td width="30">ID</td>
 			<td width="50">${l.l('Type')}</td>
-			<td width="50">${l.l('Порядок')}</td>
-			<td width="35%">${l.l('Название')}</td>
+			<td width="50">${l.l('Order')}</td>
+			<td width="35%">${l.l('Title')}</td>
 			<td width="20%">${l.l('Comment')}</td>
 			<td width="35%">${l.l('Configuration')}</td>
 			<c:if test="${form.param.directoryId eq 'processParameter'}">
@@ -69,7 +69,7 @@
 								<c:param name="parameterId" value="${parameterId}" />
 							</c:url>
 
-							<button type="button" class="btn-grey btn-small icon" title="${l.l('Где используется')}"
+							<button type="button" class="btn-grey btn-small icon" title="${l.l('Where is used')}')}"
 									onclick="$(this).hide(); $$.ajax.load('${showUrl}', $('#${showId}'));"><i class="ti-search"></i></button>
 
 							<div id="${showId}">

@@ -38,7 +38,7 @@
 		<c:if test="${page.recordCount gt 0}">
 			<c:set var="previousPageIndex" value="${page.pageIndex - 1}"/><c:if test="${previousPageIndex < 1}"><c:set var="previousPageIndex" value="1"/></c:if>
 
-			${l.l('Стр.')}:
+			${l.l('Page')}:
 			<button type="button" class="btn-white btn-small btn-icon" onclick="${command} 1, ${page.pageSize}, '${pagePrefix}' ) ${nextCommand}">
 				<i class="ti-control-skip-backward"></i>
 			</button>
@@ -56,7 +56,7 @@
 				</c:forEach>
 			</select>
 
-			${l.l('из')}&nbsp;${page.pageCount}
+			${l.l('of')}&nbsp;${page.pageCount}
 
 			[<select name="pageSize" class="pageSize" onchange="${command} 1, this.value, '${pagePrefix}' ) ${nextCommand}">
 				<c:forTokens var="item" items="2 5 10 15 20 25 30 50 100 200 300" delims=" ">

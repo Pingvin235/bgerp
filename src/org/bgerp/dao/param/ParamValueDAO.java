@@ -1614,7 +1614,7 @@ public class ParamValueDAO extends CommonDAO {
                     values.put(rs.getString("value"), rs.getBigDecimal("count"));
                 } else {
                     if ("encrypted".equals(param.getParameter().getConfigMap().get("encrypt")) && !offEncryption) {
-                        param.setValue("<ЗНАЧЕНИЕ ЗАШИФРОВАНО>");
+                        param.setValue("<VALUE ENCRYPTED>");
                     } else {
                         param.setValue(rs.getString(2));
                     }

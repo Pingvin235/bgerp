@@ -18,10 +18,10 @@ Incoming variables:
 
 	<table>
 		<tr>
-			<td nowrap="nowrap">${l.l('Период с')}:</td>
+			<td nowrap="nowrap">${l.l('Period from')}:</td>
 			<td class="pl05">
 				<ui:date-time name="fromDate" value="0"/>
-				${l.l('по')}:
+				${l.l('to')}:
 				<ui:date-time name="toDate"/>
 			</td>
 		</tr>
@@ -46,7 +46,7 @@ Incoming variables:
 			<ui:button type="add" onclick="$('#showGroup${uiid}').hide(); $('#addGroup${uiid}').show();" styleClass="mr1"/>
 		</c:if>
 
-		<ui:date-time name="date" value="${form.param.date}" placeholder="${l.l('На дату')}"/>
+		<ui:date-time name="date" value="${form.param.date}" placeholder="${l.l('On date')}"/>
 
 		<ui:button type="run" onclick="$$.ajax.load(this.form, $('#showGroup${uiid}').parent())"/>
 	</div>
@@ -82,7 +82,7 @@ Incoming variables:
 										"/>
 								</c:if>
 								<c:if test="${permClose}">
-									<button type="button" class="btn-white btn-small icon" title="${l.l('Закрыть период')}"
+									<button type="button" class="btn-white btn-small icon" title="${l.l('Close period')}"
 										onclick="$('#closeGroupId${uiid}').val(${item.id}); $('#dateFrom${uiid}').val('${tu.format(value.dateFrom, 'ymd')}'); $('#dateTo${uiid}').val('${tu.format(value.dateTo, 'ymd')}'); $('#showGroup${uiid}').hide(); $('#closeGroup${uiid}').show();"
 									><i class="ti-control-skip-forward"></i></button>
 								</c:if>
@@ -104,12 +104,12 @@ Incoming variables:
 	<input id="closeGroupId${uiid}" name="groupId" type="hidden" value="-1" />
 	<input name="userId" type="hidden" value="${form.id}" />
 
-	${l.l('Закрыть с даты')}:
+	${l.l('Close from date')}:
 
 	<ui:date-time name="date" value="0"/>
 
 	<div class="in-ml1 ml1">
-		<ui:button type="ok" onclick="if (!confirm('${l.l('Вы уверены, что хотите закрыть период группы?')}')) return; $$.ajax.post(this).done(() => { ${reloadScript} })"/>
+		<ui:button type="ok" onclick="if (!confirm('${l.l('Do you really want to close the group period?')}')) return; $$.ajax.post(this).done(() => { ${reloadScript} })"/>
 		<ui:button type="cancel" onclick="$('#closeGroup${uiid}').hide(); $('#showGroup${uiid}').show();"/>
 	</div>
 </html:form>

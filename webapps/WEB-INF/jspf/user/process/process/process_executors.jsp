@@ -5,7 +5,7 @@
 	<div>
 		<c:set var="uiid" value="${u:uiid()}"/>
 		<div class="mt1 mb05" id="${uiid}">
-			<h2>${l.l('Группы / исполнители')}
+			<h2>${l.l('Groups / executors')}
 				<span class="normal">
 					<p:check action="/user/process:processGroupsUpdate">
 						<c:url var="url" value="/user/process.do">
@@ -15,7 +15,7 @@
 							<c:param name="returnChildUiid" value="${tableId}"/>
 						</c:url>
 						<c:if test="${not empty processType}">
-							[<a href="#" onclick="$$.ajax.load('${url}', $('#${uiid}').parent()); return false;">${l.l('группы')}</a>]
+							[<a href="#" onclick="$$.ajax.load('${url}', $('#${uiid}').parent()); return false;">${l.l('groups')}</a>]
 						</c:if>
 					</p:check>
 
@@ -27,7 +27,7 @@
 							<c:param name="returnChildUiid" value="${tableId}"/>
 						</c:url>
 						<c:if test="${not empty processType}">
-							[<a href="#" onclick="$$.ajax.load('${url}', $('#${uiid}').parent()); return false;">${l.l('исполнители')}</a>]
+							[<a href="#" onclick="$$.ajax.load('${url}', $('#${uiid}').parent()); return false;">${l.l('executors')}</a>]
 						</c:if>
 					</p:check>
 
@@ -94,8 +94,8 @@
 										</c:forEach>
 									</c:url>
 									[<a href="#"
-										title="${l.l('Удалить меня из исполнителей')}"
-										onclick="if (confirm('${l.l('Удалить вас из исполнителей')}?')) $$.ajax.post('${url}').done(() => $$.ajax.load('${requestUrl}', $('#${tableId}').parent())); return false;">${l.l('-Я')}</a>]
+										title="${l.l('Delete myself from executors')}"
+										onclick="if (confirm('${l.l('Delete you from executors')}?')) $$.ajax.post('${url}').done(() => $$.ajax.load('${requestUrl}', $('#${tableId}').parent())); return false;">${l.l('-I')}</a>]
 								</c:when>
 								<c:otherwise>
 									<%-- текущий пользователь есть в этой группе --%>
@@ -113,8 +113,8 @@
 											<c:param name="executor">${ctxUser.id}:${group.id}:${role.id}</c:param>
 										</c:url>
 										[<a href="#"
-											title="${l.l('Добавить меня в исполнители')}"
-											onclick="if (confirm('${l.l('Добавить вас в исполнители')}?')) $$.ajax.post('${url}').done(() => $$.ajax.load('${requestUrl}', $('#${tableId}').parent())); return false;">${l.l('+Я')}</a>]
+											title="${l.l('Add myself to executors')}"
+											onclick="if (confirm('${l.l('Add you to executors')}?')) $$.ajax.post('${url}').done(() => $$.ajax.load('${requestUrl}', $('#${tableId}').parent())); return false;">${l.l('+I')}</a>]
 										</c:if>
 								</c:otherwise>
 							</c:choose>
@@ -125,7 +125,7 @@
 
 			<c:if test="${not empty emptyExecutors}">
 				<c:set var="executors" value=""/>
-				<b>${l.l('ИСПОЛНИТЕЛИ БЕЗ ГРУПП')}:</b>
+				<b>${l.l('EXECUTORS WITHOUT GROUPS')}:</b>
 				<c:forEach var="executor" items="${process.executors}" varStatus="status">
 					<c:if test="${executor.groupId == 0 and executor.roleId == 0}">
 						<c:if test="${not empty executors}">

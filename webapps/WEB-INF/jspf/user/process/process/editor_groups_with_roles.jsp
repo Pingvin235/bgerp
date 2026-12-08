@@ -1,7 +1,7 @@
 <%@ page contentType="text/html; charset=UTF-8"%>
 <%@ include file="/WEB-INF/jspf/taglibs.jsp"%>
 
-<h1>${l.l('Выберите группы решения')}</h1>
+<h1>${l.l('Select execution groups')}</h1>
 
 <c:set var="process" value="${frd.process}" />
 <c:set var="processType" value="${process.type}"/>

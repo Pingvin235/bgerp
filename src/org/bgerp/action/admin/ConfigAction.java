@@ -124,7 +124,7 @@ public class ConfigAction extends BaseAction {
             config.setData(plugin.getId() + ":enable=1\n");
             config.setTitle("Plugin " + plugin.getTitle());
         } else {
-            config.setTitle(l.l("Новая конфигурация"));
+            config.setTitle(l.l("New config"));
         }
 
         checkModified(config, form);

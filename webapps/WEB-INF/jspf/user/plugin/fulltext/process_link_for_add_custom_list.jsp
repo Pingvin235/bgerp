@@ -9,7 +9,7 @@
 
 		<c:set var="linkObjectItems" scope="request">
 			${linkObjectItems}
-			<li value="${id}">${l.l('FullText: Контрагент')}</li>
+			<li value="${id}">${l.l('FullText: Customer')}</li>
 		</c:set>
 		<c:set var="linkObjectForms" scope="request">
 			<c:set var="resultUiid" value="${u:uiid()}"/>
@@ -19,7 +19,7 @@
 				<input type="hidden" name="method" value="customerSearchProcessLink"/>
 				<input type="hidden" name="processId" value="${form.id}"/>
 
-				<ui:input-text style="width: 100%;" name="filter" placeholder="${l.l('Строка поиска контрагента')}"
+				<ui:input-text style="width: 100%;" name="filter" placeholder="${l.l('Customer search string')}"
 					onChange="$$.ajax.load($(this).closest('form'), $('#${resultUiid}'))"/>
 
 				<div id="${resultUiid}"></div>

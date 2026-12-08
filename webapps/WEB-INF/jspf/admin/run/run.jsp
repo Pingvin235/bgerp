@@ -7,7 +7,7 @@
 		<input type="hidden" name="method" value="runClass"/>
 		<input type="hidden" name="iface" value="runnable"/>
 
-		<ui:select-single name="class" list="${runnableClasses}" style="width: 30em;" placeholder="${l.l('Имя класса, реализующего java.lang.Runnable')}"/>
+		<ui:select-single name="class" list="${runnableClasses}" style="width: 30em;" placeholder="${l.l('Class name, implementing java.lang.Runnable')}"/>
 
 		<ui:combo-single
 			name="sync" value="0" prefixText="${l.l('Wait of execution is done')}:" styleClass="ml1">
@@ -20,7 +20,7 @@
 		<button class="btn-grey ml1 icon" type="button" onclick="
 			$$.ajax.post(this)
 				.done(() => {
-					alert(this.form.sync.value ? '${l.l('Класс выполнен, проверьте логи')}' : '${l.l('Класс запущен в отдельном потоке,\\nвывод в логах.')}')
+					alert(this.form.sync.value ? '${l.l('Class was executed, check logs')}' : '${l.l('Class was started in a separated thread,\\nsee output in logs.')}')
 				})"><i class="ti-control-play"></i></button>
 	</html:form>
 </p:check>

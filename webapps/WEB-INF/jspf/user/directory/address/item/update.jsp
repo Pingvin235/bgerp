@@ -12,7 +12,7 @@
 
 	<table class="data">
 		<tr>
-			<td width="100">${l.l('Параметр')}</td>
+			<td width="100">${l.l('Parameter')}</td>
 			<td>${l.l('Value')}</td>
 		</tr>
 		<tr>
@@ -20,15 +20,15 @@
 			<td>${form.param.addressItemId}</td>
 		</tr>
 		<tr>
-			<td>${l.l('Страна')}</td>
+			<td>${l.l('Country')}</td>
 			<td>${item.addressCity.addressCountry.title}</td>
 		</tr>
 		<tr>
-			<td>${l.l('Город')}</td>
+			<td>${l.l('City')}</td>
 			<td>${item.addressCity.title}</td>
 		</tr>
 		<tr>
-			<td>${l.l('Название')}</td>
+			<td>${l.l('Title')}</td>
 			<td><html:text property="title" style="width: 100%" value="${item.title}"/></td>
 		</tr>
 		<%@ include file="../edit_tr.jsp"%>
@@ -38,9 +38,9 @@
 <shell:state help="kernel/setup.html#address">
 	<jsp:attribute name="text">
 		<c:choose>
-			<c:when test="${itemType eq 'quarter'}">${l.l('Редактор квартала')}</c:when>
-			<c:when test="${itemType eq 'area'}">${l.l('Редактор района')}</c:when>
-			<c:otherwise>${l.l('Редактор улицы')}</c:otherwise>
+			<c:when test="${itemType eq 'quarter'}">${l.l('Quarter editor')}</c:when>
+			<c:when test="${itemType eq 'area'}">${l.l('Area editor')}</c:when>
+			<c:otherwise>${l.l('Street editor')}</c:otherwise>
 		</c:choose>
 	</jsp:attribute>
 </shell:state>
@@ -48,7 +48,7 @@
 <c:if test="${itemType eq 'street'}">
 	<% out.flush(); %>
 	<div>
-		<h2>${l.l('ПАРАМЕТРЫ')}</h2>
+		<h2>${l.l('PARAMETERS')}</h2>
 
 		<div>
 			<c:url var="url" value="/user/parameter.do">

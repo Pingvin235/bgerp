@@ -5,10 +5,10 @@
 
 <b>${l.l('Subject')}:</b> ${message.subject}<br/>
 <b>${l.l('From')}:</b> <a href="mailto:${message.from}">${message.from}</a><br/>
-<b>${l.l('Текст')}:</b><br/>
+<b>${l.l('Text')}:</b><br/>
 	<ui:text-prepare text="${message.text}"/>
 <c:if test="${not empty message.attachList}">
-	<br/><br/><b>${l.l('Вложения')}:</b><br/>
+	<br/><br/><b>${l.l('Attachments')}:</b><br/>
 
 	<c:forEach var="item" items="${message.attachList}">
 		<c:choose>

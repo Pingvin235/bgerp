@@ -21,7 +21,7 @@
 	<tr>
 		<td width="30">&#160;</td>
 		<td width="30">ID</td>
-		<td>${l.l('Позиция')}</td>
+		<td>${l.l('Position')}</td>
 		<td width="100%">${l.l('Title')}</td>
 		<td>&nbsp;</td>
 	</tr>
@@ -55,7 +55,7 @@
 					<c:param name="statusId" value="${statusId}" />
 				</c:url>
 
-				<button type="button" class="btn-grey btn-small icon" title="${l.l('Где используется')}"
+				<button type="button" class="btn-grey btn-small icon" title="${l.l('Where is used')}')}"
 					onclick="$(this).hide(); $$.ajax.load('${showUrl}', $('#${showId}'));">
 					<i class="ti-search"></i>
 				</button>
@@ -67,5 +67,5 @@
 	</c:forEach>
 </table>
 
-<shell:title text="${l.l('Статусы процессов')}"/>
+<shell:title text="${l.l('Statuses')}"/>
 <shell:state help="kernel/process#setup-status"/>

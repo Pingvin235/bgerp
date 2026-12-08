@@ -15,16 +15,16 @@
 		</c:otherwise>
 	</c:choose>
 
-	<ui:combo-single name="limitId" prefixText="${l.l('Лимит')}:" styleClass="mr1" list="${limits}"/>
+	<ui:combo-single name="limitId" prefixText="${l.l('Limit')}:" styleClass="mr1" list="${limits}"/>
 
 	<button class="btn-grey" type="button" onclick="
 		const processIds = getCheckedProcessIds();
 		if (!processIds) {
-			alert('${l.l('Выберите продукты!')}');
+			alert('${l.l('Choose products!')}');
 			return;
 		}
 		$$.ajax.load($$.ajax.formUrl(this.form) + '&processIds=' + processIds, $('#${resultUiid}'));
-	">${l.l('Посчитать')}</button>
+	">${l.l('Calculate')}</button>
 </form>
 <div id="${resultUiid}" class="in-inline-block">
 	<%-- calculation result will be put here --%>

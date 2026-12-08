@@ -12,7 +12,7 @@
 
 	<ui:button type="add" onclick="$$.ajax.loadContent('${url}', this)"/>
 
-	<ui:input-text name="filter" value="${form.param.filter}" size="40" placeholder="${l.l('Filter')}" title="${l.l('Фильтр по наименованию, конфигурации')}"
+	<ui:input-text name="filter" value="${form.param.filter}" size="40" placeholder="${l.l('Filter')}" title="${l.l('Filter by title, configuration')}"
 		onChange="$$.ajax.loadContent(this); return false;"/>
 
 	<ui:page-control/>
@@ -52,9 +52,9 @@
 			<td>${item.title}</td>
 			<td>
 				<p:check action="/admin/process:queueDuplicate">
-					<button type="button" class="btn-grey btn-small icon" title="${l.l('Создать копию')}"
+					<button type="button" class="btn-grey btn-small icon" title="${l.l('Make a copy')}"
 						onclick="
-							if (!confirm('${l.l('Создать копию очереди?')}')) return;
+							if (!confirm('${l.l('Make a queue copy?')}')) return;
 							$$.ajax.post('${duplicateUrl}').done(() => $$.ajax.loadContent('${form.requestUrl}', this))">
 						<i class="ti-layers"></i>
 					</button>

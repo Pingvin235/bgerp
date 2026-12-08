@@ -6,11 +6,11 @@
 
 	<table class="data">
 		<tr>
-			<td>${l.l('Свойство')}</td>
+			<td>${l.l('Property')}</td>
 			<td width="100%">${l.l('Value')}</td>
 		</tr>
 		<tr>
-			<td>${l.l('Name')}</td>
+			<td>${l.l('Title')}</td>
 			<td>
 				<input name="userName" type="text" size="30" value="${ctxUser.title}"/>
 			</td>
@@ -32,5 +32,5 @@
 	<c:url var="url" value="${form.requestURI}">
 		<c:param name="userId" value="${ctxUser.id}"/>
 	</c:url>
-	<button class="btn-grey mt1" type="button" onclick="$$.ajax.post(this).done($$.ajax.loadContent('${url}', this))">${l.l('Сохранить свойства')}</button>
+	<button class="btn-grey mt1" type="button" onclick="$$.ajax.post(this).done($$.ajax.loadContent('${url}', this))">${l.l('Save properties')}</button>
 </html:form>

@@ -52,11 +52,11 @@
 					<li><a href="#" onclick="$$.table.select($('#${uiid}'), $('#${selectedUiid}'), 'invert'); return false;"><i class="ti-control-shuffle"></i> ${l.l("Invert Selection")}</a></li>
 					<%-- script var is provided by parent JSP --%>
 					<li><a href="#" onclick="
-							if (!($('#${selectedUiid}').text() > 0) || !confirm('${l.l("Удалить выбранные")}?'))
+							if (!($('#${selectedUiid}').text() > 0) || !confirm('${l.l("Delete Selected")}?'))
 								return false;
 							$$.ajax.post($(this).closest('form')).done(() => { ${script} });
 							return false;
-						"><i class="ti-trash"></i> ${l.l('Удалить выбранные')} [<span id="${selectedUiid}"></span>]</a></li>
+						"><i class="ti-trash"></i> ${l.l('Delete Selected')} [<span id="${selectedUiid}"></span>]</a></li>
 				</ui:popup-menu>
 
 				<table class="data hl fixed-header" id="${uiid}">

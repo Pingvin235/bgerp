@@ -27,7 +27,7 @@
 		<td>ID</td>
 		<td>${l.l('Period')}</td>
 		<td>${l.l('Number')}</td>
-		<td>${l.l('Сумма')}</td>
+		<td>${l.l('Total')}</td>
 		<td>${l.l('Created')}</td>
 		<td>${l.l('Paid')}</td>
 	</tr>
@@ -45,7 +45,7 @@
 						<li><a href="#"
 							onclick="$$.ajax.load('${url}', $('#${uiid}').parent()); return false;">
 							<i class="ti-pencil"></i>
-							${l.l('Редактировать')}</a>
+							${l.l('Edit')}</a>
 						</li>
 					</p:check>
 
@@ -86,7 +86,7 @@
 						<li><a href="#"
 							onclick="if ($$.confirm.del()) $$.ajax.post('${url}').done(${reloadScript}); return false;">
 							<i class="ti-trash"></i>
-							${l.l('Удалить')}</a>
+							${l.l('Delete')}</a>
 						</li>
 					</p:check>
 				</ui:popup-menu>

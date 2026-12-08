@@ -24,11 +24,11 @@
 			<h2>ID</h2>
 			<input type="text" name="id" style="width: 100%" value="${config.id}" disabled="disabled"/>
 
-			<h2>${l.l('Название')}</h2>
+			<h2>${l.l('Title')}</h2>
 			<html:text property="title" style="width: 100%" value="${config.title}"/>
 
 			<c:if test="${config.parentId le 0 and ctxUser.getPerm('/admin/config:update')['activeAllow'] ne '0'}">
-				<h2>${l.l('Активный')}</h2>
+				<h2>${l.l('Active')}</h2>
 				<ui:combo-single name="active" value="${config.active ? 1 : 0}" style="width: 100px;">
 					<jsp:attribute name="valuesHtml">
 						<li value="0">${l.l('No')}</li>

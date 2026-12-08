@@ -76,7 +76,7 @@ public class BoardAction extends BaseAction {
             linkDao.addLink(new CommonObjectLink(parentProcessId, Process.LINK_TYPE_MADE, processId, ""));
 
             if (linkDao.checkCycles(parentProcessId))
-                throw new BGMessageException(l.l("Циклическая зависимость"));
+                throw new BGMessageException(l.l("Cyclic dependency"));
         }
 
         return json(con, form);

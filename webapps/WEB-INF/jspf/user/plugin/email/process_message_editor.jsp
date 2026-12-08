@@ -15,7 +15,7 @@
 					<c:set var="to" value="${not empty message ? message.to : ''}"/>
 					<c:set var="addresses" value="${u:newInstance1('org.bgerp.util.mail.Addresses', to)}"/>
 
-					<h2>${l.l('Получатель')}</h2>
+					<h2>${l.l('Recipient')}</h2>
 					<ui:tag-box name="to" style="width: 100%;"
 						showOptions="1"
 						value="${addresses.serializeTo()}"
@@ -34,7 +34,7 @@
 					/>
 				</c:when>
 				<c:otherwise>
-					<h2>${l.l('Получатель')}</h2>
+					<h2>${l.l('Recipient')}</h2>
 					<input type="text" name="to" style="width: 100%;"
 						placeholder="addr1@domain.com, addr2@domain.com, CC: copy1@domain.com, copy2.domain.com"
 						value="${message.to}"/>
@@ -49,12 +49,12 @@
 		<c:set var="messageTagIds" value="${frd.messageTagIds}"/>
 
 		<div style="width: 30px; vertical-align: top;">
-			<h2>${l.l('Вложить историю')}</h2>
+			<h2>${l.l('Attach history')}</h2>
 			<ui:combo-single name="tagId" value="${tagConfig.getSelectedHistoryTag(messageTagIds)}" widthTextValue="10em">
 				<jsp:attribute name="valuesHtml">
-					<li value="0">-- ${l.l('нет')} --</li>
-					<li value="<%=org.bgerp.model.msg.config.TagConfig.Tag.TAG_HISTORY_WITH_ADDRESS_ID%>">${l.l('Переписка с данным адресом')}</li>
-					<li value="<%=org.bgerp.model.msg.config.TagConfig.Tag.TAG_HISTORY_ALL_ID%>">${l.l('Все сообщения')}</li>
+					<li value="0">-- ${l.l('no')} --</li>
+					<li value="<%=org.bgerp.model.msg.config.TagConfig.Tag.TAG_HISTORY_WITH_ADDRESS_ID%>">${l.l('Exchange with the address')}</li>
+					<li value="<%=org.bgerp.model.msg.config.TagConfig.Tag.TAG_HISTORY_ALL_ID%>">${l.l('All messages')}</li>
 				</jsp:attribute>
 			</ui:combo-single>
 		</div>

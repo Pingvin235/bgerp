@@ -21,14 +21,14 @@
 				<span class="normal">
 					<c:if test="${not empty processType}">
 						<p:check action="/user/process:processDescriptionAdd">
-							[<a href="#" title="${l.l('Добавить в конец описания текст с именем автора и временем')}"
+							[<a href="#" title="${l.l("Add to the description's end with author and time")}"
 								onclick="$('#${uiid} #editorChange').hide(); $('#${uiid} #editorAdd').show(); return false;">${l.l('add')}</a>]
 						</p:check>
 
 						<p:check action="/user/process:processDescriptionUpdate">
 							<c:if test="${processType.properties.configMap['hideDescriptionChange'] ne 1}">
-								[<a href="#" title="${l.l('Править описание целиком (также можете кликнуть мышью по описанию)')}"
-									onclick="${editCommand}">${l.l('править целиком')}</a>]
+								[<a href="#" title="${l.l('Edit the whole description, you may also click on it by mouse')}"
+									onclick="${editCommand}">${l.l('edit')}</a>]
 							</c:if>
 						</p:check>
 					</c:if>

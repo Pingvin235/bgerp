@@ -14,7 +14,7 @@
 						<c:set var="url" value="/user/message/call.do?typeId=${type.id}&method=numberFree"/>
 						<button
 							type="button" class="btn-grey ml1"
-							onclick="$$.ajax.post('${url}').done(() => { $$.ajax.load('${form.requestUrl}', $('#${uiid}').parent()) })" >${l.l('Освободить')}</button>
+							onclick="$$.ajax.post('${url}').done(() => { $$.ajax.load('${form.requestUrl}', $('#${uiid}').parent()) })" >${l.l('Release')}</button>
 
 						<p:check action="/user/message/call:testCall">
 							<form action="/user/message/call.do" onsubmit="this.out.click(); return false;" class="mt1 in-mr1">
@@ -57,7 +57,7 @@
 										$$.ajax
 											.post($$.ajax.formUrl(this.form) + '&check=0')
 											.done(() => $$.ajax.load('${form.requestUrl}', $('#${uiid}').parent()));
-									})">${l.l('Занять')}</button>
+									})">${l.l('Occupy')}</button>
 						</form>
 					</c:otherwise>
 				</c:choose>

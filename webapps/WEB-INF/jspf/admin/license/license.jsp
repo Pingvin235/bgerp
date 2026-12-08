@@ -12,7 +12,7 @@
 		<input type="file" name="file" style="visibility: hidden; display: none;"/>
 		<button type="button" class="btn-grey w100p mt1" onclick="$$.ajax.fileUpload(this.form).done(() => {
 			$$.ajax.loadContent('${form.requestUrl}', this);
-		})">${l.l('Загрузить файл лицензии')}</button>
+		})">${l.l('Upload file with license')}</button>
 	</form>
 </p:check>
 

@@ -1,26 +1,15 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <data>
-	<p><ru>Лимит</ru><en>Limit</en></p>
-	<p><ru>Выберите продукты!</ru><en>Choose products!</en></p>
-	<p><ru>Посчитать</ru><en>Caclulate</en></p>
-	<p><ru>Стоимость в месяц</ru><en>Cost per month</en></p>
-	<p><ru>Заказать</ru><en>Order</en></p>
-	<p><ru>IP адрес не определён.</ru><en>IP address has not defined.</en></p>
-	<p><ru>Следующий заказ с этого IP можно сделать через: {}</ru><en>The next order from your IP may be done after: {}</en></p>
-	<p><sys>subscription.mail.subject</sys><ru>BGERP ПОДПИСКА</ru><en>BGERP SUBSCRIPTION</en></p>
+	<p><en>Limit</en><ru>Лимит</ru></p>
+	<p><en>Choose products!</en><ru>Выберите продукты!</ru></p>
+	<p><en>Calculate</en><ru>Посчитать</ru></p>
+	<p><en>Cost per month</en><ru>Стоимость в месяц</ru></p>
+	<p><en>Order</en><ru>Заказать</ru></p>
+	<p><en>IP address has not defined.</en><ru>IP адрес не определён.</ru></p>
+	<p><en>The next order from your IP may be done after: {}</en><ru>Следующий заказ с этого IP можно сделать через: {}</ru></p>
+	<p><sys>subscription.mail.subject</sys><en>BGERP SUBSCRIPTION</en><ru>BGERP ПОДПИСКА</ru></p>
 	<p>
 		<sys>subscription.mail.text</sys>
-		<ru>
-			Уважаемый клиент,
-
-			вы запросили подписку на продукт BGERP в составе следующих плагинов и услуг:
-			{}
-
-			Cтоимость подписки за {} дней составляет: {} рублей.
-
-			Пожалуйста, ответьте на данный Email для начала процесса оформления
-			подписки либо для уточнения интересующих вас деталей.
-		</ru>
 		<en>
 			Dear customer,
 
@@ -32,8 +21,19 @@
 			Please, respond on the Email for beginning
 
 		</en>
+		<ru>
+			Уважаемый клиент,
+
+			вы запросили подписку на продукт BGERP в составе следующих плагинов и услуг:
+			{}
+
+			Cтоимость подписки за {} дней составляет: {} рублей.
+
+			Пожалуйста, ответьте на данный Email для начала процесса оформления
+			подписки либо для уточнения интересующих вас деталей.
+		</ru>
 	</p>
-	<p><ru>Лицензионный файл</ru><en>License file</en></p>
+	<p><en>License file</en><ru>Лицензионный файл</ru></p>
 	<p><en>Subscription Payments</en><ru>Платежи за подписки</ru></p>
 	<p><en>Subscription</en><ru>Подписка</ru></p>
 	<p><en>Incoming Tax</en><ru>Входящий налог</ru></p>

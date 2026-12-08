@@ -7,7 +7,7 @@
 	<html:hidden property="addressCountryId"/>
 	<table class="data">
 		<tr>
-			<td width="100">${l.l('Параметр')}</td>
+			<td width="100">${l.l('Parameter')}</td>
 			<td>${l.l('Value')}</td>
 		</tr>
 		<tr>
@@ -15,23 +15,23 @@
 			<td>${form.param['addressCityId']}</td>
 		</tr>
 		<tr>
-			<td>${l.l('Страна')}</td>
+			<td>${l.l('Country')}</td>
 			<td>${form.param['addressCountryTitle']}</td>
 		</tr>
 		<tr>
-			<td>${l.l('Название')}</td>
+			<td>${l.l('Title')}</td>
 			<td><html:text property="title" style="width: 100%"/></td>
 		</tr>
 		<%@ include file="../edit_tr.jsp"%>
 </table>
 </html:form>
 
-<shell:state text="${l.l('Редактор города')}" help="kernel/setup.html#address"/>
+<shell:state text="${l.l('City editor')}" help="kernel/setup.html#address"/>
 
 <c:if test="${not empty ctxParameterCache.getObjectTypeParameterList('address_city')}">
 	<% out.flush(); %>
 	<div>
-		<h2>${l.l('ПАРАМЕТРЫ')}</h2>
+		<h2>${l.l('PARAMETERS')}</h2>
 
 		<div>
 			<c:url var="url" value="/user/parameter.do">

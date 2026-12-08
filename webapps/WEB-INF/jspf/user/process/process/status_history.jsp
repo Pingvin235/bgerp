@@ -28,4 +28,4 @@
 
 </html:form>
 
-<shell:state text="${l.l('История статусов')}"/>
+<shell:state text="${l.l('Status history')}"/>

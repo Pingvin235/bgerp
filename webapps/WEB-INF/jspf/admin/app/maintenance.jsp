@@ -49,8 +49,8 @@
 	<table class="data hl">
 		<tr>
 			<td>${l.l('User')}</td>
-			<td>${l.l('Время входа')}</td>
-			<td>${l.l('Последняя активность')}</td>
+			<td>${l.l('Login time')}</td>
+			<td>${l.l('Last activity')}</td>
 			<td>IP</td>
 		</tr>
 		<c:forEach var="item" items="${logged}">

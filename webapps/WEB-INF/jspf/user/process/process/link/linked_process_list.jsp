@@ -88,7 +88,7 @@
 					<td>${l.l('Created')}</td>
 					<td>${l.l('Status')}</td>
 					<td>${l.l('Closed')}</td>
-					<td>${l.l('Роль')}</td>
+					<td>${l.l('Role')}</td>
 				</tr>
 				<c:forEach var="item" items="${frd.list}">
 					<c:set var="process" value="${item.first}" />

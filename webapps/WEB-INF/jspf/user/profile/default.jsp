@@ -33,7 +33,7 @@
 						<%-- default option value must be the same as then reading the option!!! --%>
 						<tr>
 							<td nowrap="nowrap">
-								${l.l('Максимальное число объектов в буфере')}
+								${l.l('Maximum objects in buffer')}
 							</td>
 							<td>
 								<c:set var="key" value="iface.buffer.maxObjects"/>
@@ -75,16 +75,16 @@
 					</table>
 
 					<c:set var="configTextUiid" value="${u:uiid()}"/>
-					<c:set var="saveCommand" value="$$.ajax.post(this).done(() => { alert('${l.l('Сохранено, для применения изменений перегрузите интерфейс нажатием Ctrl+F5')}') })"/>
+					<c:set var="saveCommand" value="$$.ajax.post(this).done(() => { alert('${l.l('Saved, for applying reboot the interface by Ctrl+F5')}') })"/>
 
 					<div class="mt1">
-						<button class="btn-grey" type="button" onclick="${saveCommand}">${l.l('Сохранить опции')}</button>
+						<button class="btn-grey" type="button" onclick="${saveCommand}">${l.l('Save options')}</button>
 						<button class="btn-white ml2" type="button"
-							onclick="$('#${configTextUiid}').toggle(); $(this).toggleClass(['btn-white', 'btn-blue'])" title="${l.l('Показать текст конфигурации опций')}">${l.l('Текст')}</button>
+							onclick="$('#${configTextUiid}').toggle(); $(this).toggleClass(['btn-white', 'btn-blue'])" title="${l.l("Show option's configuration text")}">${l.l('Text')}</button>
 					</div>
 
 					<div id="${configTextUiid}" style="display: none;">
-						<h2>${l.l('Текст конфигурации опций')}</h2>
+						<h2>${l.l('Options configuration text')}</h2>
 
 						<textarea style="width: 100%; height: 400px; resize: vertical;">${ctxUser.pers.getDataString().replace('&', '&amp;')}</textarea>
 
@@ -110,7 +110,7 @@
 					<c:param name="returnUrl" value="${form.requestUrl}"/>
 				</c:url>
 
-				<button class="btn-grey mt1" type="button" onclick="$$.ajax.loadContent('${createUrl}', this);">${l.l('Послать персональную новость')}</button>
+				<button class="btn-grey mt1" type="button" onclick="$$.ajax.loadContent('${createUrl}', this);">${l.l('Send personal news')}</button>
 			</p:check>
 		</c:otherwise>
 	</c:choose>

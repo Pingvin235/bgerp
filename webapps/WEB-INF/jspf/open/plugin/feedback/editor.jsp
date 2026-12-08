@@ -6,7 +6,7 @@
 	<html:hidden property="method" value="add"/>
 	<html:hidden property="processId"/>
 
-	<h1>${l.l('Написать сообщение')}</h1>
+	<h1>${l.l('Add a message')}</h1>
 	<div class="in-inline-block w100p">
 		<div style="width: 50%;">
 			<h2>${l.l('Subject')} *</h2>
@@ -18,7 +18,7 @@
 		</div>
 	</div>
 	<div>
-		<h2>${l.l('Текст')} *</h2>
+		<h2>${l.l('Text')} *</h2>
 		<textarea name="text" class="w100p" rows="20"/>
 	</div>
 	<div class="pt1">

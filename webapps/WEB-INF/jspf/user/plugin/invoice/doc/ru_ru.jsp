@@ -168,7 +168,7 @@
 			<%-- значительно увеличивает размер файла, при необходимости заменить на публичный URL --%>
 			<c:set var="stamp" value="${invoiceCustomerParam[ctxSetup.getInt('invoice:param.customer.ru.stamp')].base64EncodedImgSrc}"/>
 			<c:if test="${not empty stamp}">
-				<img src="${stamp}" alt="Печать" style="position: relative; left: 3cm; top: -15mm;"/>
+				<img src="${stamp}" alt="Print" style="position: relative; left: 3cm; top: -15mm;"/>
 			</c:if>
 		</div>
 	</body>

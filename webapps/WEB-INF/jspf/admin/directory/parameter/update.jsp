@@ -24,7 +24,7 @@
 			<input type="text" name="id" value="${form.id}" disabled="disabled" style="width: 100%;"/>
 
 			<div id="${heightSampleUiid}">
-				<h2>${l.l('Название')}</h2>
+				<h2>${l.l('Title')}</h2>
 				<input type="text" name="title" style="width: 100%" value="${u.escapeXml( parameter.title )}"/>
 
 				<h2>${l.l('Type')}</h2>
@@ -38,14 +38,14 @@
 				</c:choose>
 
 				<div id="listValues">
-					<h2>${l.l('Значения')}</h2>
+					<h2>${l.l('Values')}</h2>
 
 					<textarea name="listValues" rows="30" style="width: 100%; resize:none;" wrap="off">${parameter.valuesConfig}</textarea>
 					<span class="hint list listcount">${l.l('hint.list.values')}</span>
 					<span class="hint tree treecount">${l.l('hint.tree.values')}</span>
 				</div>
 
-				<h2>${l.l('Порядок')}</h2>
+				<h2>${l.l('Order')}</h2>
 				<input type="text" name="order" value="${parameter.order}" style="width: 100%;"/>
 
 				<span class="hint">${l.l('hint.param.order')}</span>

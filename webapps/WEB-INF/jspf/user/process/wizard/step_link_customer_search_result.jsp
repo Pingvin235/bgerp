@@ -26,7 +26,7 @@
 		</c:when>
 		<c:otherwise>
 			<tr>
-				<td>${l.l('Контрагентов с таким наименованием не найдено.')}</td>
+				<td>${l.l('No customers with this name were found.')}</td>
 			</tr>
 		</c:otherwise>
 	</c:choose>

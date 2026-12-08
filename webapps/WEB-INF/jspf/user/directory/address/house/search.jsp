@@ -7,12 +7,12 @@
 	<tr>
 		<td width="30">&nbsp;</td>
 		<td width="30">ID</td>
-		<td width="10%">${l.l('Страна')}</td>
-		<td width="10%">${l.l('Город')}</td>
-		<td width="10%">${l.l('Улица')}</td>
-		<td>${l.l('Дом')}</td>
-		<td>${l.l('Индекс')}</td>
-		<td>${l.l('Коментарий')}</td>
+		<td width="10%">${l.l('Country')}</td>
+		<td width="10%">${l.l('City')}</td>
+		<td width="10%">${l.l('Street')}</td>
+		<td>${l.l('House')}</td>
+		<td>${l.l('Postcode')}</td>
+		<td>${l.l('Comment')}</td>
 	</tr>
 	<c:forEach var="item" items="${frd.list}">
 		<tr>

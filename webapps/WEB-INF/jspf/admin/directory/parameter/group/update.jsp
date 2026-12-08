@@ -12,7 +12,7 @@
 	<h2>ID</h2>
 	<input type="text" name="id" value="${group.id}" disabled="disabled" style="width: 100%;"/>
 
-	<h2>${l.l('Название')}</h2>
+	<h2>${l.l('Title')}</h2>
 	<input type="text" name="title" style="width: 100%" value="${group.title}"/>
 
 	<h2>${l.l('Parameters')}</h2>

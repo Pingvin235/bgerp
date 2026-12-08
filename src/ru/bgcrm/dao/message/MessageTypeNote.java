@@ -96,7 +96,7 @@ public class MessageTypeNote extends MessageType {
             .append(": \"")
             .append(message.getSubject())
             .append("\"; ")
-            .append(l.l("создано: "))
+            .append(l.l("created: "))
             .append(TimeUtils.format(message.getFromTime(), TimeUtils.FORMAT_TYPE_YMDHM));
 
         return result.toString();

@@ -201,12 +201,12 @@ public class Customer extends SearchableIdTitle implements Comparable<Customer> 
 
             switch (titlePatternId) {
                 case -1: {
-                    patternTitle = "Без шаблона";
+                    patternTitle = "No pattern";
                     break;
                 }
 
                 case 0: {
-                    patternTitle = "Персональный шаблон";
+                    patternTitle = "Personal pattern";
                     break;
                 }
 

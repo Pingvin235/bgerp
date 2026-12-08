@@ -211,11 +211,11 @@ public class MessageTypeEmail extends MessageType {
             .append("; ");
         if (message.getDirection() == Message.DIRECTION_INCOMING) {
             result
-                .append(l.l("получено: "))
+                .append(l.l("received: "))
                 .append(TimeUtils.format(message.getFromTime(), TimeUtils.FORMAT_TYPE_YMDHM));
         } else {
             result
-                .append(l.l("отправлено: "))
+                .append(l.l("sent: "))
                 .append(TimeUtils.format(message.getToTime(), TimeUtils.FORMAT_TYPE_YMDHM));
         }
 

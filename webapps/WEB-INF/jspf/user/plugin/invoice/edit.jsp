@@ -1,7 +1,7 @@
 <%@ page contentType="text/html; charset=UTF-8"%>
 <%@ include file="/WEB-INF/jspf/taglibs.jsp"%>
 
-<h1>${l.l('Редактирование счёта')}</h1>
+<h1>${l.l('Invoice editor')}</h1>
 
 <c:set var="invoice" value="${frd.invoice}"/>
 
@@ -19,9 +19,9 @@
 		<tr>
 			<td>ID</td>
 			<td width="100%">${l.l('Title')}</td>
-			<td>${l.l('Кол-во')}</td>
-			<td>${l.l('Ед.')}</td>
-			<td>${l.l('Сумма')}</td>
+			<td>${l.l('Qty')}</td>
+			<td>${l.l('Unit')}</td>
+			<td>${l.l('Total')}</td>
 			<td>&nbsp;</td>
 		</tr>
 		<c:forEach var="item" items="${invoice.positions}">
@@ -39,7 +39,7 @@
 				<ui:combo-single list="${frd.positions}" style="width: 100%;"/>
 			</td>
 			<td><input type="text" name="add_quantity" value="1" onkeydown="return $$.keys.numericPressed(event)" size="2"/></td>
-			<td><input type="text" name="add_unit" value="${l.l('шт.')}" size="3"/></td>
+			<td><input type="text" name="add_unit" value="${l.l('pc.')}" size="3"/></td>
 			<td><input type="text" name="add_amount" value="0.00" onkeydown="return $$.keys.numericPressed(event)" size="5"/></td>
 			<td><ui:button type="add" onclick="$$.invoice.addPosition(this)"/></td>
 		</tr>

@@ -39,7 +39,7 @@
 							<li>
 								<a href="#" onclick="$$.ajax.load('${url}', $('#${uiid}')); return false;">
 									<i class="ti-shift-right"></i>
-									${l.l('Слить в существующий')}
+									${l.l('Merge to existing')}
 								</a>
 							</li>
 						</c:if>
@@ -50,9 +50,9 @@
 								<c:param name="id" value="${process.id}"/>
 							</c:url>
 							<li>
-								<a href="#" onclick="if (confirm('${l.l('Удалить процесс')}?')) $$.ajax.post('${url}').done(() => { ${returnBreakCommand} }); return false;">
+								<a href="#" onclick="if (confirm('${l.l('Delete process')}?')) $$.ajax.post('${url}').done(() => { ${returnBreakCommand} }); return false;">
 									<i class="ti-trash"></i>
-									${l.l('Удалить процесс')}
+									${l.l('Delete process')}
 								</a>
 							</li>
 						</c:if>

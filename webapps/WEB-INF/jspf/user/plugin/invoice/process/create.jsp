@@ -1,7 +1,7 @@
 <%@ page contentType="text/html; charset=UTF-8"%>
 <%@ include file="/WEB-INF/jspf/taglibs.jsp"%>
 
-<h1>${l.l('Создание счёта')}</h1>
+<h1>${l.l('Invoice creation')}</h1>
 
 <c:set var="uiid" value="${u:uiid()}"/>
 

@@ -397,7 +397,7 @@ public abstract class BaseAction extends DispatchAction {
 
             // equals doesn't work here, because lastMod.getTime() can be java.sql.Timestamp
             if (lastMod.getTime().getTime() != lastModTime.getTime() || lastMod.getUserId() != lastModUserId) {
-                throw new BGMessageException("Объект был изменен пользователем \"{}\" {}", UserCache.getUser(lastMod.getUserId()).getTitle(),
+                throw new BGMessageException("Object was changed by user \"{}\" {}", UserCache.getUser(lastMod.getUserId()).getTitle(),
                         TimeUtils.format(lastMod.getTime(), TimeUtils.FORMAT_TYPE_YMDHMS));
             }
         }

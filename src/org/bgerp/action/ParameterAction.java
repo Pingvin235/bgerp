@@ -190,7 +190,7 @@ public class ParameterAction extends BaseAction {
 
         if ("encrypted".equals(parameter.getConfigMap().get("encrypt")) && !offEncryption) {
             if (Parameter.TYPE_TEXT.equals(parameter.getType()) || Parameter.TYPE_BLOB.equals(parameter.getType())) {
-                form.setResponseData("value", l.l("<ЗНАЧЕНИЕ ЗАШИФРОВАНО>"));
+                form.setResponseData("value", l.l("<VALUE ENCRYPTED>"));
 
                 return html(conSet,  form, PATH_JSP + "/edit.jsp");
             }

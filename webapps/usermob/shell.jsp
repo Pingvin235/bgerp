@@ -18,10 +18,10 @@
 			const $tabs = $("#content").tabs({ cache: true });
 
 			<c:url var="url" value="process.do?method=queue"/>
-			$tabs.tabs( "add", "${url}", "${l.l('Процессы')}" );
+			$tabs.tabs( "add", "${url}", "${l.l('Processes')}" );
 
 			<c:url var="url" value="exit.jsp"/>
-			$tabs.tabs( "add", "${url}", "${l.l('Выход')}", "class='ml2'" );
+			$tabs.tabs( "add", "${url}", "${l.l('Logout')}", "class='ml2'" );
 
 			<c:if test="${'embedded' eq app}">
 				$("#content > .ui-tabs-nav").hide();

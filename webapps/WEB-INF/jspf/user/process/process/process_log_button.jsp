@@ -8,4 +8,4 @@
 	<c:param name="returnUrl" value="${requestUrl}"></c:param>
 </c:url>
 
-<input type="button" onclick="$$.ajax.load('${entityLogUrl}', $('#${tableId}').parent());" value="${l.l('Лог изменений')}"/>
+<input type="button" onclick="$$.ajax.load('${entityLogUrl}', $('#${tableId}').parent());" value="${l.l('Change log')}"/>

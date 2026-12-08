@@ -9,5 +9,5 @@
 	</c:url>
 	<button class="btn-green"
 		onclick="$$.ajax.load('${url}', $(this).parent())"
-		title="${l.l('Написать сообщение')}">+</button>
+		title="${l.l('Add a message')}">+</button>
 </c:if>

@@ -83,20 +83,20 @@
 
 			<c:if test="${filterFromList.type == 'close_date'}">
 				<c:set var="filter" value="${filterFromList}"/>
-				<c:set var="title" value="${l.l('Дата закрытия')}"/>
+				<c:set var="title" value="${l.l('Closing date')}"/>
 				<c:set var="code">
-					${l.l('Закрыт с')}&nbsp;<ui:date-time name="dateCloseFrom" value="${form.param.dateCloseFrom}"/>
-					${l.l('по')}&nbsp;<ui:date-time name="dateCloseTo" value="${form.param.dateCloseTo}"/>
+					${l.l('Closed from')}&nbsp;<ui:date-time name="dateCloseFrom" value="${form.param.dateCloseFrom}"/>
+					${l.l('to')}&nbsp;<ui:date-time name="dateCloseTo" value="${form.param.dateCloseTo}"/>
 				</c:set>
 				<%@ include file="/WEB-INF/jspf/user/process/queue/filter/item.jsp"%>
 			</c:if>
 
 			<c:if test="${filterFromList.type == 'create_date'}">
 				<c:set var="filter" value="${filterFromList}"/>
-				<c:set var="title" value="${l.l('Дата создания')}"/>
+				<c:set var="title" value="${l.l('Creation date')}"/>
 				<c:set var="code">
-					${l.l('Создан с')}&nbsp;<ui:date-time name="dateCreateFrom" value="${form.param.dateCreateFrom}"/>
-					${l.l('по')}&nbsp;<ui:date-time name="dateCreateTo" value="${form.param.dateCreateTo}"/>
+					${l.l('Created from')}&nbsp;<ui:date-time name="dateCreateFrom" value="${form.param.dateCreateFrom}"/>
+					${l.l('to')}&nbsp;<ui:date-time name="dateCreateTo" value="${form.param.dateCreateTo}"/>
 				</c:set>
 				<%@ include file="/WEB-INF/jspf/user/process/queue/filter/item.jsp"%>
 			</c:if>
@@ -115,7 +115,7 @@
 
 	<c:set var="selectorId" value="${u:uiid()}"/>
 	<c:set var="onChange" value="$$.process.queue.filter.showSelected('${selectorId}', '#kanbanFilterForm')"/>
-	<ui:combo-check id="${selectorId}" valuesHtml="${valuesHtml}" onChange="${onChange}" prefixText="${l.l('Фильтры')}:" styleClass="mr1 filtersSelect" widthTextValue="5em"/>
+	<ui:combo-check id="${selectorId}" valuesHtml="${valuesHtml}" onChange="${onChange}" prefixText="${l.l('Filters')}:" styleClass="mr1 filtersSelect" widthTextValue="5em"/>
 	<script style="display: none;">
 		$(function () { ${onChange} })
 	</script>
@@ -139,9 +139,9 @@
 				<c:set var="value" value="${form.param.sort}"/>
 			</c:if>
 
-			<ui:combo-single value="${value}" name="sort" prefixText="${l.l('Сорт.')}:" widthTextValue="60px" onChange="${submitScript}">
+			<ui:combo-single value="${value}" name="sort" prefixText="${l.l('Order')}:" widthTextValue="60px" onChange="${submitScript}">
 				<jsp:attribute name="valuesHtml">
-					<li value="0">- ${l.l('нет')} -</li>
+					<li value="0">- ${l.l('no')} -</li>
 					<c:forEach var="mode" items="${queue.sortSet.modeList}">
 						<li value="${mode.orderExpression}">${mode.title}</li>
 					</c:forEach>

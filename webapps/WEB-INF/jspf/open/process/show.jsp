@@ -28,7 +28,7 @@
 		</div>
 	</div>
 	<div>
-		<h2>${l.l('Сообщения')}</h2>
+		<h2>${l.l('Messages')}</h2>
 		<plugin:include endpoint="open.process.message.add.jsp"/>
 		<c:import url="/open/process.do?method=messages&id=${process.id}&secret=${form.param.secret}"/>
 	</div>

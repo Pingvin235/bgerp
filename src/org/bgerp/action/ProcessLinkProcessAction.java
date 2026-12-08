@@ -267,7 +267,7 @@ public class ProcessLinkProcessAction extends ProcessLinkAction {
             LinkAction.addLink(form, conSet.getConnection(), l);
 
             if (dao.checkCycles(l.getObjectId()))
-                throw new BGMessageException(form.l.l("Циклическая зависимость"));
+                throw new BGMessageException(form.l.l("Cyclic dependency"));
         }
 
         return json(conSet, form);

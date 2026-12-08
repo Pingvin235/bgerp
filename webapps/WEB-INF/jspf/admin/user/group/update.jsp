@@ -17,7 +17,7 @@
 			<div id="${uiidSample}">
 				<input type="text" name="id" style="width: 100%" value="${group.id}" disabled="disabled"/>
 
-				<h2>${l.l('Название')}</h2>
+				<h2>${l.l('Title')}</h2>
 				<input type="text" name="title" style="width: 100%" value="${group.title}"/>
 
 				<h2>${l.l('Comment')}</h2>

@@ -1,7 +1,7 @@
 <%@ page contentType="text/html; charset=UTF-8"%>
 <%@ include file="/WEB-INF/jspf/taglibs.jsp"%>
 
-<div id="message-dialog" title="${l.l('Сообщение об ошибке')}">
+<div id="message-dialog" title="${l.l('Error message')}">
 	<div id="message-dialog-message">
 
 	</div>

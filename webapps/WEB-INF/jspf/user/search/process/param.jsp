@@ -6,7 +6,7 @@
 <table class="data mt1 hl">
 	<tr>
 		<td>${l.l('Process')}</td>
-		<td>${l.l('Параметр')}</td>
+		<td>${l.l('Parameter')}</td>
 		<td>${l.l('Value')}</td>
 	</tr>
 	<c:forEach var="item" items="${frd.list}">

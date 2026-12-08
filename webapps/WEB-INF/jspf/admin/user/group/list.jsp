@@ -27,7 +27,7 @@
 		<c:param name="markGroup" value="${form.param.markGroup}"/>
 	</c:url>
 	<button type="button" class="btn-grey"
-		onclick="$$.ajax.post('${url}').done(() => $$.ajax.loadContent('${urlList}', this))">${l.l('Вставить')} [${markGroupString}]</button>
+		onclick="$$.ajax.post('${url}').done(() => $$.ajax.loadContent('${urlList}', this))">${l.l('Paste')} [${markGroupString}]</button>
 
 	<ui:input-text name="filter" onChange="$$.ajax.loadContent(this)" placeholder="${l.l('Filter')}" size="40" value="${form.param['filter']}" title="${l.l('Filter by ID, title, configuration')}"/>
 
@@ -59,7 +59,7 @@
 		<td width="30">&#160;</td>
 		<td width="30">ID</td>
 		<td width="30%">${l.l('Title')}</td>
-		<td width="50">${l.l('Подгрупп')}</td>
+		<td width="50">${l.l('Subgroups')}</td>
 		<td width="40%">${l.l('Permission Sets')}</td>
 		<td width="30%">${l.l('Comment')}</td>
 	</tr>

@@ -15,7 +15,7 @@
 
 	<input type="hidden" name="method" value="messageList"/>
 
-	<button class="btn-grey" type="button" onclick="${showCode}">${l.l('Вывести')}</button>
+	<button class="btn-grey" type="button" onclick="${showCode}">${l.l('Output')}</button>
 
 	<ui:page-control nextCommand="${nextCommand}" />
 </html:form>
@@ -25,7 +25,7 @@
 		<td width="30">&#160;</td>
 		<td width="30">ID</td>
 		<td  width="50%">${l.l('Title')}</td>
-		<td width="50%">${l.l('Рассылки')}</td>
+		<td width="50%">${l.l('Dispatches')}</td>
 		<td nowrap="nowrap">${l.l('Created')}</td>
 		<td>${l.l('Готово')}</td>
 		<td nowrap="nowrap">${l.l('Время отправки')}</td>
@@ -48,11 +48,11 @@
 			<td>${item.title}</td>
 			<td>${u.getObjectTitles( dispatchList, item.dispatchIds )}</td>
 			<td nowrap="nowrap">${tu.format(item.createTime, 'ymdhms')}</td>
-			<td style="background-color: ${item.ready ? 'lightgreen' : ''};">${item.ready ? 'Да' : 'Нет'}</td>
+			<td style="background-color: ${item.ready ? 'lightgreen' : ''};">${item.ready ? 'Yes' : 'No'}</td>
 			<td nowrap="nowrap">${tu.format(item.sentTime, 'ymdhms')}</td>
 		</tr>
 	</c:forEach>
 </table>
 
-<shell:title text="${l.l('Сообщения рассылок')}"/>
+<shell:title text="${l.l('Dispatch messages')}"/>
 <shell:state help="plugin/dispatch/index.html#usage"/>

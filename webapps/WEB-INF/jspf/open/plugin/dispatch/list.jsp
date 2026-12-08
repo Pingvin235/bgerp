@@ -2,7 +2,7 @@
 <%@ include file="/WEB-INF/jspf/taglibs.jsp"%>
 
 <div class="center1020">
-	<div id="title"><h1>${l.l('Рассылки')}</h1></div>
+	<div id="title"><h1>${l.l('Dispatches')}</h1></div>
 	<div class="pl2 pr2">
 		<c:set var="config" value="${ctxSetup.getConfig('ru.bgcrm.plugin.dispatch.Config')}"/>
 
@@ -26,7 +26,7 @@
 				$$.ajax
 					.post(this.form)
 					.done(() =>
-						alert('${l.l('На указанный адрес выслана инструкция')}')
+						alert('${l.l('The instruction was sent on the email')}')
 					);
 			">Подписка</button>
 		</html:form>

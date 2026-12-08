@@ -93,8 +93,8 @@ public class JasperReport {
     public static void addPrintQueueDocumentToOutputStream(DynActionForm form, List<Object[]> data, Queue queue, PrintType printType,
             OutputStream ostream) throws Exception {
         FastReportBuilder drb = new FastReportBuilder();
-        drb.setTitle(form.l.l("Очередь") + " : " + queue.getTitle())
-                .setSubtitle(form.l.l("Дата генерации") + " " + TimeUtils.format(new Date(), TimeUtils.FORMAT_TYPE_YMD))
+        drb.setTitle(form.l.l("Queue") + " : " + queue.getTitle())
+                .setSubtitle(form.l.l("Generation date") + " " + TimeUtils.format(new Date(), TimeUtils.FORMAT_TYPE_YMD))
                 .setPrintBackgroundOnOddRows(true).setOddRowBackgroundStyle(ODD_ROW_STYLE).setColumnsPerPage(1).setUseFullPageWidth(true)
                 .setColumnSpace(5).setAllowDetailSplit(false).setMargins(0, 0, 0, 0)
                 .setDefaultStyles(TITLE_STYLE, TITLE_STYLE, HEADER_STYLE, DEFAULT_STYLE);

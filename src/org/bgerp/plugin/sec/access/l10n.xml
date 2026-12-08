@@ -2,16 +2,16 @@
 <data>
 	<p>
 		<sys>credentials.get.text</sys>
-		<ru>BGERP Пользователь: {}
-Логин: {}
-Пароль: {}
-</ru>
 		<en>BGERP User: {}
 Login: {}
 Password: {}
 </en>
+		<ru>BGERP Пользователь: {}
+Логин: {}
+Пароль: {}
+</ru>
 	</p>
-	<p><ru>Копировать логин с паролем в буфер обмена</ru><en>Copy login and password to clipboard</en></p>
+	<p><en>Copy login and password to clipboard</en><ru>Копировать логин с паролем в буфер обмена</ru></p>
 	<!--
 	<p><en></en><ru></ru></p>
 	-->

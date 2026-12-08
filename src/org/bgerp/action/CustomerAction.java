@@ -46,7 +46,7 @@ public class CustomerAction extends BaseAction {
     }
 
     public ActionForward customerCreate(DynActionForm form, ConnectionSet conSet) throws Exception {
-        String title = form.getParam("title", l.l("Новый контрагент"));
+        String title = form.getParam("title", l.l("New customer"));
 
         Customer customer = new Customer();
         customer.setTitle(title);

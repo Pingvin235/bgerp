@@ -21,7 +21,7 @@
 			<h2>ID</h2>
 			<div>
 				<input type="text" disabled="disabled" style="width: 100%" value="${form.id}"/>
-				<h2>${l.l('Name')}</h2>
+				<h2>${l.l('Title')}</h2>
 				<html:text property="title" style="width: 100%" value="${user.title}"/>
 			</div>
 

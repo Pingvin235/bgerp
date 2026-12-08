@@ -26,7 +26,7 @@
 						value="${ctxUser.pers.queueLastSelected}"
 						onChange="$$.process.queue.updateSelected(this.value); $$.process.queue.showSelected(this.value);"
 						widthTextValue="18em"
-						prefixText="${l.l('Очередь')}:"
+						prefixText="${l.l('Queue')}:"
 						valuesHtml="${valuesHtml}"/>
 
 					<c:set var="queueId" value="${form.id}"/>

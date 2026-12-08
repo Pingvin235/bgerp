@@ -14,7 +14,7 @@
 		<ui:combo-single id="${queueSelectUiid}"
 			value="${queue.id}"
 			widthTextValue="18em"
-			prefixText="${l.l('Очередь')}:"
+			prefixText="${l.l('Queue')}:"
 			list="${queues}"
 			onChange="$$.ajax.loadContent('/user/plugin/kanban/board.do?queueId=' + this.value, this)"/>
 

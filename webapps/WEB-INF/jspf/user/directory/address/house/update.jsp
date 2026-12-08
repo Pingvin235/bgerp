@@ -11,12 +11,12 @@
 
 	<div id="houseParam">
 		<c:if test="${not empty form.param.inlineEditor}">
-			<h2>${l.l('Редактор дома')}</h2>
+			<h2>${l.l('House editor')}</h2>
 		</c:if>
 
 		<table class="data">
 			<tr>
-				<td width="150">${l.l('Параметр')}</td>
+				<td width="150">${l.l('Parameter')}</td>
 				<td>${l.l('Value')}</td>
 			</tr>
 			<tr>
@@ -24,41 +24,41 @@
 				<td>${form.param['addressHouseId']}</td>
 			</tr>
 			<tr>
-				<td>${l.l('Страна')}</td>
+				<td>${l.l('Country')}</td>
 				<td>${form.param['addressCountryTitle']}</td>
 			</tr>
 			<tr>
-				<td>${l.l('Город')}</td>
+				<td>${l.l('City')}</td>
 				<td>${form.param['addressCityTitle']}</td>
 			</tr>
 			<tr>
-				<td>${l.l('Улица')}</td>
+				<td>${l.l('Street')}</td>
 				<td>
 					<ui:select-single name="addressItemId" value="${house.addressStreet.id}" list="${parameterAddressStreetList}"/>
 				</td>
 			</tr>
 			<tr>
-				<td>${l.l('Район')}</td>
+				<td>${l.l('Area')}</td>
 				<td>
 					<ui:select-single name="addressAreaId" value="${house.addressArea.id}" list="${parameterAddressAreaList}"/>
 				</td>
 			</tr>
 			<tr>
-				<td>${l.l('Квартал')}</td>
+				<td>${l.l('Quarter')}</td>
 				<td>
 					<ui:select-single name="addressQuarterId" value="${house.addressQuarter.id}" list="${parameterAddressQuarterList}"/>
 				</td>
 			</tr>
 			<tr>
-				<td>${l.l('Номер дома с дробью')}</td>
+				<td>${l.l('House number with fraction')}</td>
 				<td><html:text property="house" style="width: 100%;" value="${house.houseAndFrac}"/></td>
 			</tr>
 			<tr>
-				<td>${l.l('Почтовый индекс')}</td>
+				<td>${l.l('Postcode')}</td>
 				<td><html:text property="postIndex" style="width: 100" value="${house.postIndex}"/></td>
 			</tr>
 			<tr valign="top" class="even">
-				<td>${l.l('Коментарий')}</td>
+				<td>${l.l('Comment')}</td>
 				<td><html:textarea property="comment" rows="2" style="width: 100%" value="${house.comment}"/></td>
 			</tr>
 		</table>
@@ -79,7 +79,7 @@
 				</c:if>
 				<button type="button" class="btn-white" onclick="$$.ajax.loadContent('${form.returnUrl}', this)">${l.l('Cancel')}</button>
 
-				<shell:state text="${l.l('Редактор дома')}" help="kernel/setup.html#address"/>
+				<shell:state text="${l.l('House editor')}" help="kernel/setup.html#address"/>
 			</c:otherwise>
 		</c:choose>
 	</div>
@@ -88,7 +88,7 @@
 <c:if test="${not empty ctxParameterCache.getObjectTypeParameterList('address_house')}">
 	<% out.flush(); %>
 	<div>
-		<h2>${l.l('ПАРАМЕТРЫ')}</h2>
+		<h2>${l.l('PARAMETERS')}</h2>
 
 		<div>
 			<c:url var="url" value="/user/parameter.do">

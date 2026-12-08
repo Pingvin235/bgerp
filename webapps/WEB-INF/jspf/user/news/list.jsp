@@ -15,7 +15,7 @@
 		<input type="hidden" name="method" value="newsList"/>
 		<ui:button type="add" onclick="$$.ajax.loadContent('${createUrl}', this);"/>
 
-		<input type="text" size="30" onkeypress="if ($$.keys.enterPressed(event)) { ${showCode} }" placeholder="${l.l('Фильтр по тексту')}" name="text" value="${form.param['text']}" class="ml1"/>
+		<input type="text" size="30" onkeypress="if ($$.keys.enterPressed(event)) { ${showCode} }" placeholder="${l.l('Filter by text')}" name="text" value="${form.param['text']}" class="ml1"/>
 
 		<ui:combo-single name="read" value="${form.param['read']}" widthTextValue="100px" onChange="${showCode}">
 			<jsp:attribute name="valuesHtml">
@@ -25,7 +25,7 @@
 			</jsp:attribute>
 		</ui:combo-single>
 
-		<button class="btn-grey" onclick="${showCode}">${l.l('Вывести')}</button>
+		<button class="btn-grey" onclick="${showCode}">${l.l('Show')}</button>
 
 		<ui:page-control/>
 	</html:form>
@@ -42,9 +42,9 @@
 					</span>
 
 					<span style="float:right;">
-						${l.l('Создал')}: <ui:user-link id="${item.userId}"/>
+						${l.l('Created by')}: <ui:user-link id="${item.userId}"/>
 						&nbsp;${tu.format(item.createTime, 'ymdhms')}
-						&nbsp;<c:if test="${item.popup}">${l.l('Всплывающая')}</c:if>
+						&nbsp;<c:if test="${item.popup}">${l.l('Popup')}</c:if>
 
 						<%-- правка пока невозможна из-за персональных сообщений пользователям, поправить попозже, когда будут сообщения
 						правка
@@ -59,7 +59,7 @@
 							<c:param name="method" value="newsDelete"></c:param>
 							<c:param name="id" value="${item.id}"/>
 						</c:url>
-						[ <a title="${l.l('Удалить')}" href="#" onclick="if (confirm('Удалить новость?')) $$.ajax.post('${deleteUrl}').done(() => { ${showCode} }); return false;">X</a> ]
+						[ <a title="${l.l('Delete')}" href="#" onclick="if (confirm('Удалить новость?')) $$.ajax.post('${deleteUrl}').done(() => { ${showCode} }); return false;">X</a> ]
 
 						<c:if test="${not empty item.groupIds}">
 							<br/>${l.l('Groups')}: ${u.getObjectTitles( ctxUserGroupList, item.groupIds ) }
@@ -91,7 +91,7 @@
 
 	<c:if test="${not empty frd.list and form.param.read ne 1}">
 		<div style="text-align: right;">
-			<button class="btn-grey mt1" onclick="$$.ajax.post('/user/news.do?method=newsSetAllRead').done(() => { ${showCode} })" title="${l.l('Пометить все новости прочитанными')}">${l.l('Все прочитаны')}</button>
+			<button class="btn-grey mt1" onclick="$$.ajax.post('/user/news.do?method=newsSetAllRead').done(() => { ${showCode} })" title="${l.l('Mark all news as read')}">${l.l('All read')}</button>
 		</div>
 	</c:if>
 </div>

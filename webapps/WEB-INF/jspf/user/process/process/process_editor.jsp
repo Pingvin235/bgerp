@@ -71,7 +71,7 @@
 									<c:param name="linkProcess" value="${processType.properties.configMap['show.messages.link.process']}"/>
 								</c:url>
 
-								$tabs.tabs("add", "${url}", "${l.l('Сообщения')}", " id='process-messages'");
+								$tabs.tabs("add", "${url}", "${l.l('Messages')}", " id='process-messages'");
 							</c:if>
 
 							<c:if test="${processType.properties.configMap.getSok('1', false, 'show.tab.links.process', 'processShowProcessLinks') eq '1'}">

@@ -48,5 +48,5 @@
 	</c:forEach>
 </table>
 
-<shell:title text="${l.l('Рассылки')}"/>
+<shell:title text="${l.l('Dispatches')}"/>
 <shell:state help="plugin/dispatch/index.html#usage"/>

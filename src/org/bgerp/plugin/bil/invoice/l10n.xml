@@ -1,16 +1,16 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <data>
-	<p><ru>Счета</ru><en>Invoices</en></p>
-	<p><ru>Счёт</ru><en>Invoice</en></p>
-	<p><ru>Создание счёта</ru><en>Invoice creation</en></p>
-	<p><ru>Сумма</ru><en>Amount</en></p>
+	<p><en>Invoices</en><ru>Счета</ru></p>
+	<p><en>Invoice</en><ru>Счёт</ru></p>
+	<p><en>Invoice creation</en><ru>Создание счёта</ru></p>
+	<p><en>Amount</en><ru>Сумма</ru></p>
 	<p><en>Number</en><ru>Номер</ru></p>
-	<p><ru>Редактирование счёта</ru><en>Invoice editor</en></p>
+	<p><en>Invoice editor</en><ru>Редактирование счёта</ru></p>
 	<p><en>Paid</en><ru>Оплачен</ru></p>
 	<p><en>Unpaid</en><ru>Не оплачен</ru></p>
-	<p><ru>Кол-во</ru>Qty<en></en></p>
-	<p><ru>Ед.</ru><en>Unit</en></p>
-	<p><ru>шт.</ru><en>pc.</en></p>
+	<p><en>Qty</en><ru>Кол-во</ru></p>
+	<p><en>Unit</en><ru>Ед.</ru></p>
+	<p><en>pc.</en><ru>шт.</ru></p>
 	<p><en>Register</en><ru>Реестр</ru></p>
 	<p><en>Invoice Register</en><ru>Реестр счетов</ru></p>
 	<p><en>paid</en><ru>оплачен</ru></p>

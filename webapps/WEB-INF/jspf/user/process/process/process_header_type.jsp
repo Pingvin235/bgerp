@@ -23,7 +23,7 @@
 				</c:forEach>
 			</c:when>
 			<c:otherwise>
-				${l.l('Данный тип процесса был удален')} (${process.typeId})
+				${l.l('This process type was deleted')} (${process.typeId})
 			</c:otherwise>
 		</c:choose><%--
 --%></b><%--

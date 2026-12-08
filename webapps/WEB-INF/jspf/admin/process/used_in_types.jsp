@@ -2,7 +2,7 @@
 <%@ include file="/WEB-INF/jspf/taglibs.jsp"%>
 
 <div class="mb1" style="width: 20em;">
-	<b>${l.l('Типы процессов')}:</b>
+	<b>${l.l('Process Types')}:</b>
 </div>
 <div class="mb1">
 	${u.toString( frd.containProcess)}

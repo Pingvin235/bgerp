@@ -1,10 +1,10 @@
 <%@ page contentType="text/html; charset=UTF-8"%>
 <%@ include file="/WEB-INF/jspf/taglibs.jsp"%>
 
-<h2>${l.l('Создать Backup')}</h2>
+<h2>${l.l('Create Backup')}</h2>
 <form action="/admin/plugin/backup/backup.do">
 	<input type="hidden" name="method" value="backup"/>
-	<ui:combo-single name="db" widthTextValue="2em" prefixText="${l.l('Включить БД')}:">
+	<ui:combo-single name="db" widthTextValue="2em" prefixText="${l.l('Include DB')}:">
 		<jsp:attribute name="valuesHtml">
 			<li value="0">${l.l('No')}</li>
 			<li value="1">${l.l('Yes')}</li>

@@ -5,6 +5,6 @@
 
 $$.confirm = {
 	del: () => {
-		return confirm('${l.l('Вы уверены, что хотите удалить?')}');
+		return confirm('${l.l('Are you sure you want to delete it?')}');
 	}
 }

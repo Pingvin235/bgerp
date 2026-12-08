@@ -31,7 +31,7 @@
 
 	<ui:combo-single
 		name="processed" value="${form.param.processed}"
-		prefixText="${l.l('Обработаны')}:" widthTextValue="3em"
+		prefixText="${l.l('Processed')}:" widthTextValue="3em"
 		onChange="${script}">
 		<jsp:attribute name="valuesHtml">
 			<li value="0">${l.l('No')}</li>
@@ -50,18 +50,18 @@
 				<li value="1">${l.l('Yes')}</li>
 			</jsp:attribute>
 		</ui:combo-single>
-		<ui:date-time type="ymd" name="dateFrom" value="${form.param.dateFrom}" placeholder="${l.l('Дата от')}"/>
-		<ui:date-time type="ymd" name="dateTo" value="${form.param.dateTo}" placeholder="${l.l('Дата по')}"/>
+		<ui:date-time type="ymd" name="dateFrom" value="${form.param.dateFrom}" placeholder="${l.l('Date from')}"/>
+		<ui:date-time type="ymd" name="dateTo" value="${form.param.dateTo}" placeholder="${l.l('Date to')}"/>
 	</c:if>
 
 	<input type="text" name="from" value="${form.param.from}" onkeypress="if ($$.keys.enterPressed(event)) { ${script}; return false; }" placeholder="${l.l('From')}"/>
 
 	<ui:combo-single
-		name="order" value="${form.param.order}" prefixText="${l.l('Сортировка')}:"
+		name="order" value="${form.param.order}" prefixText="${l.l('Sorting')}:"
 		widthTextValue="7em" onChange="${script}">
 		<jsp:attribute name="valuesHtml">
-			<li value="1">${l.l('Обратная')}</li>
-			<li value="0">${l.l('Прямая')}</li>
+			<li value="1">${l.l('Descending')}</li>
+			<li value="0">${l.l('Ascending')}</li>
 		</jsp:attribute>
 	</ui:combo-single>
 
@@ -81,5 +81,5 @@
 	<%-- message is opened here --%>
 </div>
 
-<shell:title text="${l.l('Сообщения')}"/>
+<shell:title text="${l.l('Messages')}"/>
 <shell:state help="kernel/message#usage"/>

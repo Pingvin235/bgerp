@@ -6,5 +6,5 @@
 		<c:param name="method" value="list" />
 		<c:param name="processId" value="${process.id}" />
 	</c:url>
-	$tabs.tabs('add', "${url}", "${l.l("Счета")}");
+	$tabs.tabs('add', "${url}", "${l.l("Invoices")}");
 </c:if>

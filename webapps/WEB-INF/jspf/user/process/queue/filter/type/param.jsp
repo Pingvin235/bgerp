@@ -54,25 +54,25 @@
 
 						<c:forTokens var="show" delims=";" items="${fields}">
 							<c:if test="${show.contains('city')}">
-								<tr><td>${l.l('Город')}:</td><td><input id="${cityFilterId}" value="${savedParamsFilters.get('param'.concat(filter.parameter.id).concat('valueCity') )}" name="param${filter.parameter.id}valueCity" type="text" onkeyup="$('#${uiid} > input[name=param${filter.parameter.id}valueCityId]').val('')"/></td></tr>
+								<tr><td>${l.l('City')}:</td><td><input id="${cityFilterId}" value="${savedParamsFilters.get('param'.concat(filter.parameter.id).concat('valueCity') )}" name="param${filter.parameter.id}valueCity" type="text" onkeyup="$('#${uiid} > input[name=param${filter.parameter.id}valueCityId]').val('')"/></td></tr>
 							</c:if>
 							<c:if test="${show.contains('quarter')}">
-								<tr><td>${l.l('Квартал')}:</td><td><input id="${quarterFilterId}" value="${savedParamsFilters.get('param'.concat(filter.parameter.id).concat('valueQuarter') )}" name="param${filter.parameter.id}valueQuarter" type="text" onkeyup="$('#${uiid} > input[name=param${filter.parameter.id}valueQuarterId]').val('')"/></td></tr>
+								<tr><td>${l.l('Quarter')}:</td><td><input id="${quarterFilterId}" value="${savedParamsFilters.get('param'.concat(filter.parameter.id).concat('valueQuarter') )}" name="param${filter.parameter.id}valueQuarter" type="text" onkeyup="$('#${uiid} > input[name=param${filter.parameter.id}valueQuarterId]').val('')"/></td></tr>
 							</c:if>
 							<c:if test="${show.contains('street')}">
-								<tr><td>${l.l('Улица')}:</td><td><input id="${streetFilterId}" value="${savedParamsFilters.get('param'.concat(filter.parameter.id).concat('valueStreet') )}" name="param${filter.parameter.id}valueStreet" type="text" onkeyup="$('#${uiid} > input[name=param${filter.parameter.id}valueStreetId]').val('')"/></td></tr>
+								<tr><td>${l.l('Street')}:</td><td><input id="${streetFilterId}" value="${savedParamsFilters.get('param'.concat(filter.parameter.id).concat('valueStreet') )}" name="param${filter.parameter.id}valueStreet" type="text" onkeyup="$('#${uiid} > input[name=param${filter.parameter.id}valueStreetId]').val('')"/></td></tr>
 							</c:if>
 							<c:if test="${show.contains('house')}">
-								<tr><td>${l.l('Дом')}:</td><td><input id="${houseFilterId}" value="${savedParamsFilters.get('param'.concat(filter.parameter.id).concat('valueHouse') )}" name="param${filter.parameter.id}valueHouse" type="text" onkeyup="$('#${uiid} > input[name=param${filter.parameter.id}valueHouseId]').val('')" /></td></tr>
+								<tr><td>${l.l('House')}:</td><td><input id="${houseFilterId}" value="${savedParamsFilters.get('param'.concat(filter.parameter.id).concat('valueHouse') )}" name="param${filter.parameter.id}valueHouse" type="text" onkeyup="$('#${uiid} > input[name=param${filter.parameter.id}valueHouseId]').val('')" /></td></tr>
 							</c:if>
 							<c:if test="${show.contains('flat')}">
-								<tr><td>${l.l('Квартира')}:</td><td><input id="${flatFilterId}" value="${savedParamsFilters.get('param'.concat(filter.parameter.id).concat('valueFlat') )}" name="param${filter.parameter.id}valueFlat" type="text" onkeyup="$('#${uiid} > input[name=param${filter.parameter.id}valueFlat]').val('')" /></td></tr>
+								<tr><td>${l.l('Apartment')}:</td><td><input id="${flatFilterId}" value="${savedParamsFilters.get('param'.concat(filter.parameter.id).concat('valueFlat') )}" name="param${filter.parameter.id}valueFlat" type="text" onkeyup="$('#${uiid} > input[name=param${filter.parameter.id}valueFlat]').val('')" /></td></tr>
 							</c:if>
 						</c:forTokens>
 
 						<tr><td colspan="2" align="center" class="in-table-cell pt1">
 								<div>
-									<input type="button" class="btn-white" value="${l.l('Очистить')}"
+									<input type="button" class="btn-white" value="${l.l('Clear')}"
 											onclick="
 												$('#${cityFilterId}').val('').keyup();
 												$('#${streetFilterId}').val('').keyup();
@@ -101,10 +101,10 @@
 				${title}
 				<u:sc>
 					<c:set var="paramNameFrom" value="dateTimeParam${filter.parameter.id}From"/>
-					&nbsp;${l.l('с')}&nbsp;<ui:date-time name="${paramNameFrom}" value="${savedParamsFilters.get(paramNameFrom)}"/>
+					&nbsp;${l.l('from')}&nbsp;<ui:date-time name="${paramNameFrom}" value="${savedParamsFilters.get(paramNameFrom)}"/>
 
 					<c:set var="paramNameTo" value="dateTimeParam${filter.parameter.id}To"/>
-					&nbsp;${l.l('по')}&nbsp;<ui:date-time name="${paramNameTo}" value="${savedParamsFilters.get(paramNameTo)}"/>
+					&nbsp;${l.l('to')}&nbsp;<ui:date-time name="${paramNameTo}" value="${savedParamsFilters.get(paramNameTo)}"/>
 				</u:sc>
 			</c:set>
 			<%@ include file="../item.jsp"%>

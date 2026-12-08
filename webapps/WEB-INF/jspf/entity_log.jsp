@@ -15,7 +15,7 @@
 		<tr ${hideTr}>
 			<td>${l.l('Date')}</td>
 			<td>${l.l('User')}</td>
-			<td width="100%">${l.l('Текст')}</td>
+			<td width="100%">${l.l('Text')}</td>
 		</tr>
 		<c:forEach var="logItem" items="${log}">
 			<tr>
@@ -26,7 +26,7 @@
 		</c:forEach>
 	</table>
 
-	<shell:state text="${l.l('Лог изменений')}"/>
+	<shell:state text="${l.l('Change log')}"/>
 </div>
 
 

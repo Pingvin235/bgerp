@@ -68,7 +68,7 @@
 			<tr>
 				<td>
 					<input type="checkbox"
-						title="${l.l('Выделить или снять выделение всех')}"
+						title="${l.l('Select or deselect all')}"
 						onchange="$('#${formUiid}-2 input[name=checker]').prop('checked', this.checked).trigger('change');"/>
 					${l.l('status.From')}: &#8595; ${l.l('status.To')}: &#8594;
 				</td>

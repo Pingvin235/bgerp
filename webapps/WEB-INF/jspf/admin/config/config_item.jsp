@@ -26,11 +26,11 @@
 			<html:form action="/admin/config" style="display: none;">
 				<input type="hidden" name="method" value="addIncluded"/>
 				<input type="hidden" name="id" value="${item.id}"/>
-				<ui:combo-single name="pluginId" prefixText="${l.l('Включённая конфигурация')}:">
+				<ui:combo-single name="pluginId" prefixText="${l.l('Included config')}:">
 					<jsp:attribute name="valuesHtml">
-						<li value="">${l.l('Без плагина')}</li>
+						<li value="">${l.l('Without plugin')}</li>
 						<c:forEach var="plugin" items="${ctxPluginManager.inactivePluginList}">
-							<li value="${plugin.id}">${l.l('Плагин')}&nbsp;${plugin.title}</li>
+							<li value="${plugin.id}">${l.l('Plugin')}&nbsp;${plugin.title}</li>
 						</c:forEach>
 					</jsp:attribute>
 				</ui:combo-single>
@@ -41,7 +41,7 @@
 					onclick="const $td = $(this).closest('td'); $td.find('>button').show(); $td.find('>form').hide();"/>
 			</html:form>
 
-			<ui:button type="add" title="${l.l('Добавить включённый')}" styleClass="btn-small"
+			<ui:button type="add" title="${l.l('Add included')}" styleClass="btn-small"
 				onclick="const $td = $(this).closest('td'); $td.find('>button').hide(); $td.find('>form').show();"/>
 		</c:if>
 	</td>

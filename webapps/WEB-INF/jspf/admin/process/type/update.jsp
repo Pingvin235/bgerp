@@ -18,10 +18,10 @@
 	<h2>ID</h2>
 	<input type="text" name="id" value="${form.param['id']}" disabled="disabled" style="width: 100%;"/>
 
-	<h2>${l.l('Название')}</h2>
+	<h2>${l.l('Title')}</h2>
 	<html:text property="title" style="width: 100%" value="${type.title}"/>
 
-	<h2>${l.l('Наследовать свойства от предка')}</h2>
+	<h2>${l.l('Inherit properties from parent')}</h2>
 	<ui:combo-single name="useParent" value="${type.useParentProperties ? 1 : 0}" style="width: 100px;">
 		<jsp:attribute name="valuesHtml">
 			<li value="0">${l.l('No')}</li>

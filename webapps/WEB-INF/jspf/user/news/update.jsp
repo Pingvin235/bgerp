@@ -11,28 +11,28 @@
 		<input type="hidden" name="requestUserId" value="${form.param.requestUserId}" />
 	</c:if>
 
-	<h2>${l.l('Заголовок')}</h2>
+	<h2>${l.l('Title')}</h2>
 	<input type="text" name="title" style="width: 100%;" value="${news.title}"/>
-	<h2>${l.l('Текст')}&nbsp;${isMsg == 1 ? l.l('of message') : l.l('of news')}</h2>
+	<h2>${l.l('Text')}&nbsp;${isMsg == 1 ? l.l('of message') : l.l('of news')}</h2>
 	<textarea style="width: 100%;" rows="10" name="description"></textarea>
-	<span class="hint">${l.l('В тексте новости допустима HTML разметка.')}</span>
+	<span class="hint">${l.l('HTML markup is allowed in the news text.')}</span>
 
 	<div>
 		<div style="width: 50%; display: inline-block;">
-			<h2>${l.l('Время на прочтение')}</h2>
+			<h2>${l.l('Time to read')}</h2>
 			<input type="text" name="readTime" value="${not empty news ? news.readTime : 240}" style="text-align: center; width: 102px;"/>
-			<span class="hint">${l.l('Через какое количество часов новость будет помечена прочитана для адресатов независимо от фактического прочтения.')}</span>
+			<span class="hint">${l.l('After how many hours the news will be marked as read for the addressees, regardless of the actual reading.')}</span>
 
-			<h2>${l.l('Время жизни новости')}</h2>
+			<h2>${l.l('Life time')}</h2>
 			<input type="text" name="lifeTime" value="${not empty news ? news.lifeTime : 300}" style="text-align: center; width: 102px;"/>
-			<span class="hint">${l.l('Через какое количество суток новость будет удалена для всех адресатов.')}</span>
+			<span class="hint">${l.l('After how many days the news will be deleted for all recipients.')}</span>
 
-			<h2>${l.l('Тип новости')}</h2>
+			<h2>${l.l('Type')}</h2>
 			<ui:combo-single style="width: 150px;" name="type">
 				<jsp:attribute name="valuesHtml">
 					<li value="-1">----</li>
-					<li value="0">${l.l('Обычная')}</li>
-					<li value="1">${l.l('Всплывающая')}</li>
+					<li value="0">${l.l('Regular')}</li>
+					<li value="1">${l.l('Popup')}</li>
 				</jsp:attribute>
 			</ui:combo-single>
 		 </div><%--
@@ -42,7 +42,7 @@
 
 				<ui:select-mult list="${ctxUserGroupList}" name="group" values="${news.groupIds}" style="width: 100%;"/>
 
-				<span class="hint">${l.l('Если группы не указаны - новость получают все пользователи.')}</span>
+				<span class="hint">${l.l('If groups are not specified, all users receive the news.')}</span>
 			</c:if>
 		</div>
 	</div>
@@ -50,4 +50,4 @@
 	<ui:form-ok-cancel styleClass="mt1"/>
 </form>
 
-<shell:state text="${l.l('Создание новости')}"/>
+<shell:state text="${l.l('News creation')}"/>

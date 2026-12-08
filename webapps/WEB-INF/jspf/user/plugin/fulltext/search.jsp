@@ -4,7 +4,7 @@
 <c:choose>
 	<c:when test="${mode eq 'items'}">
 		<c:if test="${empty allowedForms or allowedForms.contains('fulltext')}">
-			<li value="fulltext">${l.l('Полнотекстовый поиск')}</li>
+			<li value="fulltext">${l.l('Full text search')}</li>
 		</c:if>
 
 	</c:when>
@@ -14,9 +14,9 @@
 			<html:hidden property="method" value="search"/>
 
 			<c:set var="config" value="${ctxSetup.getConfig('ru.bgcrm.plugin.fulltext.model.Config')}"/>
-			<ui:combo-single name="objectType" prefixText="${l.l('Искать')}:" list="${config.objectTypeList}"/>
+			<ui:combo-single name="objectType" prefixText="${l.l('Search')}:" list="${config.objectTypeList}"/>
 
-			<ui:input-text name="filter" placeholder="${l.l('Строка поиска')}"
+			<ui:input-text name="filter" placeholder="${l.l('Search string')}"
 				onChange="$$.ajax.load(this.form, '#searchResult');" />
 		</html:form>
 	</c:otherwise>

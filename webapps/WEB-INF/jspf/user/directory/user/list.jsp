@@ -12,7 +12,7 @@
 </li>
 <li>
 	<input type="checkbox" name="${paramName}" value="current" ${u:checkedFromCollection(form.getParamValues('executor'), 'current')}/>
-	<span>${l.l("** Я **")}</span>
+	<span>${l.l("** I **")}</span>
 </li>
 <c:forEach var="item" items="${frd.list}">
 	<li>

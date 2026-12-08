@@ -12,7 +12,7 @@
 	<ui:button type="add" onclick="$$.ajax.loadContent('${url}', this)"/>
 
 	<ui:input-text name="filter" value="${form.param['filter']}" size="20" placeholder="${l.l('Filter')}"
-		title="${l.l('Фильтр по содержимому конфигурации')}"
+		title="${l.l('Filter by content of configuration')}"
 		onChange="$$.ajax.loadContent(this); return false;"/>
 </html:form>
 
@@ -24,9 +24,9 @@
 	<tr>
 		<td width="30">&#160;</td>
 		<td width="30">ID</td>
-		<td width="50">${l.l('Активный')}</td>
+		<td width="50">${l.l('Active')}</td>
 		<td width="50%">${l.l('Title')}</td>
-		<td width="50%">${l.l('Включенные плагины')}</td>
+		<td width="50%">${l.l('Enabled plugins')}</td>
 		<td>&nbsp;</td>
 	</tr>
 	<c:forEach var="item" items="${frd.list}">

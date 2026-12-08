@@ -74,12 +74,12 @@
 					<tr class="in-pl05">
 						<td width="70%">
 							<input type="text" name="street" value="${streetTitle}"
-								placeholder="${l.l('Улица')}" title="${l.l('Улица')}" style="width: 100%"/>
+								placeholder="${l.l('Street')}" title="${l.l('Street')}" style="width: 100%"/>
 						</td>
 						<td width="30%" nowrap="nowrap">
 							<div style="display: table-cell; width: 100%;">
 								<input type="text" name="house" value="${houseTitle}" onchange="this.form.houseId.value = ''"
-									placeholder="${l.l('Дом')}" title="${l.l('Дом')}" style="width: 100%" />
+									placeholder="${l.l('House')}" title="${l.l('House')}" style="width: 100%" />
 							</div>
 							<p:check action="/user/directory/address:addressUpdate">
 								<c:url var="addUrl" value="/user/directory/address.do">
@@ -90,28 +90,28 @@
 								<c:set var="addScript">
 									const streetId = this.form.streetId.value;
 									if (!streetId) {
-										alert('${l.l("Не указана улица")}');
+										alert('${l.l("Street undefined")}');
 										return;
 									}
 
 									const house = this.form.house.value;
 									if (!house) {
-										alert('${l.l("Введите номер дома")}');
+										alert('${l.l("Input house number")}');
 										return;
 									}
 
 									const url = '${addUrl}&addressItemId=' + streetId + '&house=' + encodeURIComponent(house);
-									$$.ajax.post(url).done(() => alert('${l.l("Дом добавлен")}'));
+									$$.ajax.post(url).done(() => alert('${l.l("House added")}'));
 								</c:set>
 								<div style="display: table-cell;">
-									<button onclick="${addScript}" title="${l.l("Добавить дом")}" class="btn-green btn-icon ml05"><i class="ti-plus"></i></button>
+									<button onclick="${addScript}" title="${l.l("Add house")}" class="btn-green btn-icon ml05"><i class="ti-plus"></i></button>
 								</div>
 							</p:check>
 						</td>
 					</tr>
 					<tr class="in-pt05 in-pl05">
 						<td><input type="text" name="flat" value="${address.flat}"
-							placeholder="${l.l("Квартира / офис")}" title="${l.l("Квартира / офис")}" style="width: 100%"
+							placeholder="${l.l("Flat / office")}" title="${l.l("Flat / office")}" style="width: 100%"
 							onkeyup="if($(this).val().length>0) {$(this.form).find('input[name=room]').removeAttr('disabled');}	else {$(this.form).find('input[name=room]').attr('disabled',true);}" /></td>
 
 						<c:set var="roomState" value="" />
@@ -119,13 +119,13 @@
 							<c:set var="roomState" value="disabled" />
 						</c:if>
 						<td><input type="text" name="room" value="${address.room}"
-							placeholder="${l.l("Комната")}" title="${l.l("Комната")}" style="width: 100%" ${roomState} /></td>
+							placeholder="${l.l("Room")}" title="${l.l("Room")}" style="width: 100%" ${roomState} /></td>
 					</tr>
 					<tr class="in-pt05 in-pl05">
 						<td><input type="text" name="pod" value="${pod}"
-							placeholder="${l.l("Подъезд")}" title="${l.l("Подъезд")}" style="width: 100%" /></td>
+							placeholder="${l.l("Entrance")}" title="${l.l("Entrance")}" style="width: 100%" /></td>
 						<td><input type="text" name="floor" value="${address.floor}"
-							placeholder="${l.l("Этаж")}" title="${l.l("Этаж")}"  style="width: 100%" /></td>
+							placeholder="${l.l("Floor")}" title="${l.l("Floor")}"  style="width: 100%" /></td>
 					</tr>
 					<tr class="in-pt05 in-pl05">
 						<td colspan="2">
@@ -176,7 +176,7 @@
 
 			<c:when test="${parameter.type eq 'text'}">
 				<c:choose>
-					<c:when test="${frd.value eq '<ЗНАЧЕНИЕ ЗАШИФРОВАНО>'}">
+					<c:when test="${frd.value eq '<VALUE ENCRYPTED>'}">
 						<c:set var="checkedParamValue" value=""/>
 					</c:when>
 					<c:otherwise>

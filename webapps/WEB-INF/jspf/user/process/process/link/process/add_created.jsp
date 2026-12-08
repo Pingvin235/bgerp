@@ -10,7 +10,7 @@
 			<div style="width: 100%;">
 				<ui:combo-single name="createTypeId" style="width: 100%;">
 					<jsp:attribute name="valuesHtml">
-						<li value="0">-- ${l.l('значение не установлено')} --</li>
+						<li value="0">-- ${l.l('value is undefined')} --</li>
 						<c:forEach var="item" items="${createTypeList}">
 							<c:set var="style" value="${item.second ? '' : ' style=\"text-decoration: line-through;\"'}"/>
 							<li value="${item.first.id}">
@@ -21,7 +21,7 @@
 				</ui:combo-single>
 			</div>
 			<div class="nowrap">
-				<button type="button" class="btn-grey ml1" onclick="$$.process.link.process.createAndLink(this, '${form.returnUrl}')">${l.l('Создать и привязать')}</button>
+				<button type="button" class="btn-grey ml1" onclick="$$.process.link.process.createAndLink(this, '${form.returnUrl}')">${l.l('Create and link')}</button>
 				<button type="button" class="btn-white ml1" onclick="$$.ajax.load('${form.returnUrl}', $(this.form).parent());">${l.l('Cancel')}</button>
 			</div>
 		</div>

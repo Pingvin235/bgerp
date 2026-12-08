@@ -192,7 +192,7 @@ public class UserAction extends org.bgerp.action.base.BaseAction {
             Group group = groupDAO.getGroupById(id);
 
             if (!groupDAO.checkGroup(0, parentId, group.getTitle())) {
-                throw new BGMessageException("Такое имя уже существует в данной ветке.");
+                throw new BGMessageException("Such name already exists here.");
             }
 
             if (parentId == id) {

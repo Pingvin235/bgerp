@@ -3,8 +3,8 @@
 
 <ui:combo-single name="force" widthTextValue="5em" prefixText="${l.l('Restart')}:">
 	<jsp:attribute name="valuesHtml">
-		<li value="0">${l.l('Нормальный')}</li>
-		<li value="1">${l.l('Принудительный')}</li>
+		<li value="0">${l.l('Regular')}</li>
+		<li value="1">${l.l('Force')}</li>
 	</jsp:attribute>
 </ui:combo-single>
 

@@ -31,7 +31,7 @@ public class DynamicAction extends BaseAction {
             try {
                 clazz = Bean.getClass(className);
             } catch (ClassNotFoundException e) {
-                throw new BGMessageException("Класс не найден: {}", className);
+                throw new BGMessageException("Class not found: {}", className);
             }
 
             if (Runnable.class.isAssignableFrom(clazz)) {

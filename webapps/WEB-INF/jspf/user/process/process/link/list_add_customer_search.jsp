@@ -17,7 +17,7 @@
 			<input type="hidden" name="searchBy" value="title"/>
 			<input type="hidden" name="processId" value="${form.id}"/>
 
-			<ui:input-text style="width: 100%;" name="title" placeholder="${l.l('Строка поиска контрагента')}"
+			<ui:input-text style="width: 100%;" name="title" placeholder="${l.l('Customer search string')}"
 				onChange="$$.ajax.load($(this).closest('form'), $('#${resultUiid}'))"/>
 
 			<div id="${resultUiid}"></div>

@@ -28,7 +28,7 @@
 		<c:param name="parentTypeId" value="${form.param.parentTypeId}"/>
 	</c:url>
 	<button type="button" class="btn-grey"
-		onclick="$$.ajax.post('${url}').done(() => $$.ajax.loadContent('${urlList}', this) )">${l.l('Вставить')} [${markTypeString}]</button>
+		onclick="$$.ajax.post('${url}').done(() => $$.ajax.loadContent('${urlList}', this) )">${l.l('Paste')} [${markTypeString}]</button>
 
 	<ui:input-text name="filter" placeholder="${l.l('Filter')}" size="40" value="${form.param['filter']}"
 		onChange="$$.ajax.loadContent(this)"
@@ -45,7 +45,7 @@
 	</c:url>
 
 	&#160;
-	<a href="#" onClick="$$.ajax.loadContent('${url}', this); return false;">${l.l('Типы процессов')}</a>
+	<a href="#" onClick="$$.ajax.loadContent('${url}', this); return false;">${l.l('Process Types')}</a>
 
 	<c:forEach var="item" items="${typePath}" varStatus="status">
 		<c:url var="url" value="${form.requestURI}">
@@ -128,7 +128,7 @@
 					<c:when test="${item.useParentProperties}">
 						[${l.l('inherited')}]
 					</c:when>
-					<c:otherwise><a href="#" onclick="$$.ajax.loadContent('${url}', this); return false;">[${l.l('свойства')}]</a></c:otherwise>
+					<c:otherwise><a href="#" onclick="$$.ajax.loadContent('${url}', this); return false;">[${l.l('properties')}]</a></c:otherwise>
 				</c:choose>
 			</td>
 
@@ -142,7 +142,7 @@
 							<c:param name="typeId" value="${item.id}" />
 						</c:url>
 
-						<button type="button" class="btn-grey btn-small icon" title="${l.l('Использующие очереди')}"
+						<button type="button" class="btn-grey btn-small icon" title="${l.l('Using queues')}"
 							onclick="${hideButtonsScript} $$.ajax.load('${showUrl}', $('#${showId}'));"><i class="ti-search"></i></button>
 					</p:check>
 					<p:check action="/admin/process:typeCopy">
@@ -152,7 +152,7 @@
 							<c:param name="parentId" value="${form.param.parentTypeId}"/>
 						</c:url>
 
-						<button type="button" class="btn-white btn-small icon" title="${l.l('Копировать свойства другого типа')}"
+						<button type="button" class="btn-white btn-small icon" title="${l.l('Copy properties from another type')}"
 							onclick="${hideButtonsScript} $$.ajax.load('${showUrl}', $('#${showId}'));"><i class="ti-import"></i></button>
 					</p:check>
 				</div>
@@ -162,5 +162,5 @@
 	</c:forEach>
 </table>
 
-<shell:title text="${l.l('Типы процессов')}"/>
+<shell:title text="${l.l('Process Types')}"/>
 <shell:state help="kernel/process#setup-type"/>

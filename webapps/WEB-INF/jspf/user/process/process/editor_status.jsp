@@ -21,7 +21,7 @@
 				</c:if>
 			</c:forEach>
 			<c:if test="${process.createTime ne process.statusTime}">
-				<li value="prev">** ${l.l('ПРЕДЫДУЩИЙ')} **</li>
+				<li value="prev">** ${l.l('PREVIOUS')} **</li>
 			</c:if>
 		</jsp:attribute>
 	</ui:combo-single>

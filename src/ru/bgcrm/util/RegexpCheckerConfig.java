@@ -55,7 +55,7 @@ public class RegexpCheckerConfig extends Config {
                     return;
                 }
             }
-            throw new BGMessageException("Значение должно соответствовать одному из шаблонов: {}", regexpTitles);
+            throw new BGMessageException("Value must match one of regexps: {}", regexpTitles);
         }
     }
 }

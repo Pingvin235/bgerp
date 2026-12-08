@@ -119,7 +119,7 @@ Incoming variables:
 			<c:otherwise>
 				<ui:combo-single value="${currentValue}" style="width: 100%;" onChange="$('#${valueUiid}').val(this.value); ${changeScript}">
 					<jsp:attribute name="valuesHtml">
-						<li value="0">-- ${l.l('значение не установлено')} --</li>
+						<li value="0">-- ${l.l('value is undefined')} --</li>
 						<c:forEach var="item" items="${listValues}">
 							<li value="${item.id}"	${u:selectedFromCollection( value, item.id )}>${item.title}</li>
 						</c:forEach>

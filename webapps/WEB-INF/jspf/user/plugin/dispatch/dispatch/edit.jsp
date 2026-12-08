@@ -9,7 +9,7 @@
 	<h2>ID</h2>
 	<input type="text" name="id" style="width: 100%" value="${dispatch.id}" disabled="disabled"/>
 
-	<h2>${l.l('Название')}</h2>
+	<h2>${l.l('Title')}</h2>
 	<input type="text" name="title" style="width: 100%" value="${dispatch.title}"/>
 
 	<h2>${l.l('Description')}</h2>

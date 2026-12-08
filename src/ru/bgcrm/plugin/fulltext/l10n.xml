@@ -1,9 +1,9 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <data>
-	<p><ru>Полнотекстовый поиск</ru><en>Full text search</en></p>
-	<p><ru>Строка поиска</ru><en>Search string</en></p>
-	<p><ru>Контрагентов с таким наименованием не найдено.</ru><en>No customers with this name were found.</en></p>
-	<p><ru>FullText: Контрагент</ru><en>FullText: Customer</en></p>
+	<p><en>Full text search</en><ru>Полнотекстовый поиск</ru></p>
+	<p><en>Search string</en><ru>Строка поиска</ru></p>
+	<p><en>No customers with this name were found.</en><ru>Контрагентов с таким наименованием не найдено.</ru></p>
+	<p><en>FullText: Customer</en><ru>FullText: Контрагент</ru></p>
 	<p><en>FullText Index Update</en><ru>FullText обновление индекса</ru></p>
 	<!--
 	<p><en></en><ru></ru></p>

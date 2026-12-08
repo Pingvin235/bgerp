@@ -67,7 +67,7 @@ public class ProcessLogDAO extends EntityLogDAO {
                 if (paramId > 0) {
                     Parameter param = ParameterCache.getParameter(paramId);
                     if (param != null)
-                        text = l.l("Параметр") + " '" + param.getTitle() + "': " + rs.getString(4);
+                        text = l.l("Parameter") + " '" + param.getTitle() + "': " + rs.getString(4);
                 }
                 // status
                 else if (paramId == -1) {

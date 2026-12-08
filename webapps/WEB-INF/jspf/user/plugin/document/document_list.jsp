@@ -90,7 +90,7 @@
 <table id="${uiid}" class="data mt05 hl">
 	<tr>
 		<td width="30">ID</td>
-		<td>${l.l('Название')}</td>
+		<td>${l.l('File')}</td>
 		<td>${l.l('Created')}</td>
 		<td width="30">&#160;</td>
 	</tr>

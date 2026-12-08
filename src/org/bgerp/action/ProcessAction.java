@@ -100,7 +100,7 @@ public class ProcessAction extends BaseAction {
         var process = new ProcessDAO(con, form).getProcess(form.getId());
         if (process == null) {
             process = new Process(form.getId());
-            process.setTitle(l.l("ПРОЦЕСС ДЛЯ ВАС НЕ СУЩЕСТВУЕТ"));
+            process.setTitle(l.l("PROCESS FOR YOU DOESN'T EXIST"));
             form.setResponseData("process", process);
         } else {
             ProcessType type = ProcessTypeCache.getProcessType(process.getTypeId());
@@ -232,7 +232,7 @@ public class ProcessAction extends BaseAction {
         change.setDate(new Date());
         change.setProcessId(process.getId());
         change.setUserId(form.getUserId());
-        change.setComment(form.l.l("Процесс создан"));
+        change.setComment(form.l.l("Process created"));
 
         change.setStatusId(type.getProperties().getCreateStatusId());
         if (!ProcessTypeCache.getStatusMap().containsKey(change.getStatusId())) {

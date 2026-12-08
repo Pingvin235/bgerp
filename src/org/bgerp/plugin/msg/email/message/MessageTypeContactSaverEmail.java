@@ -24,9 +24,9 @@ import ru.bgcrm.util.Utils;
 @Bean(oldNames = "ru.bgcrm.dao.message.MessageTypeContactSaverEmail")
 public class MessageTypeContactSaverEmail extends MessageTypeContactSaver {
     private static final List<IdTitled> MODE_LIST = List.of(
-        new IdTitled(0, "Не сохранять"),
-        new IdTitled(1, "Cохранить EMail"),
-        new IdTitled(2, "Cохранить EMail домен")
+        new IdTitled(0, "Do not save"),
+        new IdTitled(1, "Save EMail"),
+        new IdTitled(2, "Save EMail domain")
     );
 
     private int paramId;

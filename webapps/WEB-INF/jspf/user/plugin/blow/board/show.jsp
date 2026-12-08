@@ -15,7 +15,7 @@
 					<input type="hidden" name="processId" value="${id}"/>
 				</c:forEach>
 				<ui:input-text name="filter" styleClass="ml1" value="${form.param['filter']}" placeholder="${l.l('Filter')}" size="40"
-					title="${l.l('По тексту сообщения')}"
+					title="${l.l('By messages content')}"
 					onChange="return $$.blow.search(this.form)"
 				/>
 			</form>
@@ -35,10 +35,10 @@
 	<c:set var="uiidRcMenu" value="${u:uiid()}"/>
 	<ui:popup-menu id="${uiidRcMenu}">
 		<li id="create"><a>${l.l('rc.menu.create')}</a></li>
-		<li id="cut"><a>${l.l('Вырезать')}</a></li>
-		<li id="paste" style="display: none;"><a>${l.l('Вставить')}</a></li>
+		<li id="cut"><a>${l.l('Cut')}</a></li>
+		<li id="paste" style="display: none;"><a>${l.l('Paste')}</a></li>
 		<li id="free" style="display: none;"><a>${l.l('rc.menu.free')}</a></li>
-		<li id="merge" style="display: none;"><a>${l.l('Слить')}</a></li>
+		<li id="merge" style="display: none;"><a>${l.l('Merge')}</a></li>
 	</ui:popup-menu>
 
 	<script>
@@ -57,7 +57,7 @@
 		<shell:title>
 			<jsp:attribute name="text">
 				<a target='_blank' href='/open/blow/${board.config.openUrl}' title='${l.l('Open Interface')}'>O</a>
-				${l.l('Blow план')}
+				${l.l('Blow Board')}
 			</jsp:attribute>
 		</shell:title>
 	</c:if>

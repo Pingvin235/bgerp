@@ -9,7 +9,7 @@
 <c:if test="${not empty form.returnUrl}">
 	<c:set var="stateUiid" value="${u:uiid()}"/>
 	<div id="${stateUiid}">
-		<h1 style="display: inline-block;"><a href="#" onclick="$$.ajax.loadContent('${form.requestUrl}', $('#${uiid}')); return false;">${l.l('Обработка')}</a></h1>
+		<h1 style="display: inline-block;"><a href="#" onclick="$$.ajax.loadContent('${form.requestUrl}', $('#${uiid}')); return false;">${l.l('Processing')}</a></h1>
 		<ui:button type="back" styleClass="ml1" onclick="$$.ajax.loadContent('${form.returnUrl}', $('#${uiid}'));"/>
 	</div>
 	<shell:state moveSelector="#${stateUiid}"/>
@@ -29,7 +29,7 @@
 				<html:hidden property="messageId"/>
 				<html:hidden property="returnUrl"/>
 
-				<ui:combo-single name="searchId" value="${form.param.searchId}" prefixText="${l.l('Поиск')}:" styleClass="mr1"
+				<ui:combo-single name="searchId" value="${form.param.searchId}" prefixText="${l.l('Search')}:" styleClass="mr1"
 					onChange="$(this.form).find('>.filter').hide(); $(this.form).find('>.filter#' + this.value).show();">
 					<jsp:attribute name="valuesHtml">
 						<c:forEach var="item" items="${messageType.searchMap}">
@@ -46,7 +46,7 @@
 					</c:if>
 				</c:forEach>
 
-				<button type="button" name="out" class="btn-grey" onclick="$$.ajax.load(this, $('#${uiid}').parent());">${l.l('Искать')}</button>
+				<button type="button" name="out" class="btn-grey" onclick="$$.ajax.load(this, $('#${uiid}').parent());">${l.l('Search')}</button>
 			</html:form>
 		</c:if>
 
@@ -78,7 +78,7 @@
 								<h2>${l.l('Description')}</h2>
 
 								<textarea name="description" rows="5" style="width: 100%; resize: vertical;">${message.subject}</textarea>
-								<div class="hint">${l.l('Краткое описание процесса')}</div>
+								<div class="hint">${l.l('Brief description of the process')}</div>
 
 								<div class="mt1">
 									<c:if test="${empty customer}">
@@ -192,7 +192,7 @@
 			<button class="btn-grey" type="button" onclick="${linkScript}">${l.l('Set')}</button>
 
 			<div class="hint">
-					${l.l('Укажите код для привязки процесса. Код "0" - для отвязки сообщения от процесса.')}
+					${l.l('Provide the code to bind the process. Code "0" - to decouple the message from the process.')}
 			</div>
 		</html:form>
 	</div><%--

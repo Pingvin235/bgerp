@@ -7,7 +7,7 @@
 	<tr>
 		<td width="30">ID</td>
 		<td>${l.l('Title')}</td>
-		<td>${l.l('Параметр')}</td>
+		<td>${l.l('Parameter')}</td>
 		<td>${l.l('Value')}</td>
 	</tr>
 	<c:forEach var="item" items="${frd.list}">

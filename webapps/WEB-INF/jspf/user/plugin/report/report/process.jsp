@@ -3,19 +3,19 @@
 <%@ taglib tagdir="/WEB-INF/tags/plugin/report" prefix="report"%>
 
 <shell:title text="${l.l('Report')}"/>
-<shell:state text="${l.l('Процессы')}"/>
+<shell:state text="${l.l('Processes')}"/>
 
 <div class="report">
 	<html:form action="${form.requestURI}">
 		<ui:combo-single name="mode" widthTextValue="5em" value="${form.param.mode}">
 			<jsp:attribute name="valuesHtml">
-				<li value="create">${l.l('Созданные')}</li>
+				<li value="create">${l.l('Created')}</li>
 				<li value="close">${l.l('Closed')}</li>
 			</jsp:attribute>
 		</ui:combo-single>
-		<span> </span>${l.l("с")}<span> </span>
+		<span> </span>${l.l("from")}<span> </span>
 		<ui:date-time name="dateFrom" value="${form.param.dateFrom}"/>
-		${l.l("по")}<span> </span>
+		${l.l("to")}<span> </span>
 		<ui:date-time name="dateTo" value="${form.param.dateTo}"/>
 
 		<ui:combo-check name="type" values="${form.getParamValues('type')}"

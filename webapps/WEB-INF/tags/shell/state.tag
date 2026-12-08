@@ -24,7 +24,7 @@ $(function () {
 		<c:set var="state" value="${text.replaceAll('\\\\n', '')}"/>
 	</c:if>
 	<c:if test="${not empty help}">
-		<c:set var="state">${state}&nbsp;<a title='${l.l('Помощь')}' target='_blank' href='${u:docUrl(help)}'>?</a></c:set>
+		<c:set var="state">${state}&nbsp;<a title='${l.l('Help')}' target='_blank' href='${u:docUrl(help)}'>?</a></c:set>
 	</c:if>
 	<c:if test="${not empty state}">
 		$state.append("<h1 class='state'>${state}</h1>");

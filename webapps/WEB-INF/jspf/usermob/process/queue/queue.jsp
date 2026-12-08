@@ -21,7 +21,7 @@
 		<c:set var="queue" value="${ctxProcessQueueMap[u:int(currentQueueId)]}"/>
 
 		<ui:combo-single name="id" valuesHtml="${valuesHtml}" value="${currentQueueId}"
-			prefixText="${l.l('Очередь')}:" style="width: 100%;"
+			prefixText="${l.l('Queue')}:" style="width: 100%;"
 			onChange="$$.ajax.load(this.form, $('#processQueueShow').parent())"/>
 
 		<%-- allowed for creation types --%>

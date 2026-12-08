@@ -6,7 +6,7 @@
 	<html:hidden property="addressCountryId"/>
 	<table class="data">
 		<tr>
-			<td width="100">${l.l('Параметр')}</td>
+			<td width="100">${l.l('Parameter')}</td>
 			<td>${l.l('Value')}</td>
 		</tr>
 		<tr>
@@ -14,11 +14,11 @@
 			<td>${form.param['addressCountryId']}</td>
 		</tr>
 		<tr>
-			<td>${l.l('Название')}</td>
+			<td>${l.l('Title')}</td>
 			<td><html:text property="title" style="width: 100%"/></td>
 		</tr>
 		<%@ include file="../edit_tr.jsp"%>
 	</table>
 </html:form>
 
-<shell:state text="${l.l('Редактор страны')}" help="kernel/setup.html#address"/>
+<shell:state text="${l.l('Country editor')}" help="kernel/setup.html#address"/>
