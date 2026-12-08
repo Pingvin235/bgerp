@@ -1,0 +1,1 @@
+A: Group Plan column expression. https://bgerp.org/change/0/doc/plugin/pln/grpl#setup-board
