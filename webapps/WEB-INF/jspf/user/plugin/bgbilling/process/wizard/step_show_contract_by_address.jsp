@@ -8,11 +8,11 @@
 	<tr>
 		<td>ID</td>
 		<td>Договор</td>
-		<td>${l.l('Comment')}</td>
-		<td>${l.l('Дата заключения')}</td>
-		<td>${l.l('Баланс')}</td>
-		<td>${l.l('Тариф')}</td>
-		<td>${l.l('Status')}</td>
+		<td>Комментарий</td>
+		<td>Дата заключения</td>
+		<td>Баланс</td>
+		<td>Тариф</td>
+		<td>Статус</td>
 	</tr>
 		<c:forEach var="db" items="${result}" >
 			<c:set var="dbResult" value="${db.value}"/>

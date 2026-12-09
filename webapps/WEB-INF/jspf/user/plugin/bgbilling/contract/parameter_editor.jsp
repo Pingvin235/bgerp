@@ -168,8 +168,8 @@
 
 			<ui:combo-single name="value" value="${empty form.param.value ? '0' : form.param.value}" style="width: 10em;">
 				<jsp:attribute name="valuesHtml">
-					<li value="1">${l.l('Да')}</li>
-					<li value="0">${l.l('Нет')}</li>
+					<li value="1">Да</li>
+					<li value="0">Нет</li>
 				</jsp:attribute>
 			</ui:combo-single>
 			<br>
