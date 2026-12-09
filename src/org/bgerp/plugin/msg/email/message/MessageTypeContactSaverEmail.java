@@ -8,9 +8,12 @@ import org.apache.commons.lang3.StringUtils;
 import org.bgerp.app.cfg.ConfigMap;
 import org.bgerp.app.cfg.bean.annotation.Bean;
 import org.bgerp.app.exception.BGMessageException;
+import org.bgerp.app.l10n.Localization;
+import org.bgerp.app.l10n.Localizer;
 import org.bgerp.dao.param.ParamValueDAO;
-import org.bgerp.model.base.IdTitled;
+import org.bgerp.model.base.IdTitle;
 import org.bgerp.model.msg.Message;
+import org.bgerp.plugin.msg.email.Plugin;
 
 import ru.bgcrm.dao.message.MessageTypeContactSaver;
 import ru.bgcrm.dao.process.ProcessLinkDAO;
@@ -23,10 +26,12 @@ import ru.bgcrm.util.Utils;
 
 @Bean(oldNames = "ru.bgcrm.dao.message.MessageTypeContactSaverEmail")
 public class MessageTypeContactSaverEmail extends MessageTypeContactSaver {
-    private static final List<IdTitled> MODE_LIST = List.of(
-        new IdTitled(0, "Do not save"),
-        new IdTitled(1, "Save EMail"),
-        new IdTitled(2, "Save EMail domain")
+    private static final Localizer l =  Localization.getLocalizer(Localization.getLang(), Plugin.ID);
+
+    private static final List<IdTitle> MODE_LIST = List.of(
+        new IdTitle(0, l.l("Do not save")),
+        new IdTitle(1, l.l("Save email")),
+        new IdTitle(2, l.l("Save email domain"))
     );
 
     private int paramId;
@@ -41,7 +46,7 @@ public class MessageTypeContactSaverEmail extends MessageTypeContactSaver {
     }
 
     @Override
-    public List<IdTitled> getSaveModeList() {
+    public List<IdTitle> getSaveModes() {
         return MODE_LIST;
     }
 

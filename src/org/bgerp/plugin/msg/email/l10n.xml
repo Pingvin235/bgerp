@@ -18,6 +18,8 @@ Please, do not change response subject and to not citate the message there!</en>
 	<p><en>Process card: {}</en><ru>Карточка процесса: {}</ru></p>
 	<p><en>received: </en><ru>получено: </ru></p>
 	<p><en>sent: </en><ru>отправлено: </ru></p>
+	<p><en>Save email</en><ru>Cохранить email</ru></p>
+	<p><en>Save email domain</en><ru>Cохранить email домен</ru></p>
 	<p><en>TagBox input Email in messages</en><ru>TagBox ввод Email в сообщениях</ru></p>
 	<p>
 		<sys>email.autoCreateProcess.notification.text.message.default</sys>

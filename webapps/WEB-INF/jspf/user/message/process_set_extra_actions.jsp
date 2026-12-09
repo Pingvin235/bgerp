@@ -13,8 +13,8 @@
 <c:if test="${not empty messageType.contactSaver}">
 	<ui:combo-single name="contactSaveMode" prefixText="${l.l('Contact')}:" styleClass="mr1">
 		<jsp:attribute name="valuesHtml">
-			<c:forEach var="item" items="${messageType.contactSaver.saveModeList}">
-				<li value="${item.id}">${item.getTitle(l)}</li>
+			<c:forEach var="item" items="${messageType.contactSaver.saveModes}">
+				<li value="${item.id}">${item.title}</li>
 			</c:forEach>
 		</jsp:attribute>
 	</ui:combo-single>
