@@ -44,7 +44,7 @@ public class Localizer {
             if (localization == null)
                 break;
 
-            String translation = localization.getTranslation(lang, pattern);
+            String translation = localization.translate(lang, pattern);
             if (translation != null)
                 return Log.format(translation, args);
         }

@@ -48,16 +48,6 @@ public class Localization {
     /** Localizations of plugins */
     private static volatile Map<String, Localization> localizations;
 
-    // end of static part
-    private final String pluginId;
-    private final Map<String, Map<String, String>> translations;
-
-    private Localization(String pluginId, Document doc) {
-        this.pluginId = pluginId;
-        this.translations = new HashMap<>(300);
-        parseFile(doc);
-    }
-
     /**
      * Gets localization for the plugin
      * @param p the plugin
@@ -70,39 +60,6 @@ public class Localization {
         return new Localization(p.getId(), doc);
     }
 
-    private void parseFile(Document doc) {
-        for (Element phrase : XMLUtils.elements(doc.getDocumentElement().getChildNodes())) {
-            Map<String, String> phraseMap = null;
-
-            for (Element lang : XMLUtils.elements(phrase.getChildNodes())) {
-                String value = XMLUtils.getElementText(lang);
-                // first language - key
-                if (phraseMap == null) {
-                    phraseMap = new HashMap<>(4);
-                    if (translations.containsKey(value))
-                        log.warn("Duplicated key: '{}' in '{}' l10n.xml", value, this);
-                    translations.put(value, phraseMap);
-                }
-                phraseMap.put(lang.getNodeName(), value);
-            }
-        }
-    }
-
-    @Override
-    public String toString() {
-        return pluginId;
-    }
-
-    /**
-     * Translation for a phrase
-     * @param toLang target lang
-     * @param value phrase
-     * @return translation or null if missing
-     */
-    String getTranslation(String toLang, String value) {
-        return translations.containsKey(value) ? translations.get(value).get(toLang) : null;
-    }
-
     /**
      * Retrieves a Localizer for a plugin, using request URI
      * @param request plugin ID is got out of getRequestURI()
@@ -110,74 +67,6 @@ public class Localization {
      */
     public static Localizer getLocalizer(HttpServletRequest request) {
         return getLocalizer(getLang(request), getPluginIdsFromURI(ServletUtils.getRequestURI(request)));
-    }
-
-    /**
-     * Retrieves plugin IDs as substring after '/plugin/' and the following '/'
-     * @param uri HTTP request URI
-     * @return {@code null} if no plugin ID was found, otherwise array with plugin IDs
-     */
-    @VisibleForTesting
-    static String[] getPluginIdsFromURI(String uri) {
-        final String pluginUriPrefix = "/plugin/";
-        final int pluginUriPrefixLength = pluginUriPrefix.length();
-
-        List<String> pluginIds = new ArrayList<>();
-
-        int pos = 0;
-        while ((pos = uri.indexOf(pluginUriPrefix, pos + 1)) > 0)
-            pluginIds.add(StringUtils.substringBefore(uri.substring(pos + pluginUriPrefixLength), "/"));
-
-        return pluginIds == null ? null : pluginIds.toArray(new String[0]);
-    }
-
-    /**
-     * Called from JSP.
-     * Retrieves language from the request params or session.
-     * Once defined lang has persisted in the session attribute as well.
-     * If not found language is taken from configuration parameter 'lang'.
-     * If not defined there - returned 'ru'.
-     * @param request
-     * @return the target language ID
-     */
-    @Dynamic
-    public static String getLang(HttpServletRequest request) {
-        final String langKeyName = "lang";
-
-        String result = null;
-
-        // open interface, no user
-        if (request != null && AuthFilter.getUser(request) == null) {
-            result = request.getParameter(langKeyName);
-
-            HttpSession session = request.getSession(false);
-            if (Utils.isBlankString(result) && session != null)
-                result = (String) session.getAttribute(langKeyName);
-
-            request.getSession().setAttribute(langKeyName, result);
-        }
-
-        // user interface or not defined in session / params
-        if (Utils.isBlankString(result))
-            result  = Setup.getSetup().get(langKeyName, LANG_EN);
-
-        return result;
-    }
-
-    /**
-     * @return default UI language for open interface and the only one for others, read from the 'lang' configuration parameter
-     */
-    public static final String getLang() {
-        return getLang(null);
-    }
-
-    /**
-     * @return same as {@link #getLang()}, kept under the old method name for compatibility
-     */
-    @Deprecated
-    public static final String getSysLang() {
-        log.warndMethod("getSysLang", "getLang");
-        return getLang();
     }
 
     /**
@@ -232,6 +121,65 @@ public class Localization {
         return getLocalizer(getLang(), (String) null);
     }
 
+    /**
+     * Called from JSP.
+     * Retrieves language from the request params or session.
+     * Once defined lang has persisted in the session attribute as well.
+     * If not found language is taken from configuration parameter 'lang'.
+     * If not defined there - returned 'ru'.
+     * @param request
+     * @return the target language ID
+     */
+    @Dynamic
+    public static String getLang(HttpServletRequest request) {
+        final String langKeyName = "lang";
+
+        String result = null;
+
+        // open interface, no user
+        if (request != null && AuthFilter.getUser(request) == null) {
+            result = request.getParameter(langKeyName);
+
+            HttpSession session = request.getSession(false);
+            if (Utils.isBlankString(result) && session != null)
+                result = (String) session.getAttribute(langKeyName);
+
+            request.getSession().setAttribute(langKeyName, result);
+        }
+
+        // user interface or not defined in session / params
+        if (Utils.isBlankString(result))
+            result  = Setup.getSetup().get(langKeyName, LANG_EN);
+
+        return result;
+    }
+
+    /**
+     * @return default UI language for open interface and the only one for others, read from the 'lang' configuration parameter
+     */
+    public static final String getLang() {
+        return getLang(null);
+    }
+
+    /**
+     * Retrieves plugin IDs as substring after '/plugin/' and the following '/'
+     * @param uri HTTP request URI
+     * @return {@code null} if no plugin ID was found, otherwise array with plugin IDs
+     */
+    @VisibleForTesting
+    static String[] getPluginIdsFromURI(String uri) {
+        final String pluginUriPrefix = "/plugin/";
+        final int pluginUriPrefixLength = pluginUriPrefix.length();
+
+        List<String> pluginIds = new ArrayList<>();
+
+        int pos = 0;
+        while ((pos = uri.indexOf(pluginUriPrefix, pos + 1)) > 0)
+            pluginIds.add(StringUtils.substringBefore(uri.substring(pos + pluginUriPrefixLength), "/"));
+
+        return pluginIds == null ? null : pluginIds.toArray(new String[0]);
+    }
+
     private static void loadLocalizations() {
         synchronized (Localization.class) {
             if (localizations == null) {
@@ -262,4 +210,57 @@ public class Localization {
         localizations.put(localization.pluginId, localization);
         log.debug("Loaded localization for: {}", localization.pluginId);
     }
+
+    /**
+     * @return same as {@link #getLang()}, kept under the old method name for compatibility
+     */
+    @Deprecated
+    public static final String getSysLang() {
+        log.warndMethod("getSysLang", "getLang");
+        return getLang();
+    }
+
+    // end of static part
+    private final String pluginId;
+    private final Map<String, Map<String, String>> translations;
+
+    private Localization(String pluginId, Document doc) {
+        this.pluginId = pluginId;
+        this.translations = new HashMap<>(300);
+        parseFile(doc);
+    }
+
+    private void parseFile(Document doc) {
+        for (Element phrase : XMLUtils.elements(doc.getDocumentElement().getChildNodes())) {
+            Map<String, String> phraseMap = null;
+
+            for (Element lang : XMLUtils.elements(phrase.getChildNodes())) {
+                String value = XMLUtils.getElementText(lang);
+                // first language - key
+                if (phraseMap == null) {
+                    phraseMap = new HashMap<>(4);
+                    if (translations.containsKey(value))
+                        log.warn("Duplicated key: '{}' in '{}' l10n.xml", value, this);
+                    translations.put(value, phraseMap);
+                }
+                phraseMap.put(lang.getNodeName(), value);
+            }
+        }
+    }
+
+    /**
+     * Translates a phrase to a target lang
+     * @param toLang the target lang
+     * @param value the phrase
+     * @return translation or {@code null} if missing
+     */
+    String translate(String toLang, String value) {
+        return translations.containsKey(value) ? translations.get(value).get(toLang) : null;
+    }
+
+    @Override
+    public String toString() {
+        return pluginId;
+    }
+
 }
