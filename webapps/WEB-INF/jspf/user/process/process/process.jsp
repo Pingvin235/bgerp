@@ -8,19 +8,19 @@
 <div id="${uiid}"></div>
 
 <c:choose>
-	<%-- открытие где-то в списке процессов --%>
+	<%-- opened somewhere from a process list --%>
 	<c:when test="${not empty form.returnUrl}">
 		<c:set var="returnBreakCommand">$$.ajax.load('${form.returnUrl}', $('#${uiid}').parent())</c:set>
 		<c:set var="returnOkCommand">${returnBreakCommand}</c:set>
 	</c:when>
-	<%-- открытие в оснастке вернего уровня --%>
+	<%-- opened in the top-level tool --%>
 	<c:otherwise>
-		<%-- просто выход, в т.ч. после удаления временного процесса --%>
+		<%-- simply exit, including after deleting a temporary process --%>
 		<c:set var="returnBreakCommand">
 			$$.process.remove(${process.id});
 			window.history.back();
 		</c:set>
-		<%-- выход после преобразования временного процесса в постоянный in wizard --%>
+		<%-- exit after converting a temporary process to permanent in the wizard --%>
 		<c:set var="returnOkCommand">
 			$$.process.remove(${process.id});
 			window.history.replaceState({href: 'process#${-process.id}'}, null, 'process#${-process.id}');
@@ -50,7 +50,7 @@
 	</c:when>
 	<%-- wizard --%>
 	<c:otherwise>
-		<%-- класс нужен, чтобы не перезагружался редактор при переходе на вкладку, id - чтобы процесс не открылся как потерянный --%>
+		<%-- the class prevents the editor from reloading when switching tabs; id prevents the process from being opened as lost --%>
 		<div class="editorStopReload" id="process-${process.id}"></div>
 
 		<%-- used in wizard --%>
@@ -76,7 +76,7 @@
 			</c:forEach>
 
 			<div class="mt1">
-				<%-- открытие где-то в списке процессов --%>
+				<%-- opened somewhere from a process list --%>
 				<c:if test="${not empty form.returnUrl and process.id gt 0}">
 					<button type="button" class="btn-grey mr1" onclick="${returnBreakCommand}">${l.l('Close')}</button>
 				</c:if>

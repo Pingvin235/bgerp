@@ -31,7 +31,7 @@ $$.ui.datetime = new function () {
 			$input.inputmask(format, { "placeholder": "_" });
 
 		$input.keydown(function (e) {
-			// Обработка таба и шифта
+			// Handle Tab and Shift
 			if (!e.shiftKey && e.keyCode === 9) {
 				const start = this.selectionStart;
 				switch (start) {
@@ -91,7 +91,7 @@ $$.ui.datetime = new function () {
 						}
 				}
 			}
-			// Стрелка вверх, идет движение взад
+			// Up arrow: move backward
 			else if (e.keyCode === 38) {
 				const start = this.selectionStart;
 				switch (start) {
@@ -154,7 +154,7 @@ $$.ui.datetime = new function () {
 						}
 				}
 			}
-			// Обработка ввода цифр (в том числе и NumPad)
+			// Handle numeric input (including NumPad)
 			else if ((48 <= e.keyCode && e.keyCode <= 57) || (96 <= e.keyCode && e.keyCode <= 105)) {
 				const start = this.selectionStart;
 				switch (start) {
@@ -191,7 +191,7 @@ $$.ui.datetime = new function () {
 						}
 				}
 			}
-			// Cтрелка влево
+			// Left arrow
 			else if (e.keyCode === 37) {
 				const start = this.selectionStart;
 				switch (start) {
@@ -248,7 +248,7 @@ $$.ui.datetime = new function () {
 						}
 				}
 			}
-			// Стрелка вниз, идет движение вперед
+			// Down arrow: move forward
 			else if (e.keyCode === 40) {
 				const start = this.selectionStart;
 				switch (start) {
@@ -317,7 +317,7 @@ $$.ui.datetime = new function () {
 						}
 				}
 			}
-			// cтрелка вправо
+			// Right arrow
 			else if (e.keyCode === 39) {
 				const start = this.selectionStart;
 				switch (start) {

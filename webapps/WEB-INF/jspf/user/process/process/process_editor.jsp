@@ -1,7 +1,7 @@
 <%@ page contentType="text/html; charset=UTF-8"%>
 <%@ include file="/WEB-INF/jspf/taglibs.jsp"%>
 
-<%-- режим 'card' - отдельная карточка, 'linked' - просмотр привязанной --%>
+<%-- 'card' mode is a separate card; 'linked' is linked-process view --%>
 <c:set var="mode" value="${form.param.mode}"/>
 <c:if test="${empty mode}">
 	<c:set var="mode" value="card"/>
@@ -16,9 +16,9 @@
 
 <%-- when not existing process is opened processType has not set --%>
 <c:if test="${not empty processType}">
-	<%-- tableId очень важный идентификатор - нужен для определения в DOM дереве расположения редактора данного процесса --%>
+	<%-- tableId is a very important identifier used to locate this process editor in the DOM tree --%>
 	<div id="${tableId}" style="display: flex;">
-		<%-- TODO: в будущем, можно и порядок табов задать тоже, ещё JEXL условие прикрутить --%>
+		<%-- TODO: in the future, tab order can be configured here too, along with a JEXL condition --%>
 		<c:set var="components" value="${u.toList('header,status,description,executors,links,params')}"/>
 		<c:if test="${not empty processType}">
 			<c:set var="componentsConfig" value="${processType.properties.configMap.getConfig('ru.bgcrm.model.process.config.ProcessCardConfig')}"/>
@@ -50,9 +50,9 @@
 						$(function () {
 							const $tabs = $("#${tableId} #processTabsDiv").tabs({refreshButton: true});
 
-							<%-- зависимые процессы --%>
+							<%-- dependent processes --%>
 
-							<%-- 2 - отображение в теле процесса --%>
+							<%-- 2 - display in the process body --%>
 							<c:if test="${processType.properties.configMap.getSok('', false, 'show.tab.links', 'processShowLinks') eq '1'}">
 								<c:url var="url" value="/user/link.do">
 									<c:param name="method" value="linkList"/>

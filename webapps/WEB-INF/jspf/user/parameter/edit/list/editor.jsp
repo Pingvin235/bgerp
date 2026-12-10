@@ -71,7 +71,7 @@ Incoming variables:
 		<input id="${valueUiid}" type="hidden" value="${currentValue}" />
 		<input id="${fullUiid}" type="hidden" name="value" value="${currentFull}" />
 
-		<%-- значения с комментарием --%>
+		<%-- values with comments --%>
 		<c:set var="commentValues" value="" />
 		<c:forEach var="item" items="${listValues}">
 			<c:if test="${not empty listParamConfig.commentValues[item.id]}">

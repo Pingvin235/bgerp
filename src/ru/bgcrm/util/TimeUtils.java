@@ -478,18 +478,6 @@ public class TimeUtils {
     }
 
     /**
-     * Returns the abbreviated day-of-week name ("пн" - Monday, "вт" - Tuesday, etc.)
-     * @param date the date used to determine the day of week
-     * @return the abbreviated day-of-week name
-     */
-    @Deprecated
-    public static String getShortDateName(Date date) {
-        // TODO: Use Java API
-        final String[] shortDayNames = { "пн", "вт", "ср", "чт", "пт", "сб", "вс" };
-        return shortDayNames[getDayOfWeekPosition(date) - 1];
-    }
-
-    /**
      * Adjusts a {@link Date} object so that the same local time results in a different timezone
      * @param time the input {@link Date} object with some time for timezone {@code fromTz}
      * @param fromTz the source timezone
@@ -502,5 +490,17 @@ public class TimeUtils {
         }
 
         return new Date(time.getTime() - toTz.getRawOffset() + fromTz.getRawOffset());
+    }
+
+    /**
+     * Returns the abbreviated Russian day-of-week name ("пн" - Monday, "вт" - Tuesday, etc.)
+     * @param date the date used to determine the day of week
+     * @return the abbreviated day-of-week name
+     */
+    @Deprecated
+    public static String getShortDateName(Date date) {
+        // TODO: Use Java API
+        final String[] shortDayNames = { "пн", "вт", "ср", "чт", "пт", "сб", "вс" };
+        return shortDayNames[getDayOfWeekPosition(date) - 1];
     }
 }

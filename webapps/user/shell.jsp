@@ -55,7 +55,7 @@
 	<div id="content"></div>
 
 	<div style="height: 0px; max-height: 0px;">
-		<!-- при размещении меню перед таблицей при его отображении сдвигается кнопка -->
+		<!-- when the menu is placed before the table, the button shifts when it is displayed -->
 		<c:set var="uiidCommandMenu" value="${u:uiid()}"/>
 
 		<ul id="${uiidCommandMenu}" style="display: none;" class="menu">

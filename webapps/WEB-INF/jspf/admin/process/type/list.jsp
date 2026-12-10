@@ -68,7 +68,7 @@
 	</tr>
 	<c:forEach var="item" items="${frd.list}">
 		<tr>
-			<%-- подгрузка типа из кэша позволяет получить число подтипов --%>
+			<%-- loading the type from cache allows retrieving the number of subtypes --%>
 			<c:set var="item" value="${ctxProcessTypeMap[item.id]}"/>
 
 			<c:url var="editUrl" value="${form.requestURI}">

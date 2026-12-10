@@ -4,7 +4,7 @@
 <c:set var="item" value="${frd.item}"/>
 
 <div title="${item.title}">
-	<%-- Не используется u:htmlEncode, т.к. иначе сломается поддержка HTML! --%>
+	<%-- u:htmlEncode is not used because it would break HTML support --%>
 	<% pageContext.setAttribute("newLineChar", "\n"); %>
 
 	<p>${item.text.replace(newLineChar, "<br/>")}</p>

@@ -105,7 +105,7 @@ function updateExecutors($groups, $executors, paramNameGroup, paramNameExecutor,
 
 		if (groupValues.length > 0) {
 			$$.ajax.load(url, $executors).done(() => {
-				// отмечаем сохраненные значения с прошлой выборки
+				// mark saved values from the previous selection
 				if (savedExecutors) {
 					savedExecutors = savedExecutors.split(",");
 					savedExecutors.forEach(function(executorId, i , arr) {
@@ -151,7 +151,7 @@ function objectsToLinkTable($uiid, processId, customerLinkRoles, selectedValues,
 		 * process-444
 		 */
 
-		// для объектов типа contract_ds
+		// for object types like contract_ds
 		const pos = objectType.lastIndexOf('_');
 		if (pos > 0) {
 			objectType = objectType.substring(0, pos) + ":" + objectType.substring(pos + 1);

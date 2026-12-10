@@ -6,7 +6,7 @@
  * Import this file using the following HTML or equivalent:
  * <link href="/stylesheets/screen.css" media="screen, projection" rel="stylesheet" type="text/css" />
  */
-html, body, div, <%-- убран, т.к. span съезжал помещённый в строку span, --%> applet, object, iframe,
+html, body, div, <%-- removed because an inline span shifted --%> applet, object, iframe,
 h1, h2, h3, h4, h5, h6, p, blockquote, pre,
 abbr, acronym, address, big, cite, code,
 del, dfn, em, img, ins, kbd, q, s, samp,
@@ -14,7 +14,7 @@ small, strike, strong, sub, sup, tt, var,
 center,
 dl, dt, dd, ol, ul, li,
 fieldset, form, label, legend,
-table, caption, tbody, tfoot, thead, tr, th, <%-- иначе valign='top' не работает td,  --%>
+table, caption, tbody, tfoot, thead, tr, th, <%-- otherwise td does not support valign='top' --%>
 article, aside, canvas, details, embed,
 figure, figcaption, footer, header, hgroup,
 menu, nav, output, ruby, section, summary,
@@ -198,7 +198,7 @@ div, span {
 	box-sizing: border-box;
 }
 
-/* в адресном справочнике в одном месте используется */
+/* used in one place in the address directory */
 .sel {
 	font-weight: bold;
 }

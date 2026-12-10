@@ -43,7 +43,7 @@
 		</c:if>
 
 		<div id ="${dynamParamDivUiid}" style="white-space: nowrap;">
-			<!-- сюда динамически подгружается форма доп параметров -->
+			<!-- additional parameter form is dynamically loaded here -->
 		</div>
 
 		<div class="pl1" style="white-space: nowrap;">
@@ -54,7 +54,6 @@
 
 			<c:set var="script">
 				var debug = '';
-				// Alt нажат
 				if ($$.keys.altPressed()) {
 					debug = '&debug=true';
 				}

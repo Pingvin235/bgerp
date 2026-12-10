@@ -17,7 +17,7 @@
 			</c:forEach>
 		</c:set>
 
-		<%-- текущая очередь --%>
+		<%-- current queue --%>
 		<c:set var="queue" value="${ctxProcessQueueMap[u:int(currentQueueId)]}"/>
 
 		<ui:combo-single name="id" valuesHtml="${valuesHtml}" value="${currentQueueId}"
@@ -45,7 +45,7 @@
 		</c:if>
 	</html:form>
 
-	<%-- processQueueFilter, невидиый фильтр - он же форма для вывода очереди --%>
+	<%-- processQueueFilter, an invisible filter that is also the queue output form --%>
 	<html:form action="/usermob/process" styleId="processQueueFilter" style="display: none;">
 		<input type="hidden" name="method" value="queueShow"/>
 		<input type="hidden" name="id" value="${queue.id}"/>
@@ -62,5 +62,5 @@
 
 
 <div id="processQueueEditProcess">
-	<%-- здесь открывается мастер редактирования процесса --%>
+	<%-- the process editing wizard opens here --%>
 </div>

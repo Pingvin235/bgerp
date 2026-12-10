@@ -6,5 +6,5 @@
 	<input type="hidden" name="id" value="${queue.id}"/>
 	<input type="hidden" name="page.size" value="-1"/>
 
-	<%-- фильтр скрытый --%>
+	<%-- hidden filter --%>
 </html:form>

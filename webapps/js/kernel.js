@@ -53,7 +53,7 @@ $$.error = function () {
 
 $$.deprecated = "Deprecated";
 
-// типы объектов ядра, сюда же добавляются плагины
+// core object types; plugins are added here too
 $$.objectTypeTitles = {
 	"process" : "Процесс",
 	"customer" : "Контрагент"
@@ -75,9 +75,9 @@ function toPageId( formId, pageIndex, pageSize, pagePrefix )
 	toPage( form, pageIndex, pageSize, pagePrefix);
 }
 
-// form       - целевая форма, которая отправляется при изменении количества страниц
-// pageIndex  - номер страницы
-// pagePrefix - префикс, с которым передаётся параметр нужной страницы и в запросе
+// form - target form submitted when the page count changes
+// pageIndex - page number
+// pagePrefix - prefix used for the requested page parameter in the request
 function toPage( form, pageIndex, pageSize, pagePrefix )
 {
 	let el = form.elements['page.pageIndex'];
@@ -199,9 +199,9 @@ function openedObjectList( params )
 		{
 			return;
 		}
-		// в некоторых сущностях (договора биллинга) в id поле таба запоминается два значения через тире: billingId-contractId
-		// а в базе у них представление такое, что billingId уже добавляется через двоеточие к типу: contract:billingId
-		// поэтому здесь всё приводится к единой строке type-id, contract-billingId-id через тире, такое же ожидается в selectedValues
+		// in some entities (billing contracts), the tab id field stores two values separated by a dash: billingId-contractId
+		// in the database, billingId is already appended to the type with a colon: contract:billingId
+		// therefore, this is normalized to type-id, contract-billingId-id using a dash, as expected in selectedValues
 		const fullKey = data.objectType + "-" + data.id;
 		if( selectedValues && $.inArray( fullKey, selectedValues ) >= 0 )
 		{
@@ -214,7 +214,7 @@ function openedObjectList( params )
 	return result;
 }
 
-// выполнение действия по нажатию, при этом не обрабатывается выделение текста + ряд проверок по буферу и т.п.
+// execute an action on click while handling text selection and several buffer checks
 $$.doOnClick = ($selector, filter, callback) => {
 	const getSelected = () => {
 		if (window.getSelection)
@@ -227,10 +227,10 @@ $$.doOnClick = ($selector, filter, callback) => {
 		return '';
 	}
 
-	// запоминание выделенного текста, т.к. на onclick он будет уже пуст
+	// remember the selected text because it will be empty in onclick
 	let dontOpenProcess = false;
 
-	// нажатие с открытым буфером либо выделенным текстом
+	// click with the buffer open or text selected
 	$selector.on('mousedown', filter, function (event) {
 		dontOpenProcess = getSelected().toString() || $("#objectBuffer > ul.drop").is(":visible");
 	});
@@ -241,9 +241,9 @@ $$.doOnClick = ($selector, filter, callback) => {
 		if (event.target.nodeName == 'A' ||
 			event.target.nodeName == 'BUTTON' ||
 			event.target.nodeName == 'INPUT' ||
-			// если клик очищал выделение либо убирал буфер
+			// if the click cleared the selection or closed the buffer
 			dontOpenProcess ||
-			// при клике (отпускании мыши выделен текст либо открыт буфер)
+			// on click (mouse release), text is selected or the buffer is open
 			getSelected().toString() ||
 			$("#objectBuffer > ul.drop").is(":visible")) {
 			return;
@@ -261,7 +261,7 @@ $$.doOnClick = ($selector, filter, callback) => {
 		$$.debug('doOnClick', "start timeout", timerHolder.timer, event);
 	})
 
-	// двойной клик используется для выделения текста
+	// double-click is used to select text
 	$selector.on('dblclick', filter, function (event) {
 		$$.debug('doOnClick', "clear timeout", timerHolder.timer);
 		window.clearTimeout(timerHolder.timer);

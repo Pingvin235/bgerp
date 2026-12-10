@@ -124,7 +124,7 @@ function processQueueMarkFilledFilters($form) {
 		const id = $(this).attr('id');
 		const $filterItem = $('#' + id + '.filter-item');
 
-		// отметка жирным заполненных фильтров
+		// bold marking for filled filters
 		const $span = $(this).parent().find("span");
 		$span.css("font-weight", "");
 
@@ -164,7 +164,7 @@ function addToPanelScript(id, title, isNew)
 		$(this).parent().remove();
 	})
 
-	//Если добавляем на панель очередь выбранную в выпадающем списке, то подсвечиваем ее после добавления.
+	// If a queue selected from the drop-down list is added to the panel, highlight it after adding it.
 	if ( id == checkedQueue )
 	{
 		$(".btn-panel").find("input[value="+id+"]").parent().removeClass("btn-white");
@@ -398,8 +398,8 @@ function filterHandleDrop(e) {
 	if ($(this).attr("id") == "savedFilters") {
 		moveFilterToMain(this, filterButtonId, e);
 	}
-	else if ((allDraggableButtons - rareDraggableButtons) == 1)//Если на панели осталсz один фильтр и его пытаются перенести в редко используемые
-	{
+	// If only one filter remains on the panel and it is moved to rarely used filters
+	else if ((allDraggableButtons - rareDraggableButtons) == 1) {
 		alert("Вы не можете сделать все фильтры редко используемыми.");
 	}
 	else {

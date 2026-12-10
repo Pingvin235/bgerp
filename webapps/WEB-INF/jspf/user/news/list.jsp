@@ -46,12 +46,11 @@
 						&nbsp;${tu.format(item.createTime, 'ymdhms')}
 						&nbsp;<c:if test="${item.popup}">${l.l('Popup')}</c:if>
 
-						<%-- правка пока невозможна из-за персональных сообщений пользователям, поправить попозже, когда будут сообщения
-						правка
+						<%-- editing is currently unavailable because of personal messages to users; fix later when editing messages
 						 <c:url var="editUrl" value="${createUrl }">
 							<c:param name="id" value="${item.id}"/>
 						</c:url>
-						[ <a title="Править" href="#" onclick="$$.ajax.loadContent('${editUrl}'); return false;">${item.id}</a> ] --%>
+						[ <a title="${l.l('Edit')}" href="#" onclick="$$.ajax.loadContent('${editUrl}'); return false;">${item.id}</a> ] --%>
 
 						[ ${item.id} ]
 
@@ -69,7 +68,7 @@
 			</tr>
 			<tr>
 				<td class="mb05">
-					<%-- Не используется u:htmlEncode, т.к. иначе сломается поддержка HTML! --%>
+					<%-- u:htmlEncode is not used because it would break HTML support --%>
 					<% pageContext.setAttribute("newLineChar", "\n"); %>
 					${item.text.replace(newLineChar, "<br/>")}
 				</td>

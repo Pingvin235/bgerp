@@ -54,7 +54,7 @@
 		</ui:combo-single>
 
 		<div style="float: right;">
-			<%-- без этого контейнера в хроме появляется лишний перенос --%>
+			<%-- without this container, Chrome adds an extra line break --%>
 			<div style="display: inline-block;">
 				<ui:page-control nextCommand="; ${sendCommand}" />
 			</div>
@@ -360,7 +360,7 @@
 			</tr>
 		</table>
 
-		<%-- разделено на отдельные таблицы, т.к. в случае общей таблицы Chrome начинает увеличивать размер правой верхней ячейки с кнопками --%>
+		<%-- split into separate tables because Chrome increases the size of the upper-right cell containing buttons when the table is combined --%>
 		<table id="${messageTextUiid}" class="hdata" style="width: 100%; table-layout:fixed;">
 			<tr>
 				<td id="msgBox" style="border-top: none; padding-bottom: 0.5em;">

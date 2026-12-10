@@ -6,10 +6,10 @@ $$.param.address = new function() {
 	// TODO: Move here all the functions below.
 }
 
-// добавляет контекстный поиск по улице городу
+// adds contextual search by street and city
 function addCustomCitySearch( selector ,cityIdSelector)
 {
-	// список с городами
+	// list of cities
 	$( selector ).autocomplete({
 		minLength: 1,
 		source: function( request, response )
@@ -31,7 +31,7 @@ function addCustomCitySearch( selector ,cityIdSelector)
 
 function addCustomQuarterSearch( selector , areaIdSelector ,cityId)
 {
-	// список с кварталами
+	// list of districts
 	$( selector ).autocomplete({
 		minLength: 1,
 		source: function( request, response )
@@ -113,7 +113,7 @@ function addAddressSearch(containerSelector) {
 }
 
 //
-// адресный справочник
+// address directory
 //
 function addressSearchCountry( f, e )
 {

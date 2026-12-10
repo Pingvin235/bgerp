@@ -12,7 +12,7 @@
 
 	<ui:button type="close" onclick="$$.ajax.load('${form.returnUrl}', $('#${paramLinkId}').parent())"/>
 
-	<%-- не выносится в title область, т.к. лог может быть открыт у зависимого процесса --%>
+	<%-- not moved to the title area because the log can be opened for a dependent process --%>
 	<h1 style="margin: 0; display: inline-block;" class="pl2">${l.l('Change log')}</h1>
 
 	<ui:page-control/>

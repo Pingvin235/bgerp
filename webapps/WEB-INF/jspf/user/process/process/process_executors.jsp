@@ -60,7 +60,7 @@
 								<c:otherwise><b title="ID: ${group.id}">${ctxUserGroupMap[group.id]} (<span title="ID: ${role.id}">${ctxUserGroupRoleMap[role.id].title}</span>): </b></c:otherwise>
 							</c:choose>
 
-							<%-- в списке есть текущий пользователь --%>
+							<%-- the current user is in the list --%>
 							<c:set var="currentPresented" value="false"/>
 
 							<c:set var="executors" value=""/>
@@ -82,7 +82,7 @@
 
 							<c:choose>
 								<c:when test="${currentPresented}">
-									<%-- полный список исполнителей без текущего в данной группе и роли --%>
+									<%-- complete executor list without the current user in this group and role --%>
 									<c:url var="url" value="/user/process.do">
 										<c:param name="id" value="${process.id}"/>
 										<c:param name="method" value="processExecutorsUpdate"/>
@@ -98,9 +98,9 @@
 										onclick="if (confirm('${l.l('Delete you from executors')}?')) $$.ajax.post('${url}').done(() => $$.ajax.load('${requestUrl}', $('#${tableId}').parent())); return false;">${l.l('-I')}</a>]
 								</c:when>
 								<c:otherwise>
-									<%-- текущий пользователь есть в этой группе --%>
+									<%-- the current user belongs to this group --%>
 									<c:if test="${ctxUser.groupIds.contains(group.id)}">
-										<%-- полный список исполнителей в данной группе и роли --%>
+										<%-- complete executor list in this group and role --%>
 										<c:url var="url" value="/user/process.do">
 											<c:param name="id" value="${process.id}"/>
 											<c:param name="method" value="processExecutorsUpdate"/>

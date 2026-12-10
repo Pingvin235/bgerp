@@ -11,7 +11,7 @@
 	<c:set var="uiid" value="${u:uiid()}"/>
 
 	<div id="${uiid}" class="in-table-cell in-nowrap">
-		<div style="width: 100%;">ID: <b>${customer.id}</b> <span id="customer_title_${customer.id}"><%-- название подставляется скриптом --%></span></div>
+		<div style="width: 100%;">ID: <b>${customer.id}</b> <span id="customer_title_${customer.id}"><%-- the title is pasted by script --%></span></div>
 
 		<div>
 			${l.l('Created')}: <b>${tu.format(customer.createTime, 'ymd')}</b>
@@ -131,7 +131,7 @@
 
 			<plugin:include endpoint="user.customer.tabs.jsp"/>
 
-			// обновление вкладки "Processes", если она открыта
+			// refresh the "Processes" tab if it is open
 			const $contentDiv = $('#content > #customer-${customer.id}');
 
 			$contentDiv.data('onShow', function() {

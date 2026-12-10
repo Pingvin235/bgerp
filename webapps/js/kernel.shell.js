@@ -33,7 +33,7 @@ $$.shell = new function () {
 			$("body > #content > div[id!='" + command + "']").hide();
 			$commandDiv.show();
 
-			// процесс уже был открыт, если нет открытых с классом editorStopReload редакторов - то перезагрузка
+			// the process was already open; reload if no open editors have the editorStopReload class
 			if (command.match(/process(\-*\d+)/) &&
 				$commandDiv.find(".editorStopReload:visible").length == 0) {
 				removeCommandDiv(command);
@@ -82,7 +82,7 @@ $$.shell = new function () {
 	}
 
 	const onCommandDivShow = function ($commandDiv) {
-		// вызов onShow обработчика, если оснастка его повесила
+		// call the onShow handler if the toolbox registered it
 		const onShow = $commandDiv.data('onShow');
 		if (onShow) {
 			debug("call onShow");
@@ -201,12 +201,12 @@ $$.shell = new function () {
 
 			const maxObjectsInBuffer = $$.pers['iface.buffer.maxObjects'] || 15;
 
-			// 1 - последний добавляется сверху, нижние удаляются,
-			// 2 - последний добавляется внизу либо на своё предшествующее место, первые удаляются
+			// 1 - the latest item is added at the top and lower items are removed,
+			// 2 - the latest item is added at the bottom or in front of the previous item and first items are removed
 			const bufferBehavior = 1;
 
 			if (url) {
-				// берём после префикса /user , для сохранения обратной совместимости
+				// take the part after the /user prefix to preserve backward compatibility
 				const id = command.substring(6).replace("#", "-");
 
 				$("#taskPanel div.btn-task-active").attr('scroll', $(window).scrollTop());
@@ -238,19 +238,19 @@ $$.shell = new function () {
 
 				const $commandDiv = getCommandDiv(id, true);
 
-				// если это не повторное открытие того же объекта
+				// if this is not reopening the same object
 				if ($commandDiv.attr("id") != currentlyOpen) {
 					pushHistoryState(command);
 
 					onCommandDivShow($commandDiv);
 
-					// если открыт уже какой-то объект - перемещение его в буфер
+					// if some object is already open, move it to the buffer
 					if (typeof $$.closeObject == 'function')
 						$$.closeObject();
 
 					updateBufferCount();
 
-					// функция перемещения текущего объекта в буфер
+					// function that moves the current object to the buffer
 					$$.closeObject = function () {
 						const liCode = sprintf("<li style='border-left: 8px solid %s;' value='%s'>%s</li>", bgcolor, id,
 							"<span class='icon-close ti-close'></span>" + $("#title #" + id + " h1.title").html());
@@ -409,9 +409,9 @@ $$.shell = new function () {
 					$$.ajax.load(item.action + idParam, $commandDiv, {dfd: contentLoadDfd});
 
 					$taskButton.find('.icon-close').click(function () {
-						// закрытие активной оснастки
+						// close the active toolbox
 						if ($taskButton.hasClass("btn-task-active")) {
-							// последняя неактивная кнопка становится активной
+							// the last inactive button becomes active
 							const $inactiveButtons = $("#taskPanel > div.btn-task");
 							if ($inactiveButtons.length > 0)
 								$inactiveButtons[$inactiveButtons.length - 1].click()
@@ -445,17 +445,17 @@ $$.shell = new function () {
 
 	const initBuffer = function () {
 		window.addEventListener("popstate", function (e) {
-			// при переходе по # ссылкам e.state=null
+			// for navigation through hash links, set e.state=null
 			if (e.state) {
 				debug("popstate: ", e.state);
 				contentLoad(e.state.href);
 			} else {
-				//В Chrome выдаёт ошибку
-				//alert( 'Открыта некорректная ссылка, сообщите место её нахождения разработчикам!' );
+				// Chrome throws an error
+				//alert( 'An invalid link was opened; report its location to the developers!' );
 			}
 		}, false);
 
-		// заглушка с пустой функцией стопа таймера
+		// stub with an empty timer-stop function
 		let popupObjectBuffer = {
 			stopTimer: function () {}
 		};
@@ -489,7 +489,7 @@ $$.shell = new function () {
 				showObjectBuffer: function (e) {
 					debug('Show buffer', popupObjectBuffer);
 
-					// отображать только непустой буфер
+					// display only a non-empty buffer
 					if (getBufferCount() > 0) {
 						$buffer.css("position", "static")
 
@@ -501,7 +501,7 @@ $$.shell = new function () {
 					}
 
 					const closeBuffer = function (e) {
-						// неоднократно могут вызываться при очистке буфера
+						// can be called repeatedly when clearing the buffer
 						if ($buffer.find(e.target).length <= 0) {
 							debug('Hide buffer');
 
@@ -518,7 +518,7 @@ $$.shell = new function () {
 								.css("left", '')
 								.css("top", '');
 
-							// эти загадочные манипуляции исправляют артефакты отрисовки в Хроме при сокрытии буфера
+							// these special manipulations fix Chrome rendering artifacts when hiding the buffer
 							$('<div></div>')
 								.css('position', 'absolute')
 								.css('top', position.top)
@@ -557,9 +557,9 @@ $$.shell = new function () {
 					popupObjectBuffer.stopTimer();
 			});
 
-			// препятствие открытию буфера при выделении текста
+			// prevent opening the buffer when text is selected
 			$(window).mousemove(function (e) {
-				// вместо вызова stopTimer, т.к. очень много отладки идёт
+				// instead of calling stopTimer because extensive debugging is in progress
 				window.clearTimeout(popupObjectBuffer.timer);
 			});
 		}

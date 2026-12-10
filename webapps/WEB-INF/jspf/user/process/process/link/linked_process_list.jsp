@@ -16,7 +16,7 @@
 			<jsp:include page="/WEB-INF/jspf/user/process/tree/process_type_tree.jsp" />
 		</div>
 		<div id="groupSelect">
-			<%-- сюда динамически грузятся группы решения --%>
+			<%-- resolution groups are dynamically loaded here --%>
 		</div>
 		<div id="constPart">
 			<h2>${l.l('Description')}</h2>

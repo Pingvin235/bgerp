@@ -1,10 +1,10 @@
 <%@ page contentType="text/css; charset=UTF-8"%>
 
-/* выпадающие списки и меню */
+/* drop-down lists and menus */
 
 .ui-menu { width: 200px; }
 
-/* выпадающий список для нередактируемого и редактируемого селекта */
+/* drop-down list for read-only and editable selects */
 .select ul.ui-menu, .combo > .drop {
 	width: 100%;
 	position: absolute;
@@ -54,12 +54,12 @@
 }
 
 
-/* меню выступающее именно в роли меню, всплывающего по кнопке */
+/* menu that acts as a pop-up menu for a button */
 .menu.ui-menu .ui-menu {
 	position: absolute;
 }
 
-/* т.к. все стили меню закомментированы в JQueryUI Style CSS */
+/* because all menu styles are commented out in the JQueryUI Style CSS */
 .menu.ui-menu .ui-menu-icon {
 	float: right;
 }

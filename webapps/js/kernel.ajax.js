@@ -447,7 +447,7 @@ $$.ajax = new function () {
 				}
 			}
 
-			// удаление параметров page
+			// remove page parameters
 			for (let i = 0; i < form.length; i++) {
 				const el = form.elements[i];
 				if (el.name == 'page.pageIndex') {

@@ -2,8 +2,8 @@
 <%@ include file="/WEB-INF/jspf/taglibs.jsp"%>
 
 <%--
-	JS, устанавливающий высоту элемента на основании высоты другого элемента.
-	TODO: Пробовать использовать flex CSS свойства вместо, как в свойствах типа процесса.
+	JS that sets an element height based on another element's height.
+	TODO: Try using flex CSS properties, as in process type properties.
 --%>
 <script>
 	$(function () {

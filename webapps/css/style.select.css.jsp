@@ -51,7 +51,7 @@
 .select-mult ul.drop-list {
 	border: var(--popup-border);
 	background-color: #ffffff;
-	/* чтобы список значений не был шире редактируемой области сверху */
+	/* keep the value list from becoming wider than the editable area above */
 	box-sizing: border-box;
 }
 

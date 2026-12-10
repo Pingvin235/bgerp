@@ -65,7 +65,7 @@ $$.news = new function () {
 		}
 
 		if (event.blinkNews || event.blinkMessages || event.versionUpdateNeeded) {
-			// переменная называется blinkMessages, но мигать может и из-за новостей новых
+			// the variable is named blinkMessages, but blinking may also be caused by new news items
 			if (!$$.blinkMessages) {
 				$$.blinkMessages = setInterval(function() {
 					if ($messagesLink.attr('style')) {

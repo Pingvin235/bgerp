@@ -37,10 +37,10 @@ $$.process.queue.filter = new function () {
 			const id = $(this).attr('id');
 			const $filterItem = $('#' + id + '.filter-item');
 
-			// очистка скрытых фильтров
+			// clear hidden filters
 			if (!this.checked &&
 				$filterItem.find( '.dontResetOnHideFilter' ).length == 0 ) {
-				/* пока простейший сброс хотя бы текстовых фильтров и фильтров по дате, с combo_check и т.п. ещё разобраться */
+				/* for now, this is only a basic reset of text and date filters; combo_check and similar filters still need handling */
 				$filterItem.find('input[type=text]').val('');
 				$filterItem.find('input[type=hidden]').val('');
 			}

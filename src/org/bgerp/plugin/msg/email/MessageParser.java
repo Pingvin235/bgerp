@@ -161,19 +161,19 @@ public class MessageParser {
 
         log.debug("Extracting content, contentType: {}", contentType);
 
-        // если пришел обычный текст
+        // plain text
         if (contentType.startsWith("text/plain")) {
             textContent = (String) content;
         }
-        // если пришел текст в виде HTML
+        // HTML text
         else if (contentType.startsWith("text/html")) {
             textContent = htmlToPlainText((String) content);
         }
-        // если пришел и обычный текст, и HTML текст
+        // both plain text and HTML text
         else if (contentType.startsWith("multipart/alternative")) {
             textContent = getTextFromMultipartAlternative((MimeMultipart) message.getContent());
         }
-        // если сообщение с файлами (multipart): multipart/mixed, multipart/related, multipart/alternate
+        // message with files (multipart): multipart/mixed, multipart/related, multipart/alternate
         else if (contentType.startsWith("multipart/")) {
             textContent = getTextFromMultipartMixed((MimeMultipart) message.getContent());
         } else {

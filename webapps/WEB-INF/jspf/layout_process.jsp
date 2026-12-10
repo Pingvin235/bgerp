@@ -2,7 +2,7 @@
 <%@ include file="/WEB-INF/jspf/taglibs.jsp"%>
 
 <%--
-Вызов функции менеджера компоновки - расстановка размеров элементов.
+Call the layout manager function to arrange element sizes.
 --%>
 
 <u:sc>
@@ -13,8 +13,8 @@
 		$(function () {
 			$$.ui.layout($('#${uiid}').parent());
 
-			// повторный вызов обусловлен тем, что первый не всегда корректно отрабатывает, особенно если есть div табличного вида
-			// а если всегда вызывать второй то видно визуально растягивание интерфейса всегда
+			// the second call is needed because the first does not always work correctly, especially with table-style divs
+			// calling it only makes the interface stretching visible continuously
 			setTimeout(function () {
 				$$.ui.layout($('#${uiid}').parent());
 			}, 0 );

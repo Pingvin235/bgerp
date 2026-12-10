@@ -49,7 +49,7 @@
 	</div>
 
 	<div id="searchResult" class="searchResult" style="display: none;">
-		<%-- сюда выводятся результаты поиска --%>
+		<%-- search results are displayed here --%>
 	</div>
 
 	<c:set var="createAndLinkCode">

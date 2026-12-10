@@ -76,7 +76,7 @@ function buildOpenedCustomerList($selector, currentCustomer) {
 	$ul.html(options);
 }
 
-// запросы на сервер
+// server requests
 function addCustomerLink(customerId, linkedObjectType, linkedObjectId, linkedObjectTitle) {
 	const url = "/user/link.do?method=addLink&id=" + customerId + '&' + $$.ajax.requestParamsToUrl({ "objectType": "customer", "linkedObjectType": linkedObjectType, "linkedObjectId": linkedObjectId, "linkedObjectTitle": linkedObjectTitle });
 	return $$.ajax.post(url);

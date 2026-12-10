@@ -27,8 +27,8 @@
 
 	<h1>${parameter.title}</h1>
 
-	<%-- этот хитрый атрибут changed ловится в некоторых местах, например в мастере, чтобы перегрузить всё,
-		 кнопки сохранения в этом случае скрыты --%>
+	<%-- this special changed attribute is handled in some places, such as the wizard, to reload everything;
+		 save buttons are hidden in this case --%>
 	<c:set var="changeAttrs">onchange="$(this).attr( 'changed', '1');"</c:set>
 	<c:set var="onEnter">onkeypress="if ($$.keys.enterPressed(event)) { ${saveCommand} }"</c:set>
 	<c:set var="saveOn" value="${u.maskEmpty(parameter.configMap.saveOn, 'editor')}"/>
