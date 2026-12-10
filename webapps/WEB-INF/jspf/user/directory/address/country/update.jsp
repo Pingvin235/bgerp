@@ -11,7 +11,7 @@
 		</tr>
 		<tr>
 			<td>ID</td>
-			<td>${form.param['addressCountryId']}</td>
+			<td>${form.param.addressCountryId}</td>
 		</tr>
 		<tr>
 			<td>${l.l('Title')}</td>

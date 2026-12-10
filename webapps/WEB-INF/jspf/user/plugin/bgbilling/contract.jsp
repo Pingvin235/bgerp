@@ -4,7 +4,7 @@
 <c:set var="contract" value="${frd.contract}" scope="request"/>
 
 <c:if test="${not empty contract}">
-	<c:set var="billingId" value="${form.param['billingId']}"/>
+	<c:set var="billingId" value="${form.param.billingId}"/>
 	<c:set var="contractId" value="${form.id}"/>
 
 	<c:set var="contractTitle" value="${contract.title}"/>

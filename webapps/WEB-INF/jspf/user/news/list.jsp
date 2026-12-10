@@ -15,9 +15,9 @@
 		<input type="hidden" name="method" value="newsList"/>
 		<ui:button type="add" onclick="$$.ajax.loadContent('${createUrl}', this);"/>
 
-		<input type="text" size="30" onkeypress="if ($$.keys.enterPressed(event)) { ${showCode} }" placeholder="${l.l('Filter by text')}" name="text" value="${form.param['text']}" class="ml1"/>
+		<input type="text" size="30" onkeypress="if ($$.keys.enterPressed(event)) { ${showCode} }" placeholder="${l.l('Filter by text')}" name="text" value="${form.param.text}" class="ml1"/>
 
-		<ui:combo-single name="read" value="${form.param['read']}" widthTextValue="100px" onChange="${showCode}">
+		<ui:combo-single name="read" value="${form.param.read}" widthTextValue="100px" onChange="${showCode}">
 			<jsp:attribute name="valuesHtml">
 				<li value="0">${l.l('Unread')}</li>
 				<li value="-1">${l.l('All')}</li>

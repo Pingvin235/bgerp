@@ -7,7 +7,7 @@
 	<input type="hidden" name="method" value="updateMemo" />
 	<input type="hidden" name="billingId" value="${form.param.billingId}" />
 	<input type="hidden" name="contractId" value="${form.param.contractId}" />
-	<input type="hidden" name="id" value="${form.param.id}" />
+	<input type="hidden" name="id" value="${form.id}" />
 
 	<c:set var="note" value="${frd.note}"/>
 

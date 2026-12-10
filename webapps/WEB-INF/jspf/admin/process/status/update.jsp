@@ -7,7 +7,7 @@
 	<input type="hidden" name="method" value="statusUpdate"/>
 
 	<h2>ID</h2>
-	<input type="text" name="id" value="${form.param['id']}" disabled="disabled" style="width: 100%;"/>
+	<input type="text" name="id" value="${form.id}" disabled="disabled" style="width: 100%;"/>
 
 	<h2>${l.l('Title')}</h2>
 	<html:text property="title" style="width: 100%" value="${status.title}"/>

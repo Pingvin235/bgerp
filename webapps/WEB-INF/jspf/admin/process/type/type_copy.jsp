@@ -5,7 +5,7 @@
 
 <form action="/admin/process.do">
 	<input type="hidden" name="method" value="typeCopy"/>
-	<input type="hidden" name="id" value="${form.param.id}"/>
+	<input type="hidden" name="id" value="${form.id}"/>
 	<div class="mb1">
 		<b>${l.l('Copy properties from')}:</b>
 	</div>

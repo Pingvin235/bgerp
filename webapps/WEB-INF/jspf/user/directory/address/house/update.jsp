@@ -21,15 +21,15 @@
 			</tr>
 			<tr>
 				<td>ID</td>
-				<td>${form.param['addressHouseId']}</td>
+				<td>${form.param.addressHouseId}</td>
 			</tr>
 			<tr>
 				<td>${l.l('Country')}</td>
-				<td>${form.param['addressCountryTitle']}</td>
+				<td>${form.param.addressCountryTitle}</td>
 			</tr>
 			<tr>
 				<td>${l.l('City')}</td>
-				<td>${form.param['addressCityTitle']}</td>
+				<td>${form.param.addressCityTitle}</td>
 			</tr>
 			<tr>
 				<td>${l.l('Street')}</td>
@@ -93,7 +93,7 @@
 		<div>
 			<c:url var="url" value="/user/parameter.do">
 				<c:param name="method" value="parameterList"/>
-				<c:param name="id" value="${form.param['addressHouseId']}"/>
+				<c:param name="id" value="${form.param.addressHouseId}"/>
 				<c:param name="objectType" value="address_house"/>
 				<c:param name="parameterGroup" value="-1"/>
 			</c:url>

@@ -11,7 +11,7 @@
 	</c:url>
 	<ui:button type="add" onclick="$$.ajax.loadContent('${url}', this)"/>
 
-	<ui:input-text name="filter" value="${form.param['filter']}" size="20" placeholder="${l.l('Filter')}"
+	<ui:input-text name="filter" value="${form.param.filter}" size="20" placeholder="${l.l('Filter')}"
 		title="${l.l('Filter by content of configuration')}"
 		onChange="$$.ajax.loadContent(this); return false;"/>
 </html:form>

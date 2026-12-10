@@ -12,11 +12,11 @@
 		</tr>
 		<tr>
 			<td>ID</td>
-			<td>${form.param['addressCityId']}</td>
+			<td>${form.param.addressCityId}</td>
 		</tr>
 		<tr>
 			<td>${l.l('Country')}</td>
-			<td>${form.param['addressCountryTitle']}</td>
+			<td>${form.param.addressCountryTitle}</td>
 		</tr>
 		<tr>
 			<td>${l.l('Title')}</td>

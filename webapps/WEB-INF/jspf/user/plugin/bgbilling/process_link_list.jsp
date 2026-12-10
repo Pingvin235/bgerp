@@ -12,7 +12,7 @@
 			<td><a href="#" onclick="$$.bgbilling.contract.open( '${billingId}', ${contractId} ); return false;">${item.linkObjectTitle}</a></td>
 		</tr>
 
-		<c:set var="processTypeConfig" value="${ctxProcessTypeMap[u:int( form.param['processTypeId'] )].properties.configMap}"/>
+		<c:set var="processTypeConfig" value="${ctxProcessTypeMap[u:int(form.param.processTypeId)].properties.configMap}"/>
 		<c:set var="page" value="${processTypeConfig['bgbilling:linkedContractShowJsp']}"/>
 		<c:if test="${not empty page}">
 			<tr>

@@ -47,7 +47,7 @@
 							${l.l('City')}:<br>
 							<html:text property="addressCityTitle" style="width: 180px;" onkeypress="addressSearchCity( this, event );"/>&nbsp;
 							<ui:button type="clear" onclick="addressClearCity( this );"/>
-							<ui:button type="add" onclick="if ( '${form.param['addressCountryId']}' == '' ) { alert('Выберите страну'); } else { $$.ajax.loadContent('${url}'); }"/>
+							<ui:button type="add" onclick="if ( '${form.param.addressCountryId}' == '' ) { alert('Выберите страну'); } else { $$.ajax.loadContent('${url}'); }"/>
 							<ui:button type="out" onclick="addressSearchCity( this );"/>
 						</td></tr>
 
@@ -82,7 +82,7 @@
 						<tr><td nowrap="nowrap">
 							<html:text property="addressItemTitle" style="width: 180px;" onkeypress="addressSearchItem( this, event );"/>&nbsp;
 							<ui:button type="clear" onclick="addressClearItem( this );"/>
-							<ui:button type="add" onclick="if ( '${form.param['addressCityId']}' == '' ) { alert('Выберите город'); } else { $$.ajax.loadContent('${url}'); }"/>
+							<ui:button type="add" onclick="if ( '${form.param.addressCityId}' == '' ) { alert('Выберите город'); } else { $$.ajax.loadContent('${url}'); }"/>
 							<ui:button type="out" onclick="addressSearchItem( this );"/>
 						</td></tr>
 
@@ -102,8 +102,8 @@
 								${l.l('House')}:<br>
 								<html:text property="addressHouse" style="width: 180px;" onkeypress="addressSearchHouse( this, event );"/>&nbsp;
 								<ui:button type="clear" onclick="addressClearHouse( this );"/>
-								<ui:button type="add" onclick="if ( '${form.param['addressItemId']}' == '' ) { alert('${l.l('Choose a street')}'); } else { $$.ajax.loadContent('${url}'); }"/>
-								<ui:button type="out" onclick="if ( '${form.param['addressItemId']}' == '' ) { alert('${l.l('Choose a street')}'); } else { addressSearchHouse( this ); }"/>
+								<ui:button type="add" onclick="if ( '${form.param.addressItemId}' == '' ) { alert('${l.l('Choose a street')}'); } else { $$.ajax.loadContent('${url}'); }"/>
+								<ui:button type="out" onclick="if ( '${form.param.addressItemId}' == '' ) { alert('${l.l('Choose a street')}'); } else { addressSearchHouse( this ); }"/>
 							</td></tr>
 						</c:if>
 					</table>

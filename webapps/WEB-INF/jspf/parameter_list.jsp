@@ -42,8 +42,8 @@
 		<c:set var="style" value="${parameter.configMap.style}"/>
 
 		<%-- флаг readonly выставлен для параметра в конфигурации типа процесса --%>
-		<c:if test="${not empty form.param['processTypeId']}">
-			<c:set var="processTypeConfig" value="${ctxProcessTypeMap[u:int(form.param['processTypeId'])].properties.configMap}"/>
+		<c:if test="${not empty form.param.processTypeId}">
+			<c:set var="processTypeConfig" value="${ctxProcessTypeMap[u:int(form.param.processTypeId)].properties.configMap}"/>
 			<c:if test="${u.toIntegerSet(processTypeConfig['readonlyParamIds']).contains(parameter.id)}">
 				<c:set var="readonly" value="true"/>
 			</c:if>

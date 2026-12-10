@@ -101,9 +101,9 @@
 			<c:param name="fileId" value="${item.fileData.id}"/>
 			<c:param name="fileSecret" value="${item.fileData.secret}"/>
 
-			<c:param name="scope" value="${form.param['scope']}"/>
-			<c:param name="objectType" value="${form.param['objectType']}"/>
-			<c:param name="objectId" value="${form.param['objectId']}"/>
+			<c:param name="scope" value="${form.param.scope}"/>
+			<c:param name="objectType" value="${form.param.objectType}"/>
+			<c:param name="objectId" value="${form.param.objectId}"/>
 		</c:url>
 
 		<tr>

@@ -4,7 +4,7 @@
 <div id="processQueueShow">
 	 <html:form action="/usermob/process" styleId="processQueueSelect" styleClass="mb05" style="display: flex;">
 		<input type="hidden" name="method" value="queue"/>
-		<c:set var="currentQueueId" value="${form.param.id}"/>
+		<c:set var="currentQueueId" value="${form.id}"/>
 
 		<c:set var="valuesHtml">
 			<c:forEach items="${frd.list}" var="item">

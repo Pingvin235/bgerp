@@ -2,7 +2,7 @@
 <%@ include file="/WEB-INF/jspf/taglibs.jsp"%>
 
 <%-- режим 'card' - отдельная карточка, 'linked' - просмотр привязанной --%>
-<c:set var="mode" value="${form.param['mode']}"/>
+<c:set var="mode" value="${form.param.mode}"/>
 <c:if test="${empty mode}">
 	<c:set var="mode" value="card"/>
 </c:if>
