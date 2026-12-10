@@ -20,7 +20,7 @@ import jakarta.mail.internet.InternetAddress;
 import ru.bgcrm.util.Utils;
 
 /**
- * EMail addresses recipients parser and serializer.
+ * Parser and serializer of email recipients.
  * Supported recipient types: {@code TO}, {@code CC}, {@code BCC}.
  *
  * @author Shamil Vakhitov

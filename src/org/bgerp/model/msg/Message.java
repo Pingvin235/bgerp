@@ -21,7 +21,7 @@ public class Message extends Id {
     public static final int DIRECTION_INCOMING = 1;
     public static final int DIRECTION_OUTGOING = 2;
 
-    // system identifier
+    /** Unique identifier depending on the message type. */
     private String systemId = "";
 
     private int processId;
@@ -29,39 +29,42 @@ public class Message extends Id {
 
     private int customerId;
 
-    // message type
+    /** Message type ID. */
     private int typeId = -1;
-    // message direction
+    /** Message direction: {@link #DIRECTION_OUTGOING} or {@link #DIRECTION_INCOMING} (default). */
     private int direction = DIRECTION_INCOMING;
 
-    // for an outgoing call - the ID of the user who called
-    // for an incoming call - the ID of the user who answered
-    // for an incoming HD, EMail - the ID of the user who read it
-    // for an outgoing HD, EMail - the ID of the user who replied
+    /**
+     * The user associated with the message:
+     * caller for an outgoing call, answerer for an incoming call,
+     * reader for an incoming HD or email, or replier for an outgoing HD or email.
+     */
     private int userId;
 
-    // for a call - start time, for HD - message creation time
-    // for incoming EMail - time the message was received by the daemon
-    // for outgoing EMail - message creation time
+    /**
+     * Start time for a call, creation time for HD, receipt time for an incoming email,
+     * or creation time for an outgoing email.
+     */
     private Date fromTime;
 
-    // for a call - end time, for HD - time read,
-    // for incoming EMail - time read
-    // for outgoing EMail - time sent
+    /**
+     * End time for a call, read time for HD or an incoming email,
+     * or sent time for an outgoing email.
+     */
     private Date toTime;
 
-    // for a call - from number, for EMail - from address, for HD - customer ID as a string
+    /** Originator: phone number, email address, or customer ID string for HD. */
     private String from = "";
-    // for a call - to number, for EMail - to address, for HD - customer ID as a string
+    /** Recipient: phone number, email address, or customer ID string for HD. */
     private String to = "";
 
-    // for HD/Email - message subject
+    /** Message subject for HD or email. */
     private String subject = "";
 
-    // for HD/Email - message text, for phone - brief description
+    /** Message text for HD or email, or brief description for phone. */
     private String text = "";
 
-    // attached files
+    /** Attached files. */
     private List<FileData> attaches = new ArrayList<>();
 
     public String getSystemId() {

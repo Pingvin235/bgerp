@@ -12,6 +12,8 @@ Password: {}
 </ru>
 	</p>
 	<p><en>Copy login and password to clipboard</en><ru>Копировать логин с паролем в буфер обмена</ru></p>
+	<p><en>Email is undefined</en><ru>Email не определён</ru></p>
+	<p><en>User parameter with type 'email' is not found</en><ru>Не найден параметр пользователя с типом 'email'</ru></p>
 	<!--
 	<p><en></en><ru></ru></p>
 	-->

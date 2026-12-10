@@ -1,4 +1,4 @@
 
 # Mobile application is available for Android platform.
-# Request your own server ID by Email !!!
+# Request your own server ID by email !!!
 mobile:serverId=demo

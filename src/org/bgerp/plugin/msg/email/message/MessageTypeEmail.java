@@ -202,7 +202,7 @@ public class MessageTypeEmail extends MessageType {
         var result = new StringBuilder(200);
 
         result
-            .append("EMail: \"")
+            .append("Email: \"")
             .append(message.getSubject())
             .append("\"; ")
             .append(message.getFrom())
@@ -229,7 +229,7 @@ public class MessageTypeEmail extends MessageType {
 
     @Override
     public void process() {
-        log.info("Starting EMail daemon, box: {}", mailConfig.getEmail());
+        log.info("Processing box: {}", mailConfig.getEmail());
 
         readBox();
         sendMessages();
@@ -571,7 +571,7 @@ public class MessageTypeEmail extends MessageType {
 
                 msg.setSubject(getAnswerSubject(quickAnsweredMessage.getSubject()));
 
-                // searching user by Email
+                // searching user by email
                 Pageable<ParameterSearchedObject<User>> searchResult = new Pageable<>();
                 new UserDAO(con).searchUserListByEmail(searchResult, Collections.singletonList(quickAnswerEmailParamId), msg.getFrom());
                 ParameterSearchedObject<User> user = Utils.getFirst(searchResult.getList());

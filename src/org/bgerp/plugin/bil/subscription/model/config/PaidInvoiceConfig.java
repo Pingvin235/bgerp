@@ -50,7 +50,7 @@ public class PaidInvoiceConfig extends Config {
     }
 
     /**
-     * @return Email message type for sending email on paid invoice or {@code null}
+     * @return the message type for sending email on paid invoice or {@code null}
      */
     public MessageTypeEmail getEmailMessageType() {
         return emailMessageType;

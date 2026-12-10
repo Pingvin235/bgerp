@@ -132,10 +132,10 @@ public class CustomerDAO extends CommonDAO {
     }
 
     /**
-     * Selects customers by an Email-type parameter
+     * Selects customers by an email-type parameter
      * @param searchResult
      * @param emailParamIdList
-     * @param email Email, search is done by exact match and domain match
+     * @param email email, search is done by exact match and domain match
      */
     public void searchCustomerListByEmail(Pageable<ParameterSearchedObject<Customer>> searchResult, List<Integer> emailParamIdList, String email) {
         new OldParamSearchDAO(con).searchObjectListByEmail(TABLE_CUSTOMER, rs -> getCustomerFromRs(rs, "c."), searchResult, emailParamIdList, email);

@@ -38,12 +38,12 @@ public class CredentialAction extends org.bgerp.action.base.BaseAction {
             .filter(p -> p.getType().equals(Parameter.TYPE_EMAIL))
             .findFirst().orElse(null);
         if (emailParam == null) {
-            throw new BGMessageException("Не найден параметр пользователя с типом 'email'");
+            throw new BGMessageException("User parameter with type 'email' is not found");
         }
 
         var emailValue = Utils.getFirst(new ParamValueDAO(conSet.getSlaveConnection()).getParamEmail(userId, emailParam.getId()).values());
         if (emailValue == null || Utils.isBlankString(emailValue.getValue())) {
-            throw new BGMessageException("Email не определён");
+            throw new BGMessageException("Email is undefined");
         }
 
         // send mail, use MailMsg
