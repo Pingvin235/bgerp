@@ -4,7 +4,6 @@ import java.util.ArrayList;
 import java.util.List;
 import java.util.stream.Collectors;
 
-import org.bgerp.app.cfg.ConfigMap;
 import org.bgerp.app.cfg.Preferences;
 import org.bgerp.model.base.IdTitle;
 import org.bgerp.model.base.LastMod;
@@ -29,8 +28,6 @@ public class Config extends IdTitle implements Modified {
     private int parentId;
     /** Included configurations */
     private List<Config> includes;
-    /** Parsed key-value pairs */
-    private ConfigMap valueMap;
     private LastMod lastMod = new LastMod();
 
     /**
@@ -50,7 +47,6 @@ public class Config extends IdTitle implements Modified {
 
     public void setData(String data) {
         this.data = data;
-        this.valueMap = new Preferences(data);
     }
 
     public int getParentId() {
@@ -79,10 +75,6 @@ public class Config extends IdTitle implements Modified {
     @Dynamic
     public List<Config> getIncludes() {
         return includes;
-    }
-
-    public ConfigMap getValueMap() {
-        return valueMap;
     }
 
     public LastMod getLastMod() {
