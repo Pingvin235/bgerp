@@ -39,7 +39,7 @@ public abstract class ConfigMap extends AbstractMap<String, String> {
     /**
      * Parsed configurations
      */
-    private volatile ConcurrentHashMap<Class<?>, Config> configMap;
+    private volatile ConcurrentHashMap<Class<?>, Config> configs;
 
     public abstract String get(String key, String def);
 
@@ -387,18 +387,18 @@ public abstract class ConfigMap extends AbstractMap<String, String> {
     @SuppressWarnings("unchecked")
     public final <K extends Config> K getConfig(final Class<K> clazz) {
         synchronized (this) {
-            if (configMap == null) {
-                configMap = new ConcurrentHashMap<>();
+            if (configs == null) {
+                configs = new ConcurrentHashMap<>();
             }
         }
 
-        K result = (K) configMap.get(clazz);
+        K result = (K) configs.get(clazz);
         if (result == null) {
            try {
                 result = createConfig(clazz, false);
                 if (result == null)
                     result = (K) Config.EMPTY;
-                configMap.put(clazz, result);
+                configs.put(clazz, result);
             } catch (Exception e) {
                 log.error(e);
             }
@@ -432,14 +432,14 @@ public abstract class ConfigMap extends AbstractMap<String, String> {
      * @param clazz
      */
     public <K extends Config> void removeConfig(Class<K> clazz) {
-        configMap.remove(clazz);
+        configs.remove(clazz);
     }
 
     /**
-     * Clears all the parsed configurations from {@link #configMap}
+     * Clears all the parsed configurations from {@link #configs}
      */
     protected void clearConfigs() {
-        configMap = null;
+        configs = null;
     }
 
     /**
