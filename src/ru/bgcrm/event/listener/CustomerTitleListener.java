@@ -1,7 +1,7 @@
 package ru.bgcrm.event.listener;
 
 import org.bgerp.app.event.EventProcessor;
-import org.bgerp.app.exception.BGException;
+import org.bgerp.app.exception.nf.CustomerNotFoundException;
 import org.bgerp.dao.customer.CustomerDAO;
 import org.bgerp.model.param.Parameter;
 import org.bgerp.util.Log;
@@ -25,7 +25,7 @@ public class CustomerTitleListener {
 
                 Customer customer = customerDAO.getCustomerById(e.getObjectId());
                 if (customer == null) {
-                    throw new BGException("Customer not found with id: " + e.getObjectId());
+                    throw new CustomerNotFoundException(e.getObjectId());
                 }
 
                 customerDAO.updateCustomerTitle(customer.getTitle(), customer, param.getId(), e.getForm().getResponse());

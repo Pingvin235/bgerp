@@ -29,6 +29,7 @@ import java.util.stream.Collectors;
 import org.apache.commons.collections4.CollectionUtils;
 import org.bgerp.app.exception.BGException;
 import org.bgerp.app.exception.BGMessageException;
+import org.bgerp.app.exception.nf.ParameterNotFoundException;
 import org.bgerp.app.l10n.Localization;
 import org.bgerp.cache.ParameterCache;
 import org.bgerp.dao.FileDataDAO;
@@ -102,7 +103,7 @@ public class ParamValueDAO extends CommonDAO {
      * @param toObjectId object ID of the target
      * @param paramId the parameter's code
      */
-    public void copyParam(int fromObjectId, int toObjectId, int paramId) throws SQLException {
+    public void copyParam(int fromObjectId, int toObjectId, int paramId) throws SQLException, ParameterNotFoundException {
         copyParam(fromObjectId, paramId, toObjectId, paramId);
     }
 
@@ -113,18 +114,18 @@ public class ParamValueDAO extends CommonDAO {
      * @param toObjectId object ID of the target
      * @param toParamId param ID of the target
      */
-    public void copyParam(int fromObjectId, int fromParamId, int toObjectId, int toParamId) throws SQLException {
+    public void copyParam(int fromObjectId, int fromParamId, int toObjectId, int toParamId) throws SQLException, ParameterNotFoundException {
         String query = null;
         ArrayList<PreparedStatement> psList = new ArrayList<>();
 
         Parameter paramFrom = ParameterCache.getParameter(fromParamId);
         if (paramFrom == null) {
-            throw new BGException("Param not found: " + fromParamId);
+            throw new ParameterNotFoundException(fromParamId);
         }
 
         Parameter paramTo = ParameterCache.getParameter(toParamId);
         if (paramTo == null) {
-            throw new BGException("Param not found: " + toParamId);
+            throw new ParameterNotFoundException(toParamId);
         }
 
         if (!paramFrom.getType().equals(paramTo.getType())) {
@@ -210,7 +211,7 @@ public class ParamValueDAO extends CommonDAO {
      * @param copyMapping the configuration
      * @throws SQLException
      */
-    public void copyParams(int fromObjectId, int toObjectId, String copyMapping) throws SQLException {
+    public void copyParams(int fromObjectId, int toObjectId, String copyMapping) throws SQLException, ParameterNotFoundException {
         if (Utils.isBlankString(copyMapping)) {
             return;
         }
@@ -234,7 +235,7 @@ public class ParamValueDAO extends CommonDAO {
      * @param paramIds the parameters' codes
      * @throws SQLException
      */
-    public void copyParams(int fromObjectId, int toObjectId, Collection<Integer> paramIds) throws SQLException {
+    public void copyParams(int fromObjectId, int toObjectId, Collection<Integer> paramIds) throws SQLException, ParameterNotFoundException {
         for (int paramId : paramIds) {
             copyParam(fromObjectId, paramId, toObjectId, paramId);
         }

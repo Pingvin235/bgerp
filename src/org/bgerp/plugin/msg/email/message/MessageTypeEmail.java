@@ -20,6 +20,7 @@ import org.bgerp.app.event.EventProcessor;
 import org.bgerp.app.exception.BGException;
 import org.bgerp.app.exception.BGMessageException;
 import org.bgerp.app.exception.alarm.AlarmSender;
+import org.bgerp.app.exception.nf.MessageNotFoundException;
 import org.bgerp.app.l10n.Localization;
 import org.bgerp.cache.ProcessTypeCache;
 import org.bgerp.dao.FileDataDAO;
@@ -291,7 +292,7 @@ public class MessageTypeEmail extends MessageType {
                 if (tryRelist)
                     return newMessageGet(messageId, false);
                 else
-                    throw new IllegalArgumentException("Not found message with ID: " + messageId);
+                    throw new MessageNotFoundException(messageId);
             }
 
             var mp = new MessageParser(messages[index]);

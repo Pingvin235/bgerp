@@ -9,6 +9,7 @@ import org.bgerp.dao.param.ParamValueDAO;
 
 import org.bgerp.app.exception.nf.ProcessNotFoundException;
 import org.bgerp.app.exception.nf.ProcessTypeNotFoundException;
+import org.bgerp.app.exception.nf.ParameterNotFoundException;
 import ru.bgcrm.dao.CommonDAO;
 import ru.bgcrm.dao.process.ProcessDAO;
 import ru.bgcrm.dao.process.StatusChangeDAO;
@@ -34,7 +35,7 @@ public class ProcessCloneDAO extends CommonDAO {
         return this;
     }
 
-    public Process clone(int id) throws SQLException, ProcessNotFoundException, ProcessTypeNotFoundException {
+    public Process clone(int id) throws SQLException, ProcessNotFoundException, ProcessTypeNotFoundException, ParameterNotFoundException {
         var dao = new ProcessDAO(con, form);
 
         var orig = dao.getProcessOrThrow(id);

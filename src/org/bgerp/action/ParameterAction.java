@@ -335,8 +335,7 @@ public class ParameterAction extends BaseAction {
         for (int requireParamId : requireBeforeParams) {
             Parameter requireParam = ParameterCache.getParameter(requireParamId);
             if (requireParam == null) {
-                throw new BGMessageException("Parameter with ID {} does not exist. Specified in the '{}' parameter configuration.", requireParamId,
-                        requireParamName);
+                throw new ParameterNotFoundException(requireParamId);
             }
 
             if (!paramValueDAO.isParameterFilled(id, requireParam)) {
@@ -351,8 +350,7 @@ public class ParameterAction extends BaseAction {
         for (int requireParamId : requireEmptyBeforeParams) {
             Parameter requireParam = ParameterCache.getParameter(requireParamId);
             if (requireParam == null) {
-                throw new BGMessageException("Parameter with ID {} does not exist. Specified in the '{}' parameter configuration.", requireParamId,
-                        requireEmptyParamName);
+                throw new ParameterNotFoundException(requireParamId);
             }
 
             if (paramValueDAO.isParameterFilled(id, requireParam)) {

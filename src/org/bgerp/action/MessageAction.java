@@ -150,9 +150,7 @@ public class MessageAction extends BaseAction {
 
                 MessageType type = config.getTypeMap().get(message.getTypeId());
 
-                Process process = new ProcessDAO(con).getProcess(processId);
-                if (process == null)
-                    throw new BGException("Process not found.");
+                Process process = new ProcessDAO(con).getProcessOrThrow(processId);
 
                 if (form.getParamBoolean("notification"))
                     messageDao.updateMessage(type.messageLinkedToProcess(message));
@@ -509,7 +507,7 @@ public class MessageAction extends BaseAction {
         if (replyToId > 0) {
             message = dao.getMessageById(replyToId);
             if (message == null)
-                throw new BGException("Message not found: " + replyToId);
+                throw new MessageNotFoundException(replyToId);
             message = getType(message.getTypeId()).getAnswerMessage(message);
         }
         else if (form.getId() > 0) {

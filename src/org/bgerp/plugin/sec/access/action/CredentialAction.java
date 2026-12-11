@@ -1,11 +1,11 @@
 package org.bgerp.plugin.sec.access.action;
 
 import org.apache.struts.action.ActionForward;
-import org.bgerp.app.exception.BGException;
 import org.bgerp.app.exception.BGMessageException;
 import org.bgerp.cache.ParameterCache;
 import org.bgerp.cache.UserCache;
 import org.bgerp.dao.param.ParamValueDAO;
+import org.bgerp.app.exception.nf.UserNotFoundException;
 import org.bgerp.model.param.Parameter;
 
 import ru.bgcrm.model.user.User;
@@ -19,7 +19,7 @@ public class CredentialAction extends org.bgerp.action.base.BaseAction {
     public ActionForward get(DynActionForm form, ConnectionSet conSet) throws Exception {
         var user = UserCache.getUser(form.getId());
         if (user == null) {
-            throw new BGException("User not found: " + form.getId());
+            throw new UserNotFoundException(form.getId());
         }
 
         String text = l.l("credentials.get.text", user.getTitle(), user.getLogin(), UserCache.password(user.getId()));
@@ -31,7 +31,7 @@ public class CredentialAction extends org.bgerp.action.base.BaseAction {
     public ActionForward sendToUser(DynActionForm form, ConnectionSet conSet) throws Exception {
         var userId = form.getId();
         if (UserCache.getUser(userId) == null) {
-            throw new BGException("User not found: " + userId);
+            throw new UserNotFoundException(userId);
         }
 
         var emailParam = ParameterCache.getObjectTypeParameterList(User.OBJECT_TYPE).stream()

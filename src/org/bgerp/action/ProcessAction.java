@@ -23,6 +23,7 @@ import org.bgerp.app.event.EventProcessor;
 import org.bgerp.app.exception.BGException;
 import org.bgerp.app.exception.BGIllegalArgumentException;
 import org.bgerp.app.exception.BGMessageException;
+import org.bgerp.app.exception.nf.UserGroupNotFoundException;
 import org.bgerp.cache.ParameterCache;
 import org.bgerp.cache.ProcessTypeCache;
 import org.bgerp.cache.UserCache;
@@ -736,7 +737,7 @@ public class ProcessAction extends BaseAction {
 
             Group group = UserCache.getUserGroup(processGroup.getGroupId());
             if (group == null)
-                throw new BGException("Не найдена группа с кодом: " + processGroup.getGroupId());
+                throw new UserGroupNotFoundException(processGroup.getGroupId());
 
             if (!process.getGroups().contains(processGroup))
                 throw new BGMessageException("Группа: " + group.getTitle() + " с ролью: " + processGroup.getRoleId() + " не участвует в процессе.");

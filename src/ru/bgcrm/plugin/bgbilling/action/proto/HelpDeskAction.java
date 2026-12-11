@@ -11,6 +11,7 @@ import org.apache.struts.action.ActionForward;
 import org.bgerp.action.base.BaseAction;
 import org.bgerp.app.exception.BGException;
 import org.bgerp.app.exception.BGIllegalArgumentException;
+import org.bgerp.app.exception.nf.MessageNotFoundException;
 import org.bgerp.model.msg.Message;
 import org.bgerp.model.msg.config.MessageTypeConfig;
 
@@ -80,7 +81,7 @@ public class HelpDeskAction extends BaseAction {
 
         Message message = messageDao.getMessageById(messageId);
         if (message == null) {
-            throw new BGException("Сообщение не найдено");
+            throw new MessageNotFoundException(messageId);
         }
 
         MessageTypeConfig config = setup.getConfig(MessageTypeConfig.class);

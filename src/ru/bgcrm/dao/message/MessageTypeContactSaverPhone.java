@@ -4,7 +4,7 @@ import java.sql.Connection;
 
 import org.bgerp.app.cfg.ConfigMap;
 import org.bgerp.app.cfg.bean.annotation.Bean;
-import org.bgerp.app.exception.BGException;
+import org.bgerp.app.exception.nf.ParameterNotFoundException;
 import org.bgerp.cache.ParameterCache;
 import org.bgerp.dao.param.ParamValueDAO;
 import org.bgerp.model.msg.Message;
@@ -31,7 +31,7 @@ public class MessageTypeContactSaverPhone extends ru.bgcrm.dao.message.MessageTy
         int paramId = config.getInt("paramId", -1);
         this.param = ParameterCache.getParameter(paramId);;
         if (param == null)
-            throw new BGException(Log.format("Not found parameter with ID: {}", paramId));
+            throw new ParameterNotFoundException(paramId);
     }
 
     @Override

@@ -7,8 +7,8 @@ import java.util.Map;
 import org.apache.struts.action.ActionForward;
 import org.bgerp.action.base.BaseAction;
 import org.bgerp.app.cfg.ConfigMap;
-import org.bgerp.app.exception.BGException;
 import org.bgerp.app.exception.BGSecurityException;
+import org.bgerp.app.exception.nf.ProcessQueueNotFoundException;
 import org.bgerp.cache.ProcessQueueCache;
 import org.bgerp.dao.process.ProcessQueueDAO;
 import org.bgerp.model.Pageable;
@@ -68,7 +68,7 @@ public class ProcessQueueAction extends BaseAction {
 
         Queue queue = ProcessQueueCache.getQueue(queueId);
         if (queue == null)
-            throw new BGException("Queue not found: " + queueId);
+            throw new ProcessQueueNotFoundException(queueId);
 
         Pageable<Object[]> searchResult = new Pageable<>(form);
         searchResult.getPage().setPageIndex(Page.PAGE_INDEX_NO_PAGING);
