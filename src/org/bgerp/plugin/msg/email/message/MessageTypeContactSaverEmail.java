@@ -41,7 +41,7 @@ public class MessageTypeContactSaverEmail extends MessageTypeContactSaver {
 
         this.paramId = config.getInt("paramId", -1);
         if (paramId <= 0) {
-            throw new BGMessageException("paramId not defined!");
+            throw new BGMessageException("paramId not defined");
         }
     }
 

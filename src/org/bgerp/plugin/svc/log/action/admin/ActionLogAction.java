@@ -32,11 +32,11 @@ public class ActionLogAction extends BaseAction {
     public ActionForward search(DynActionForm form, ConnectionSet conSet) throws Exception {
         Date timeFrom = form.getParamDateTime("timeFrom", TimeUtils.FORMAT_TYPE_YMDHMS);
         if (timeFrom == null)
-            throw new BGMessageException("Time from can't be empty.");
+            throw new BGMessageException("Time From can't be empty");
 
         Date timeTo = form.getParamDateTime("timeTo", TimeUtils.FORMAT_TYPE_YMDHMS);
         if (timeTo != null && !TimeConvert.toYearMonth(timeFrom).equals(TimeConvert.toYearMonth(timeTo)))
-            throw new BGMessageException("Time to must be in the same month as time from.");
+            throw new BGMessageException("Time To must be in the same month as time From");
 
         Set<String> actions = form.getParamValuesStr("perm");
         Set<String> allActions = new TreeSet<>(actions);

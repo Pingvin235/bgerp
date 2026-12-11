@@ -185,7 +185,7 @@ public class Config extends org.bgerp.app.cfg.Config {
             new ParamValueDAO(conSet.getConnection()).updateParamFile(e.getObjectId(), paramLicFileId, -1, null);
             return false;
         } else if (maxDateToMonths > 0 && maxDateToMonths < Period.between(LocalDate.now(), value.toInstant().atZone(ZoneId.systemDefault()).toLocalDate()).getMonths())
-            throw new BGMessageException(Localization.getLocalizer(Plugin.ID, e.getForm().getHttpRequest()), "Date To is too far in the future.");
+            throw new BGMessageException(Localization.getLocalizer(Plugin.ID, e.getForm().getHttpRequest()), "Date To is too far in the future");
         else
             return true;
     }

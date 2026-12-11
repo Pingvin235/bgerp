@@ -161,7 +161,7 @@ public class UserAction extends org.bgerp.action.base.BaseAction {
         group.setConfig(form.getParam("groupConfig"));
 
         if (Utils.isBlankString(group.getTitle())) {
-            throw new BGMessageException("Не указано название.");
+            throw new BGMessageException("Не указано название");
         }
 
         groupDAO.updateGroup(group);
@@ -195,11 +195,11 @@ public class UserAction extends org.bgerp.action.base.BaseAction {
             Group group = groupDAO.getGroupById(id);
 
             if (!groupDAO.checkGroup(0, parentId, group.getTitle())) {
-                throw new BGMessageException("Such name already exists here.");
+                throw new BGMessageException("Such name already exists here");
             }
 
             if (parentId == id) {
-                throw new BGMessageException("Нельзя копировать в самого себя.");
+                throw new BGMessageException("Нельзя копировать в самого себя");
             }
 
             group.setParentId(parentId);
@@ -304,7 +304,7 @@ public class UserAction extends org.bgerp.action.base.BaseAction {
 
         User existingUser = userDAO.getUserByLogin(user.getLogin());
         if (existingUser != null && (id != existingUser.getId())) {
-            throw new BGMessageException("Логин занят активным пользователем!");
+            throw new BGMessageException("Логин занят активным пользователем");
         }
 
         new UserPswdUtil(setup).checkPassword(user.getPassword());
@@ -379,7 +379,7 @@ public class UserAction extends org.bgerp.action.base.BaseAction {
     public void addGroup(DynActionForm form, Connection con, Date fromDate, Date toDate, int groupId, int userId)
             throws Exception {
         if (groupId <= 0) {
-            throw new BGMessageException("Группа не указана!");
+            throw new BGMessageException("Группа не указана");
         }
 
         if (UserCache.getUserGroup(groupId) == null) {
@@ -394,7 +394,7 @@ public class UserAction extends org.bgerp.action.base.BaseAction {
             Set<Integer> allowOnlyGroupsSet = Utils.toIntegerSet(allowOnlyGroups);
 
             if (!allowOnlyGroupsSet.contains(groupId)) {
-                throw new BGMessageException("Добавление этой группы запрещено!");
+                throw new BGMessageException("Добавление этой группы запрещено");
             }
         }
 
@@ -417,7 +417,7 @@ public class UserAction extends org.bgerp.action.base.BaseAction {
         if (Utils.notBlankString(allowOnlyGroups)) {
             Set<Integer> allowOnlyGroupsSet = Utils.toIntegerSet(allowOnlyGroups);
             if (!allowOnlyGroupsSet.contains(groupId)) {
-                throw new BGMessageException("Удаление этой группы пользователя запрещено!");
+                throw new BGMessageException("Удаление этой группы пользователя запрещено");
             }
         }
 

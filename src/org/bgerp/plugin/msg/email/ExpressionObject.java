@@ -80,7 +80,7 @@ public class ExpressionObject extends ExpressionContextAccessingObject {
             param = ParameterCache.getParameter(paramId);
 
         if (param == null || !Parameter.TYPE_EMAIL.equals(param.getType()))
-            throw new BGMessageException(Localization.getLocalizer(Plugin.ID, form.getHttpRequest()), "Parameter with ID {} not found or has no 'email' type.", paramId);
+            throw new BGMessageException(Localization.getLocalizer(Plugin.ID, form.getHttpRequest()), "Parameter with ID {} not found or has no 'email' type", paramId);
 
         try (var con = Setup.getSetup().getDBSlaveConnectionFromPool()) {
             ParamValueDAO paramDao = new ParamValueDAO(con);

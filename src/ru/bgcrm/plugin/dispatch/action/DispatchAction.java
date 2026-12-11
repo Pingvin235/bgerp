@@ -82,7 +82,7 @@ public class DispatchAction extends BaseAction {
 
             new DispatchDAO(con).messageUpdate(message);
         } else {
-            throw new BGMessageException("Сообщение было разослано, правка запрещена.");
+            throw new BGMessageException("Сообщение было разослано, правка запрещена");
         }
 
         return json(con, form);

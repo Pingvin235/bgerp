@@ -350,7 +350,7 @@ public class ProcessAction extends BaseAction {
             Pageable<StatusChange> searchResult = new Pageable<>();
             new StatusChangeDAO(con).searchProcessStatus(searchResult, process.getId(), null);
             if (searchResult.getList().size() < 2) {
-                throw new BGMessageException("У процесса не было предыдущего статуса.");
+                throw new BGMessageException("У процесса не было предыдущего статуса");
             }
 
             statusId = searchResult.getList().get(1).getStatusId();
@@ -378,7 +378,7 @@ public class ProcessAction extends BaseAction {
             Set<Integer> requireStatusChangeComment = Utils
                     .toIntegerSet(type.getProperties().getConfigMap().get("requireChangeCommentStatusIds", ""));
             if (requireStatusChangeComment.contains(change.getStatusId())) {
-                throw new BGMessageException("Перевод в данный статус обязан содержать комментарий.");
+                throw new BGMessageException("Перевод в данный статус обязан содержать комментарий");
             }
         }
 
@@ -395,7 +395,7 @@ public class ProcessAction extends BaseAction {
             }
 
             if (!paramValueDao.isParameterFilled(process.getId(), requireParam)) {
-                throw new BGMessageException("Параметр '{}' не заполнен.", requireParam.getTitle());
+                throw new BGMessageException("Параметр '{}' не заполнен", requireParam.getTitle());
             }
 
             EventProcessor.processEvent(new ProcessChangingEvent(form, process, change, ProcessChangingEvent.MODE_STATUS_CHANGING), new SingleConnectionSet(con));
@@ -727,7 +727,7 @@ public class ProcessAction extends BaseAction {
 
         Set<Integer> allowOnlyProcessTypeIds = Utils.toIntegerSet(perm.get("allowOnlyProcessTypeIds"));
         if (allowOnlyProcessTypeIds.size() > 0 && !CollectionUtils.containsAny(allowOnlyProcessTypeIds, Arrays.asList(process.getTypeId())))
-            throw new BGMessageException("Запрещена правка исполнителей у данного типа процесса!");
+            throw new BGMessageException("Запрещена правка исполнителей у данного типа процесса");
 
         // check of the updated groups
         for (ProcessGroup processGroup : processGroups) {
@@ -740,7 +740,7 @@ public class ProcessAction extends BaseAction {
                 throw new UserGroupNotFoundException(processGroup.getGroupId());
 
             if (!process.getGroups().contains(processGroup))
-                throw new BGMessageException("Группа: {} с ролью: {} не участвует в процессе.", group.getTitle(), processGroup.getRoleId());
+                throw new BGMessageException("Группа: {} с ролью: {} не участвует в процессе", group.getTitle(), processGroup.getRoleId());
         }
 
         // current executors

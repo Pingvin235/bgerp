@@ -120,7 +120,7 @@ Open process: {}</en>
 		<ru>Используйте запятую или Enter для разделения значений.</ru>
 	</p>
 	<p><en>Recipient (Copy)</en><ru>Получатель (Копия)</ru></p>
-	<p><en>Parameter with ID {} not found or has no 'email' type.</en><ru>Параметр с ID {} не найден или его тип не 'email'.</ru></p>
+	<p><en>Parameter with ID {} not found or has no 'email' type</en><ru>Параметр с ID {} не найден или его тип не 'email'</ru></p>
 	<!--
 		<p><en></en><ru></ru></p>
 		<p><sys></sys><en></en><ru></ru></p>

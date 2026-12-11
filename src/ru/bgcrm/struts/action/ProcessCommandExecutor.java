@@ -81,7 +81,7 @@ public class ProcessCommandExecutor {
                         User user = UserCache.getUser(executorId);
                         if (user.getGroupIds().contains(pg.getGroupId())) {
                             if (processGroup != null && processGroup.getGroupId() != pg.getGroupId()) {
-                                throw new BGMessageException("Устанавливаемые исполнители относится к нескольким группам процесса.");
+                                throw new BGMessageException("Устанавливаемые исполнители относится к нескольким группам процесса");
                             }
                             processGroup = pg;
                         }
@@ -89,7 +89,7 @@ public class ProcessCommandExecutor {
                 }
 
                 if (processGroup == null) {
-                    throw new BGMessageException("The set executors are not members of process execution groups.");
+                    throw new BGMessageException("The set executors are not members of process execution groups");
                 }
 
                 // adding to the current executors of the group role

@@ -158,10 +158,10 @@ public class ProcessAction extends BaseAction {
         type.setUseParentProperties(Utils.parseBoolean(form.getParam("useParent")));
 
         if (Utils.isBlankString(type.getTitle())) {
-            throw new BGMessageException("Пустое имя.");
+            throw new BGMessageException("Пустое имя");
         }
         if (!processTypeDAO.checkType(type.getId(), type.getParentId(), type.getTitle())) {
-            throw new BGMessageException("Such name already exists here.");
+            throw new BGMessageException("Such name already exists here");
         }
 
         processTypeDAO.updateProcessType(type, form.getUserId());
@@ -175,7 +175,7 @@ public class ProcessAction extends BaseAction {
         ProcessTypeDAO typeDAO = new ProcessTypeDAO(con);
 
         if (!typeDAO.checkProcessTypeForDelete(id)) {
-            throw new BGMessageException("Невозможно удалить тип, пока он имеет потомков.");
+            throw new BGMessageException("Невозможно удалить тип, пока он имеет потомков");
         }
 
         typeDAO.deleteProcessType(id);
@@ -193,11 +193,11 @@ public class ProcessAction extends BaseAction {
             ProcessType type = typeDAO.getProcessType(id);
 
             if (!typeDAO.checkType(0, parentId, type.getTitle())) {
-                throw new BGMessageException("Such name already exists here.");
+                throw new BGMessageException("Such name already exists here");
             }
 
             if (parentId == id) {
-                throw new BGMessageException("Нельзя копировать в самого себя.");
+                throw new BGMessageException("Нельзя копировать в самого себя");
             }
 
             type.setParentId(parentId);
@@ -417,7 +417,7 @@ public class ProcessAction extends BaseAction {
     private void checkAllowedQueueIds(DynActionForm form) throws BGMessageException {
         Set<Integer> queueIds = Utils.toIntegerSet(form.getPermission().get("allowedQueueIds"));
         if (CollectionUtils.isNotEmpty(queueIds) && !queueIds.contains(form.getId())) {
-            throw new BGMessageException("Работа с данной очередью запрещена.");
+            throw new BGMessageException("Работа с данной очередью запрещена");
         }
     }
 }

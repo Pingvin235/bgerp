@@ -261,7 +261,7 @@
 	<p><en>Class not found: {}</en><ru>Класс не найден: {}</ru></p>
 	<p><en>The class does not implement java.lang.Runnable: {}</en><ru>Класс не реализует java.lang.Runnable: {}</ru></p>
 	<p><en>Are you sure you want to delete it?</en><ru>Вы уверены, что хотите удалить?</ru></p>
-	<p><en>Such name already exists here.</en><ru>Такое имя уже существует в данной ветке.</ru></p>
+	<p><en>Such name already exists here</en><ru>Такое имя уже существует в данной ветке</ru></p>
 	<p><en>Filter by title, configuration</en><ru>Фильтр по наименованию, конфигурации</ru></p>
 	<p><en>Update files not found.</en><ru>Не найдены файлы обновлений.</ru></p>
 	<p><en>Using queues</en><ru>Использующие очереди</ru></p>
@@ -424,7 +424,7 @@
 	<p><en>Enabled plugins</en><ru>Включенные плагины</ru></p>
 	<p><en>Signature is undefined</en><ru>Подпись не определена</ru></p>
 	<p><en>Action '{}' not found.</en><ru>Действие '{}' не найдено.</ru></p>
-	<p><en>Action '{}' is denied.</en><ru>Действие '{}' запрещено.</ru></p>
+	<p><en>Action '{}' is denied</en><ru>Действие '{}' запрещено</ru></p>
 	<p><en>Status date</en><ru>Дата статуса</ru></p>
 	<p><en>status</en><ru>статус</ru></p>
 	<p><en>Change status</en><ru>Изменить статус</ru></p>
@@ -523,7 +523,7 @@ if position isn't re-defined in process type or parameter group.</en>
 	<p><en>Day From</en><ru>День С</ru></p>
 	<p><en>Day To</en><ru>День По</ru></p>
 	<p><en>Unprocessed messages</en><ru>Необработанные сообщения</ru></p>
-	<p><en>Undefined recipient address.</en><ru>Не указан адрес получателя.</ru></p>
+	<p><en>Undefined recipient address</en><ru>Не указан адрес получателя</ru></p>
 	<p><en>Save with the empty subject?</en><ru>Сохранить с пустой темой?</ru></p>
 	<p><en>Save without attachment?</en><ru>Сохранить без вложения?</ru></p>
 	<p><en>App update is needed</en><ru>Необходимо обновление приложения</ru></p>

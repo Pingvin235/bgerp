@@ -374,7 +374,7 @@ public class ParameterAction extends BaseAction {
                     addressValue.setHouseId(houseId);
 
                     if (addressValue.getHouseId() <= 0)
-                        throw new BGMessageException("Не выбран дом.");
+                        throw new BGMessageException("Не выбран дом");
 
                     addressValue.setFlat(form.getParam("flat", ""));
                     addressValue.setRoom(form.getParam("room", ""));
@@ -401,7 +401,7 @@ public class ParameterAction extends BaseAction {
                 if (Utils.notBlankString(value) &&
                 // for a year longer than 4 digits, MySQL stores zeros and later throws an error on select
                         (paramValue == null || TimeUtils.convertDateToCalendar((Date) paramValue).get(Calendar.YEAR) >= 10000)) {
-                    throw new BGMessageException("Неверный формат.");
+                    throw new BGMessageException("Неверный формат");
                 }
 
                 paramChangingProcess(con, form, parameter, id, paramValue);
@@ -415,7 +415,7 @@ public class ParameterAction extends BaseAction {
                 if (Utils.notBlankString(value) &&
                 // for a year longer than 4 digits, MySQL stores zeros and later throws an error on select
                         (paramValue == null || TimeUtils.convertDateToCalendar((Date) paramValue).get(Calendar.YEAR) >= 10000)) {
-                    throw new BGMessageException("Неверный формат.");
+                    throw new BGMessageException("Неверный формат");
                 }
 
                 paramChangingProcess(con, form, parameter, id, paramValue);

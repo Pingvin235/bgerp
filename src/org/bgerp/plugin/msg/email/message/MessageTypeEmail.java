@@ -659,7 +659,7 @@ public class MessageTypeEmail extends MessageType {
         String to = form.getParam("to", "");
 
         if (Utils.isBlankString(to))
-            throw new BGMessageException(Localization.getLocalizer(Localization.getLang(), Plugin.ID), "Undefined recipient address.");
+            throw new BGMessageException(Localization.getLocalizer(Localization.getLang(), Plugin.ID), "Undefined recipient address");
 
         // checking recipient addresses
         var addresses = Addresses.parse(form.l.getLang(), to);

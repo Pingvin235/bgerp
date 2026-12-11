@@ -253,7 +253,7 @@ public abstract class BaseAction extends DispatchAction {
 
         ConfigMap perm = UserCache.getPerm(form.getUserId(), action);
         if (perm == null && !permissionNode.isAllowAll())
-            throw new BGMessageException("Action '{}' is denied.", permissionNode.getTitlePath());
+            throw new BGMessageException("Action '{}' is denied", permissionNode.getTitlePath());
 
         form.setPermission(perm);
 

@@ -34,7 +34,7 @@ public class DispatchAction extends BaseAction {
 
         Config config = setup.getConfig(Config.class);
         if (!config.getMailConfig().check())
-            throw new BGMessageException("Mail config is not configured!");
+            throw new BGMessageException("Mail config is not configured");
 
         DispatchDAO dispatchDao = new DispatchDAO(con);
 

@@ -123,7 +123,7 @@ public class ProcessChangeExpressionObject extends ExpressionContextAccessingObj
         }
 
         if (processGroup == null)
-            throw new BGMessageException("The set executors '{}' are not members of process execution groups '{}'.", ids, process.getGroupIds());
+            throw new BGMessageException("The set executors '{}' are not members of process execution groups '{}'", ids, process.getGroupIds());
 
         Set<ProcessExecutor> executors = ProcessExecutor.getProcessExecutors(process.getExecutors(), Collections.singleton(processGroup));
         executors.addAll(ProcessExecutor.toProcessExecutorSet(ids, processGroup));

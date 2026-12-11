@@ -92,10 +92,10 @@ public class ConfigAction extends BaseAction {
 
         boolean activeAllow = form.getPermission().getBoolean("activeAllow", true);
         if (!activeAllow && config.isActive())
-            throw new BGMessageException("Запрещено делать конфигурацию активной.");
+            throw new BGMessageException("Запрещено делать конфигурацию активной");
 
         if (Utils.isBlankString(config.getTitle()))
-            throw new BGMessageException("Не указано название.");
+            throw new BGMessageException("Не указано название");
 
         Preferences.processIncludes(configDAO, config.getData(), true);
 

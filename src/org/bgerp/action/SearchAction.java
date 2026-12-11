@@ -76,7 +76,7 @@ public class SearchAction extends BaseAction {
 
             long minLength = setup.getSokLong(0L, "search.customer.title.min.substring.length", "searchCustomerTitleMinSubstringLength");
             if (title.length() < minLength)
-                throw new BGMessageException("Search string must be {} or more chars!", minLength);
+                throw new BGMessageException("Search string must be {} or more chars", minLength);
 
             customerDao.searchCustomerList(result, LikePattern.SUB.get(title));
 

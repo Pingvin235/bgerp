@@ -543,7 +543,7 @@ public class AddressDAO extends CommonDAO {
         ResultSet rs = ps.executeQuery();
 
         if (rs.next() && rs.getInt(1) > 0) {
-            throw new BGMessageException("Страна используется в городах.");
+            throw new BGMessageException("Страна используется в городах");
         }
         ps.close();
 
@@ -614,7 +614,7 @@ public class AddressDAO extends CommonDAO {
         ResultSet rs = ps.executeQuery();
 
         if (rs.next() && rs.getInt(1) > 0) {
-            throw new BGMessageException("Город используется в {}.", title);
+            throw new BGMessageException("Город используется в {}", title);
         }
         ps.close();
     }
@@ -686,7 +686,7 @@ public class AddressDAO extends CommonDAO {
         ps.setInt(1, id);
         ResultSet rs = ps.executeQuery();
         if (rs.next() && rs.getInt(1) > 0) {
-            throw new BGMessageException("Сущность привязана к дому.");
+            throw new BGMessageException("Сущность привязана к дому");
         }
         ps.close();
 
@@ -755,7 +755,7 @@ public class AddressDAO extends CommonDAO {
 
         ResultSet rs = ps.executeQuery();
         if (rs.next() && rs.getInt(1) > 0) {
-            throw new BGMessageException("Дом используется в параметрах.");
+            throw new BGMessageException("Дом используется в параметрах");
         }
         ps.close();
 

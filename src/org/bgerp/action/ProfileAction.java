@@ -56,16 +56,15 @@ public class ProfileAction extends BaseAction {
         String userLogin = form.getParam("userLogin");
         String userPassword = form.getParam("userPassword", "");
 
-        if (Utils.isBlankString(userName)) {
-            throw new BGMessageException("Не указан логин.");
+        if (Utils.isBlankString(userLogin)) {
+            throw new BGMessageException("Не указан логин");
         }
-        if (userDAO.getUserByLogin(userLogin) != null) {
-            if (userDAO.getUserByLogin(userLogin).getId() != form.getUserId()) {
-                throw new BGMessageException("Пользователь с данным логином уже существует,");
-            }
+        User existing = userDAO.getUserByLogin(userLogin);
+        if (existing != null && existing.getId() != form.getUserId()) {
+            throw new BGMessageException("Пользователь с данным логином уже существует");
         }
         if (Utils.isBlankString(userName)) {
-            throw new BGMessageException("Не указано имя.");
+            throw new BGMessageException("Не указано имя");
         }
 
         new UserPswdUtil(setup).checkPassword(userPassword);
