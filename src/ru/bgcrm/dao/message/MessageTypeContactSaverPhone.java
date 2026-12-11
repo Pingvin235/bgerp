@@ -4,7 +4,6 @@ import java.sql.Connection;
 
 import org.bgerp.app.cfg.ConfigMap;
 import org.bgerp.app.cfg.bean.annotation.Bean;
-import org.bgerp.app.exception.nf.ParameterNotFoundException;
 import org.bgerp.cache.ParameterCache;
 import org.bgerp.dao.param.ParamValueDAO;
 import org.bgerp.model.msg.Message;
@@ -29,9 +28,7 @@ public class MessageTypeContactSaverPhone extends ru.bgcrm.dao.message.MessageTy
     public MessageTypeContactSaverPhone(ConfigMap config) throws Exception {
         super(config);
         int paramId = config.getInt("paramId", -1);
-        this.param = ParameterCache.getParameter(paramId);;
-        if (param == null)
-            throw new ParameterNotFoundException(paramId);
+        this.param = ParameterCache.getParameterOrThrow(paramId);
     }
 
     @Override

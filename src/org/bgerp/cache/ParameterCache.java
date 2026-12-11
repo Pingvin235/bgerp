@@ -15,6 +15,7 @@ import java.util.function.Function;
 import java.util.stream.Collectors;
 
 import org.bgerp.app.cfg.Setup;
+import org.bgerp.app.exception.nf.ParameterNotFoundException;
 import org.bgerp.dao.param.ParamDAO;
 import org.bgerp.model.base.IdTitle;
 import org.bgerp.model.base.tree.IdStringTitleTreeItem;
@@ -33,6 +34,13 @@ public class ParameterCache extends Cache<ParameterCache> {
 
     public static Parameter getParameter(int id) {
         return HOLDER.getInstance().parameterMap.get(id);
+    }
+
+    public static Parameter getParameterOrThrow(int id) throws ParameterNotFoundException {
+        var result = getParameter(id);
+        if (result == null)
+            throw new ParameterNotFoundException(id);
+        return result;
     }
 
     /**

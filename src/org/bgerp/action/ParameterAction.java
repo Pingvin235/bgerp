@@ -40,7 +40,6 @@ import org.bgerp.dao.expression.Expression;
 import org.bgerp.dao.param.ParamLogDAO;
 import org.bgerp.dao.param.ParamValueDAO;
 import org.bgerp.dao.process.ProcessLogDAO;
-import org.bgerp.app.exception.nf.ParameterNotFoundException;
 import org.bgerp.model.Pageable;
 import org.bgerp.model.base.IdTitle;
 import org.bgerp.model.file.FileData;
@@ -180,10 +179,7 @@ public class ParameterAction extends BaseAction {
         ParamValueDAO paramDAO = new ParamValueDAO(conSet.getConnection());
         AddressDAO addressDAO = new AddressDAO(conSet.getConnection());
 
-        Parameter parameter = ParameterCache.getParameter(paramId);
-        if (parameter == null) {
-            throw new ParameterNotFoundException(paramId);
-        }
+        Parameter parameter = ParameterCache.getParameterOrThrow(paramId);
 
         request.setAttribute("parameter", parameter);
 
@@ -315,9 +311,7 @@ public class ParameterAction extends BaseAction {
 
         ParamValueDAO paramValueDAO = new ParamValueDAO(con, true, userId);
 
-        Parameter parameter = ParameterCache.getParameter(paramId);
-        if (parameter == null)
-            throw new ParameterNotFoundException(paramId);
+        Parameter parameter = ParameterCache.getParameterOrThrow(paramId);
 
         // tags check
         Set<String> tags = Utils.toSet(parameter.getConfigMap().get("tags"));
@@ -333,10 +327,7 @@ public class ParameterAction extends BaseAction {
 
         Set<Integer> requireBeforeParams = Utils.toIntegerSet(parameter.getConfigMap().get(requireParamName, ""));
         for (int requireParamId : requireBeforeParams) {
-            Parameter requireParam = ParameterCache.getParameter(requireParamId);
-            if (requireParam == null) {
-                throw new ParameterNotFoundException(requireParamId);
-            }
+            Parameter requireParam = ParameterCache.getParameterOrThrow(requireParamId);
 
             if (!paramValueDAO.isParameterFilled(id, requireParam)) {
                 throw new BGMessageException("The '{}' parameter is not filled in", requireParam.getTitle());
@@ -348,10 +339,7 @@ public class ParameterAction extends BaseAction {
 
         Set<Integer> requireEmptyBeforeParams = Utils.toIntegerSet(parameter.getConfigMap().get(requireEmptyParamName, ""));
         for (int requireParamId : requireEmptyBeforeParams) {
-            Parameter requireParam = ParameterCache.getParameter(requireParamId);
-            if (requireParam == null) {
-                throw new ParameterNotFoundException(requireParamId);
-            }
+            Parameter requireParam = ParameterCache.getParameterOrThrow(requireParamId);
 
             if (paramValueDAO.isParameterFilled(id, requireParam)) {
                 throw new BGMessageException("The '{}' parameter is filled in", requireParam.getTitle());

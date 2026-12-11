@@ -118,15 +118,8 @@ public class ParamValueDAO extends CommonDAO {
         String query = null;
         ArrayList<PreparedStatement> psList = new ArrayList<>();
 
-        Parameter paramFrom = ParameterCache.getParameter(fromParamId);
-        if (paramFrom == null) {
-            throw new ParameterNotFoundException(fromParamId);
-        }
-
-        Parameter paramTo = ParameterCache.getParameter(toParamId);
-        if (paramTo == null) {
-            throw new ParameterNotFoundException(toParamId);
-        }
+        Parameter paramFrom = ParameterCache.getParameterOrThrow(fromParamId);
+        Parameter paramTo = ParameterCache.getParameterOrThrow(toParamId);
 
         if (!paramFrom.getType().equals(paramTo.getType())) {
             throw new BGException("Different copy param types.");
