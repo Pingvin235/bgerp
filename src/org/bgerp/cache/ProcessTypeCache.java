@@ -12,7 +12,7 @@ import org.bgerp.app.event.EventProcessor;
 import org.bgerp.model.base.IdTitle;
 import org.bgerp.util.Log;
 
-import javassist.NotFoundException;
+import org.bgerp.app.exception.nf.ProcessTypeNotFoundException;
 import ru.bgcrm.dao.ConfigDAO;
 import ru.bgcrm.dao.process.ProcessTypeDAO;
 import ru.bgcrm.dao.process.StatusDAO;
@@ -48,12 +48,12 @@ public class ProcessTypeCache extends Cache<ProcessTypeCache> {
      * Gets process type by ID
      * @param id ID
      * @return the process type
-     * @throws NotFoundException
+     * @throws ProcessTypeNotFoundException
      */
-    public static ProcessType getProcessTypeOrThrow(int id) throws NotFoundException {
+    public static ProcessType getProcessTypeOrThrow(int id) throws ProcessTypeNotFoundException {
         var result = getProcessType(id);
         if (result == null)
-            throw new NotFoundException("Not found process type with ID: " + id);
+            throw new ProcessTypeNotFoundException(id);
         return result;
     }
 

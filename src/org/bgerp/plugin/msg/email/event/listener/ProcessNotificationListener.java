@@ -18,7 +18,7 @@ import org.bgerp.plugin.msg.email.config.ProcessNotificationConfig;
 import org.bgerp.plugin.pln.agree.event.AgreementEvent;
 import org.bgerp.util.Log;
 
-import javassist.NotFoundException;
+import org.bgerp.app.exception.nf.ProcessTypeNotFoundException;
 import ru.bgcrm.dao.process.ProcessDAO;
 import ru.bgcrm.dao.process.ProcessLinkDAO;
 import ru.bgcrm.event.process.ProcessChangedEvent;
@@ -190,7 +190,7 @@ public class ProcessNotificationListener {
         try {
             return ProcessTypeCache.getProcessTypeOrThrow(typeId).getProperties().getConfigMap()
                     .getConfig(ProcessNotificationConfig.class);
-        } catch (NotFoundException e) {
+        } catch (ProcessTypeNotFoundException e) {
             log.error(e);
             return null;
         }

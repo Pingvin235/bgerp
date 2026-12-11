@@ -40,6 +40,7 @@ import org.bgerp.dao.expression.Expression;
 import org.bgerp.dao.param.ParamLogDAO;
 import org.bgerp.dao.param.ParamValueDAO;
 import org.bgerp.dao.process.ProcessLogDAO;
+import org.bgerp.app.exception.nf.ParameterNotFoundException;
 import org.bgerp.model.Pageable;
 import org.bgerp.model.base.IdTitle;
 import org.bgerp.model.file.FileData;
@@ -181,7 +182,7 @@ public class ParameterAction extends BaseAction {
 
         Parameter parameter = ParameterCache.getParameter(paramId);
         if (parameter == null) {
-            throw new BGMessageException("Параметр не найден.");
+            throw new ParameterNotFoundException(paramId);
         }
 
         request.setAttribute("parameter", parameter);
@@ -316,7 +317,7 @@ public class ParameterAction extends BaseAction {
 
         Parameter parameter = ParameterCache.getParameter(paramId);
         if (parameter == null)
-            throw new BGMessageException("Parameter not found");
+            throw new ParameterNotFoundException(paramId);
 
         // tags check
         Set<String> tags = Utils.toSet(parameter.getConfigMap().get("tags"));

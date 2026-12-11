@@ -9,6 +9,7 @@ import org.bgerp.plugin.bil.subscription.Config;
 import org.bgerp.plugin.bil.subscription.Plugin;
 import org.bgerp.plugin.bil.subscription.dao.SubscriptionDAO;
 
+import org.bgerp.app.exception.nf.ProcessQueueNotFoundException;
 import javassist.NotFoundException;
 import ru.bgcrm.servlet.ActionServlet.Action;
 import ru.bgcrm.struts.form.DynActionForm;
@@ -27,7 +28,7 @@ public class SubscriptionAction extends BaseAction {
         int queueId = form.getParamInt("queueId");
         var queue = ProcessQueueCache.getQueue(queueId);
         if (queue == null)
-            throw new NotFoundException("Not found process queue with ID=" + queueId);
+            throw new ProcessQueueNotFoundException(queueId);
 
         String uri = form.getRequestURI();
         var processor = queue.getProcessorByPageUrl(uri);

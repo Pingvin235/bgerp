@@ -26,7 +26,7 @@ import org.bgerp.model.base.LastMod;
 import org.bgerp.model.process.ProcessGroups;
 import org.bgerp.util.sql.LikePattern;
 
-import javassist.NotFoundException;
+import org.bgerp.app.exception.nf.ProcessQueueNotFoundException;
 import ru.bgcrm.dao.ConfigDAO;
 import ru.bgcrm.dao.process.ProcessTypeDAO;
 import ru.bgcrm.dao.process.QueueDAO;
@@ -298,7 +298,7 @@ public class ProcessAction extends BaseAction {
 
         var queue = dao.getQueue(form.getId());
         if (queue == null)
-            throw new NotFoundException("Not found queue with ID: " + form.getId());
+            throw new ProcessQueueNotFoundException(form.getId());
         queue.setProcessTypeIds(dao.getQueueProcessTypeIds(queue.getId()));
 
         queue.setId(-1);

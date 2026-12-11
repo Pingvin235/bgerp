@@ -23,6 +23,7 @@ import org.bgerp.app.cfg.Preferences;
 import org.bgerp.app.event.EventProcessor;
 import org.bgerp.app.exception.BGException;
 import org.bgerp.app.exception.BGMessageException;
+import org.bgerp.app.exception.nf.MessageNotFoundException;
 import org.bgerp.dao.customer.CustomerDAO;
 import org.bgerp.dao.message.MessageSearchDAO;
 import org.bgerp.event.ProcessFilesEvent;
@@ -39,7 +40,6 @@ import org.bgerp.util.sql.LikePattern;
 
 import com.google.common.collect.Maps;
 
-import javassist.NotFoundException;
 import ru.bgcrm.dao.message.MessageDAO;
 import ru.bgcrm.dao.message.MessageType;
 import ru.bgcrm.dao.message.MessageTypeSearch;
@@ -94,7 +94,7 @@ public class MessageAction extends BaseAction {
             message = messageDao.getMessageById(form.getId());
 
             if (message == null)
-                throw new NotFoundException("Not found message with ID: " + form.getId());
+                throw new MessageNotFoundException(form.getId());
         }
         // new message, not loaded
         else if (typeId > 0 && Utils.notBlankString(messageId)) {
@@ -103,7 +103,7 @@ public class MessageAction extends BaseAction {
             message = type.newMessageGet(conSet, messageId);
 
             if (message == null)
-                throw new NotFoundException("Not found message with System ID: " + messageId);
+                throw new MessageNotFoundException(messageId);
 
             linksSearch(form, conSet);
 
@@ -136,7 +136,7 @@ public class MessageAction extends BaseAction {
         }
 
         if (message == null)
-            throw new BGMessageException("Message not found");
+            throw new MessageNotFoundException(form.getId());
 
         form.setResponseData("id", message.getId());
 
@@ -188,7 +188,7 @@ public class MessageAction extends BaseAction {
 
         Message m = dao.getMessageById(form.getId());
         if (m == null)
-            throw new NotFoundException("Not found message with ID: " + form.getId());
+            throw new MessageNotFoundException(form.getId());
 
         if (form.getParamBoolean("value")) {
             m.setToTime(new Date());
@@ -210,7 +210,7 @@ public class MessageAction extends BaseAction {
 
         Message message = messageDao.getMessageById(form.getId());
         if (message == null)
-            throw new BGMessageException("Message not found");
+            throw new MessageNotFoundException(form.getId());
 
         Process process = processDao.getProcessOrThrow(message.getProcessId());
 

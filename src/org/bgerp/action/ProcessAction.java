@@ -23,6 +23,8 @@ import org.bgerp.app.event.EventProcessor;
 import org.bgerp.app.exception.BGException;
 import org.bgerp.app.exception.BGIllegalArgumentException;
 import org.bgerp.app.exception.BGMessageException;
+import org.bgerp.app.exception.nf.ProcessNotFoundException;
+import org.bgerp.app.exception.nf.ProcessTypeNotFoundException;
 import org.bgerp.cache.ParameterCache;
 import org.bgerp.cache.ProcessTypeCache;
 import org.bgerp.cache.UserCache;
@@ -801,12 +803,12 @@ public class ProcessAction extends BaseAction {
      * @param id process ID
      * @return the process
      * @throws SQLException - DB exception
-     * @throws BGMessageException - entity not found
+     * @throws ProcessNotFoundException entity not found
      */
-    protected Process getProcess(ProcessDAO processDao, int id) throws SQLException, BGMessageException {
+    protected Process getProcess(ProcessDAO processDao, int id) throws SQLException, ProcessNotFoundException {
         Process process = processDao.getProcess(id);
         if (process == null) {
-            throw new BGMessageException("Процесс не найден.");
+            throw new ProcessNotFoundException(id);
         }
         return process;
     }
@@ -815,12 +817,12 @@ public class ProcessAction extends BaseAction {
      * Returns the process type from the cache by its code, or throws an exception if it doesn't exist
      * @param typeId
      * @return the process type
-     * @throws BGMessageException
+     * @throws ProcessTypeNotFoundException entity not found
      */
-    public static ProcessType getProcessType(int typeId) throws BGMessageException {
+    public static ProcessType getProcessType(int typeId) throws ProcessTypeNotFoundException {
         ProcessType type = ProcessTypeCache.getProcessType(typeId);
         if (type == null) {
-            throw new BGMessageException("Не найден тип процесса: {}", typeId);
+            throw new ProcessTypeNotFoundException(typeId);
         }
         return type;
     }

@@ -11,7 +11,7 @@ import org.bgerp.dao.param.ParamValueDAO;
 import org.bgerp.model.param.Parameter;
 import org.bgerp.util.Log;
 
-import javassist.NotFoundException;
+import org.bgerp.app.exception.nf.ParameterNotFoundException;
 import ru.bgcrm.dao.process.ProcessLinkDAO;
 import ru.bgcrm.model.process.Process;
 import ru.bgcrm.model.user.User;
@@ -48,7 +48,7 @@ public class ExpressionObject extends ExpressionContextAccessingObject {
 
         Parameter processParam = ParameterCache.getParameter(processParamId);
         if (processParam == null)
-            throw new NotFoundException("Not found parameter with ID: " + processParamId);
+            throw new ParameterNotFoundException(processParamId);
 
         ConnectionSet conSet = ConnectionSet.context(context);
 

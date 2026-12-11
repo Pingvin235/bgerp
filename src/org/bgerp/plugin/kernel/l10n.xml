@@ -608,7 +608,6 @@ if position isn't re-defined in process type or parameter group.</en>
 	<p><en>Maintenance is running by {} since {}. User's logoff time is {}.</en><ru>Обслуживание проводится {} с {}. Время выхода других пользователей {}.</ru></p>
 	<p><en>Forbidden to add group {} with role {}</en><ru>Запрещено добавлять группу {} с ролью {}</ru></p>
 	<p><en>Parameter with ID {} is disallowed to edit</en><ru>Параметр с кодом {} запрещен для изменения</ru></p>
-	<p><en>Parameter not found</en><ru>Параметр не найден</ru></p>
 	<p><en>The tagged parameter is disallowed to edit</en><ru>Данный тегированный параметр запрещён для правки</ru></p>
 	<p><en>Pin</en><ru>Закрепить</ru></p>
 	<p><en>Unpin</en><ru>Открепить</ru></p>
@@ -616,7 +615,6 @@ if position isn't re-defined in process type or parameter group.</en>
 	<p><en>Update on the change?</en><ru>Обновить на изменение?</ru></p>
 	<p><en>Perform restart?</en><ru>Выполнить перезапуск?</ru></p>
 	<p><en>Perform update?</en><ru>Выполнить обновление?</ru></p>
-	<p><en>Message not found</en><ru>Сообщение не найдено</ru></p>
 	<p><en>Filter by ID, title, configuration</en><ru>Фильтр по ID, наименованию, конфигурации</ru></p>
 	<p><en>Template</en><ru>Шаблон</ru></p>
 	<p><en>Load template?</en><ru>Загрузить шаблон?</ru></p>

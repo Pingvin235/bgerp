@@ -28,7 +28,7 @@ import org.bgerp.model.process.config.IsolationConfig.IsolationProcess;
 import org.bgerp.util.TimeConvert;
 import org.bgerp.util.sql.PreparedQuery;
 
-import javassist.NotFoundException;
+import org.bgerp.app.exception.nf.ProcessNotFoundException;
 import ru.bgcrm.dao.CommonDAO;
 import ru.bgcrm.dao.message.MessageDAO;
 import ru.bgcrm.model.Page;
@@ -167,12 +167,12 @@ public class ProcessDAO extends CommonDAO {
      * @param id DB record ID
      * @return the process
      * @throws SQLException
-     * @throws NotFoundException no record found with {@code id}
+     * @throws ProcessNotFoundException no record found with {@code id}
      */
-    public Process getProcessOrThrow(int id) throws SQLException, NotFoundException {
+    public Process getProcessOrThrow(int id) throws SQLException, ProcessNotFoundException {
         var result = getProcess(id);
         if (result == null)
-            throw new NotFoundException("Process not found: " + id);
+            throw new ProcessNotFoundException(id);
         return result;
     }
 

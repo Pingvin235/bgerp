@@ -9,6 +9,7 @@ import org.bgerp.action.base.BaseAction;
 import org.bgerp.app.event.EventProcessor;
 import org.bgerp.app.exception.BGIllegalArgumentException;
 import org.bgerp.app.exception.BGMessageException;
+import org.bgerp.app.exception.nf.CustomerNotFoundException;
 import org.bgerp.dao.customer.CustomerDAO;
 import org.bgerp.dao.expression.ParamExpressionObject;
 import org.bgerp.dao.param.ParamDAO;
@@ -84,7 +85,7 @@ public class CustomerAction extends BaseAction {
 
         Customer customer = customerDAO.getCustomerById(form.getId());
         if (customer == null) {
-            throw new BGMessageException("Контрагент не найден.");
+            throw new CustomerNotFoundException(form.getId());
         }
 
         String titleBefore = Utils.maskNull(customer.getTitle());
@@ -233,7 +234,7 @@ public class CustomerAction extends BaseAction {
                         }
                     }
                 } else if (!paramCustomerValue.equals(paramMergingCustomerValue)) {
-                    throw new BGMessageException("Параметр '" + param.getTitle() + "' должны совпадать");
+                    throw new BGMessageException("Значения параметра '" + param.getTitle() + "' должны совпадать");
                 }
             } else if (paramMergingCustomerValue != null) {
                 paramValueDAO.copyParam(mergingCustomerId, customerId, paramId);

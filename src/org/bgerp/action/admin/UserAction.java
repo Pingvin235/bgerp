@@ -14,6 +14,9 @@ import org.bgerp.app.cfg.ConfigMap;
 import org.bgerp.app.event.EventProcessor;
 import org.bgerp.app.exception.BGException;
 import org.bgerp.app.exception.BGMessageException;
+import org.bgerp.app.exception.nf.PermissionSetNotFoundException;
+import org.bgerp.app.exception.nf.UserGroupNotFoundException;
+import org.bgerp.app.exception.nf.UserNotFoundException;
 import org.bgerp.cache.UserCache;
 import org.bgerp.model.Pageable;
 import org.bgerp.util.sql.LikePattern;
@@ -70,7 +73,7 @@ public class UserAction extends org.bgerp.action.base.BaseAction {
         }
 
         if (permset == null) {
-            throw new BGMessageException("Группа не найдена.");
+            throw new PermissionSetNotFoundException(id);
         }
 
         permset.setTitle(form.getParam("title", Utils::notBlankString));
@@ -147,7 +150,7 @@ public class UserAction extends org.bgerp.action.base.BaseAction {
         }
 
         if (group == null) {
-            throw new BGMessageException("Группа не найдена.");
+            throw new UserGroupNotFoundException(id);
         }
 
         group.setTitle(form.getParam("title").replace("\"", ""));
@@ -252,7 +255,7 @@ public class UserAction extends org.bgerp.action.base.BaseAction {
         if (id > 0) {
             user = userDAO.getUser(id);
             if (user == null) {
-                throw new BGMessageException("Пользователь не найден.");
+                throw new UserNotFoundException(id);
             }
         }
 
@@ -380,7 +383,7 @@ public class UserAction extends org.bgerp.action.base.BaseAction {
         }
 
         if (UserCache.getUserGroup(groupId) == null) {
-            throw new BGMessageException("Группа не найдена!");
+            throw new UserGroupNotFoundException(groupId);
         }
 
         ConfigMap perm = form.getPermission();

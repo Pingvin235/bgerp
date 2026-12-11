@@ -18,6 +18,7 @@ import org.bgerp.app.cfg.Preferences;
 import org.bgerp.app.exception.BGException;
 import org.bgerp.app.exception.BGIllegalArgumentException;
 import org.bgerp.app.exception.BGMessageException;
+import org.bgerp.app.exception.nf.ProcessQueueNotFoundException;
 import org.bgerp.cache.ProcessQueueCache;
 import org.bgerp.cache.ProcessTypeCache;
 import org.bgerp.dao.expression.Expression;
@@ -315,7 +316,7 @@ public class ProcessQueueAction extends ProcessAction {
             if (aggregateValues.size() > 0)
                 form.setResponseData("aggregateValues", aggregateValues);
         } else {
-            throw new BGMessageException("Очередь процессов с ID={} не найдена", form.getId());
+            throw new ProcessQueueNotFoundException(form.getId());
         }
 
         return html(connectionSet, form, PATH_JSP + "/queue/show.jsp");
