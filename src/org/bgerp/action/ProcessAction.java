@@ -374,8 +374,6 @@ public class ProcessAction extends BaseAction {
         ProcessType type = ProcessTypeCache.getProcessTypeOrThrow(process.getTypeId());
 
         // parameters required to be filled in when changing to this status
-        final String requireParamName = "requireFillParamIdsBeforeStatusSet." + change.getStatusId();
-
         if (Utils.isBlankString(change.getComment())) {
             Set<Integer> requireStatusChangeComment = Utils
                     .toIntegerSet(type.getProperties().getConfigMap().get("requireChangeCommentStatusIds", ""));
@@ -386,16 +384,18 @@ public class ProcessAction extends BaseAction {
 
         ParamValueDAO paramValueDao = new ParamValueDAO(con);
 
+        final String requireParamName = "requireFillParamIdsBeforeStatusSet." + change.getStatusId();
+
         Set<Integer> requireBeforeParams = Utils.toIntegerSet(type.getProperties().getConfigMap().get(requireParamName, ""));
         for (int requireParamId : requireBeforeParams) {
             Parameter requireParam = ParameterCache.getParameter(requireParamId);
             if (requireParam == null) {
                 throw new BGMessageException(
-                        "Параметр с кодом " + requireParamId + " не существует.\nУказан в " + requireParamName + " конфигурации типа процесса.");
+                        "Параметр с кодом {} не существует.\nУказан в {} конфигурации типа процесса.", requireParamId, requireParamName);
             }
 
             if (!paramValueDao.isParameterFilled(process.getId(), requireParam)) {
-                throw new BGMessageException("Параметр '" + requireParam.getTitle() + "' не заполнен.");
+                throw new BGMessageException("Параметр '{}' не заполнен.", requireParam.getTitle());
             }
 
             EventProcessor.processEvent(new ProcessChangingEvent(form, process, change, ProcessChangingEvent.MODE_STATUS_CHANGING), new SingleConnectionSet(con));
@@ -709,8 +709,8 @@ public class ProcessAction extends BaseAction {
         if (allowOnlyGroupIds.size() != 0) {
             Collection<Integer> denyGroupIds = CollectionUtils.subtract(ProcessGroup.toGroupSet(processGroups), allowOnlyGroupIds);
             if (denyGroupIds.size() > 0)
-                throw new BGMessageException("Запрещена правка исполнителей в группах:\n"
-                        + Utils.getObjectList(UserCache.getUserGroupList(), new HashSet<>(denyGroupIds)));
+                throw new BGMessageException("Запрещена правка исполнителей в группах: {}",
+                        Utils.getObjectList(UserCache.getUserGroupList(), new HashSet<>(denyGroupIds)));
         }
 
         Set<Integer> allowOnlyUsers = Utils.toIntegerSet(perm.get("allowOnlyUsers"));
@@ -721,8 +721,8 @@ public class ProcessAction extends BaseAction {
 
             Collection<Integer> denyUserIds = CollectionUtils.subtract(changingExecutorIds, allowOnlyUsers);
             if (denyUserIds.size() > 0)
-                throw new BGMessageException(
-                        "Запрещена правка исполнителей:\n" + Utils.getObjectList(UserCache.getUserList(), new HashSet<>(denyUserIds)));
+                throw new BGMessageException("Запрещена правка исполнителей: {}",
+                        Utils.getObjectList(UserCache.getUserList(), new HashSet<>(denyUserIds)));
         }
 
         Set<Integer> allowOnlyProcessTypeIds = Utils.toIntegerSet(perm.get("allowOnlyProcessTypeIds"));
@@ -740,7 +740,7 @@ public class ProcessAction extends BaseAction {
                 throw new UserGroupNotFoundException(processGroup.getGroupId());
 
             if (!process.getGroups().contains(processGroup))
-                throw new BGMessageException("Группа: " + group.getTitle() + " с ролью: " + processGroup.getRoleId() + " не участвует в процессе.");
+                throw new BGMessageException("Группа: {} с ролью: {} не участвует в процессе.", group.getTitle(), processGroup.getRoleId());
         }
 
         // current executors

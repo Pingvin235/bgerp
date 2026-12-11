@@ -12,7 +12,6 @@ import java.util.SortedMap;
 import java.util.stream.Collectors;
 
 import org.bgerp.app.exception.BGException;
-import org.bgerp.app.exception.BGMessageException;
 import org.bgerp.app.exception.BGMessageExceptionWithoutL10n;
 import org.bgerp.cache.ParameterCache;
 import org.bgerp.dao.param.ParamValueDAO;
@@ -628,7 +627,7 @@ public class ContractParamDAO extends BillingDAO {
         }
     }
 
-    public void copyObjectParamsToContract(Connection con, int objectId, int contractId) throws SQLException, BGMessageException {
+    public void copyObjectParamsToContract(Connection con, int objectId, int contractId) throws SQLException, BGMessageExceptionWithoutL10n {
         String copyParamsMapping = dbInfo.getSetup().get("copyParamMapping", "");
 
         if (Utils.isBlankString(copyParamsMapping)) {
@@ -647,10 +646,9 @@ public class ContractParamDAO extends BillingDAO {
     }
 
     public void copyObjectParamToContract(int objectId, int contractId, int fromParamId, Connection con)
-            throws SQLException, BGMessageException {
+            throws SQLException, BGMessageExceptionWithoutL10n {
         if (objectId == 0 || contractId == 0 || fromParamId == 0) {
-            throw new BGMessageException(
-                    "Ошибка входных параметров при копировании параметра в биллинг " + dbInfo.getId() + "!");
+            throw new BGMessageExceptionWithoutL10n("Ошибка входных параметров при копировании параметра в биллинг {}!", dbInfo.getId());
         }
 
         ParamValueDAO paramDAO = new ParamValueDAO(con);
@@ -687,8 +685,7 @@ public class ContractParamDAO extends BillingDAO {
 
             Parameter param = ParameterCache.getParameter(fromParamId);
             if (param == null) {
-                throw new BGMessageException(
-                        "Ошибка при копировании параметра: параметр с ID=" + fromParamId + " не существует!");
+                throw new BGMessageExceptionWithoutL10n("Ошибка при копировании параметра: параметр с ID={} не существует!", fromParamId);
             }
             String type = param.getType();
 

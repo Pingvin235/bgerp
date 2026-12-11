@@ -5,7 +5,7 @@ import java.util.ArrayList;
 import java.util.Date;
 import java.util.List;
 
-import org.bgerp.app.exception.BGMessageException;
+import org.bgerp.app.exception.BGMessageExceptionWithoutL10n;
 import org.bgerp.model.base.IdTitle;
 import org.bgerp.util.xml.XMLUtils;
 import org.w3c.dom.Document;
@@ -149,7 +149,7 @@ public class CerberCryptDAO extends BillingModuleDAO {
     }
 
     public void updateCardPacket(int contractId, int id, int cardNumebr, int packetId, String dateFrom, String dateTo)
-            throws BGMessageException {
+            throws BGMessageExceptionWithoutL10n {
         Request request = new Request();
         request.setModule(CERBERCRYPT_MODULE_ID);
         request.setAction("UpdateCardPacket");
@@ -171,7 +171,7 @@ public class CerberCryptDAO extends BillingModuleDAO {
         Document doc = transferData.postData(request, user);
         String errMsg = XMLUtils.selectText(doc, "/data[@status='error']/text()");
         if (Utils.notEmptyString(errMsg)) {
-            throw new BGMessageException(errMsg);
+            throw new BGMessageExceptionWithoutL10n(errMsg);
         }
     }
 

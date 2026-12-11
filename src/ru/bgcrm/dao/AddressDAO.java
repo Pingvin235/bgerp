@@ -614,7 +614,7 @@ public class AddressDAO extends CommonDAO {
         ResultSet rs = ps.executeQuery();
 
         if (rs.next() && rs.getInt(1) > 0) {
-            throw new BGMessageException("Город используется в " + title + ".");
+            throw new BGMessageException("Город используется в {}.", title);
         }
         ps.close();
     }

@@ -57,7 +57,7 @@ public class CerberCryptAction extends BaseAction {
         return html(conSet, form, PATH_JSP + "/card_list.jsp");
     }
 
-    public ActionForward updateCardPacket(DynActionForm form, ConnectionSet conSet) throws BGMessageException {
+    public ActionForward updateCardPacket(DynActionForm form, ConnectionSet conSet) throws BGMessageExceptionWithoutL10n {
         String billingId = form.getParam("billingId");
         int id = form.getId();
         int contractId = form.getParamInt("contractId");

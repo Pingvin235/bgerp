@@ -6,7 +6,6 @@ import java.util.Set;
 import java.util.SortedMap;
 
 import org.bgerp.app.exception.BGException;
-import org.bgerp.app.exception.BGMessageException;
 import org.bgerp.app.exception.BGMessageExceptionWithoutL10n;
 import org.bgerp.cache.ParameterCache;
 import org.bgerp.dao.customer.CustomerDAO;
@@ -131,8 +130,7 @@ public class ContractDAO extends BillingDAO {
                 } else {
                     Parameter param = ParameterCache.getParameter(Integer.parseInt(fromParamId));
                     if (param == null) {
-                        throw new BGMessageException(
-                                "Ошибка при копировании параметра: параметр с ID=" + fromParamId + " не существует!");
+                        throw new BGMessageExceptionWithoutL10n("Ошибка при копировании параметра: параметр с ID={} не существует!", fromParamId);
                     }
                     String type = param.getType();
 
@@ -213,8 +211,7 @@ public class ContractDAO extends BillingDAO {
                 }
             } catch (BGException e) {
                 log.error(e.getMessage(), e);
-                throw new BGMessageException(
-                        "Ошибка при копировании параметра в биллинг! [" + pair + "] " + e.getMessage());
+                throw new BGMessageExceptionWithoutL10n("Ошибка при копировании параметра в биллинг! [{}] {}", pair, e.getMessage());
             }
         }
     }

@@ -27,9 +27,6 @@ public class NewsAction extends BaseAction {
     public static final String UNREAD_NEWS_PERSONAL_KEY = "unreadNews";
 
     public ActionForward newsUpdate(DynActionForm form, Connection con) throws Exception {
-        int requestUserId = form.getParamInt("requestUserId", 0);
-        String kindOf = requestUserId > 0 ? "сообщение" : "новость";
-
         // 0 - regular, 1 - popup
         int type = form.getParamInt("type");
         if (type < 0) {
@@ -45,12 +42,15 @@ public class NewsAction extends BaseAction {
         news.setLifeTime(form.getParamInt("lifeTime", 30));
         news.setReadTime(form.getParamInt("readTime", 24));
 
+        int requestUserId = form.getParamInt("requestUserId", 0);
+
+        String kindOf = l.l(requestUserId > 0 ? "сообщение" : "новость");
         if (Utils.isBlankString(news.getTitle())) {
-            throw new BGMessageException("Нельзя добавить " + kindOf + " без заголовка");
+            throw new BGMessageException("Нельзя добавить {} без заголовка", kindOf);
         }
 
         if (Utils.isBlankString(news.getText())) {
-            throw new BGMessageException("Нельзя добавить " + kindOf + " без текста");
+            throw new BGMessageException("Нельзя добавить {} без текста", kindOf);
         }
 
         Set<Integer> groups = form.getParamValues("group");

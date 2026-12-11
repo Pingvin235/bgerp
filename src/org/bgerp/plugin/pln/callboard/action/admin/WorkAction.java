@@ -12,7 +12,7 @@ import java.util.Set;
 import org.apache.struts.action.ActionForward;
 import org.bgerp.app.cfg.Setup;
 import org.bgerp.app.exception.BGException;
-import org.bgerp.app.exception.BGMessageException;
+import org.bgerp.app.exception.BGMessageExceptionWithoutL10n;
 import org.bgerp.cache.ParameterCache;
 import org.bgerp.model.Pageable;
 import org.bgerp.model.base.IdTitle;
@@ -84,7 +84,7 @@ public class WorkAction extends org.bgerp.plugin.pln.callboard.action.WorkAction
             workType = new WorkTypeDAO(con).getWorkType(form.getId());
 
             if (workType == null) {
-                throw new BGMessageException("Не удалось найти в БД тип работы с ID=" + form.getId());
+                throw new BGMessageExceptionWithoutL10n("Не удалось найти в БД тип работы с ID={}", form.getId());
             }
         } else {
             workType = new WorkType();

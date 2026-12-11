@@ -12,6 +12,7 @@ import org.bgerp.app.cfg.Setup;
 import org.bgerp.app.event.EventProcessor;
 import org.bgerp.app.exception.BGException;
 import org.bgerp.app.exception.BGMessageException;
+import org.bgerp.app.exception.BGMessageExceptionWithoutL10n;
 import org.bgerp.cache.UserCache;
 import org.bgerp.dao.message.MessageSearchDAO;
 import org.bgerp.model.Pageable;
@@ -57,8 +58,7 @@ public class HelpDeskListener {
         if (pair == null) {
             for (MessageTypeHelpDesk mt : getMessageTypes()) {
                 if (paramId == mt.getStatusParamId() || paramId == mt.getCostParamId()) {
-                    throw new BGMessageException(
-                            "Данные параметры разрешено править только для процессов, связанных с HelpDesk темами.");
+                    throw new BGMessageExceptionWithoutL10n("Данные параметры разрешено править только для процессов, связанных с HelpDesk темами.");
                 }
             }
             return;
@@ -102,7 +102,7 @@ public class HelpDeskListener {
             if (pair != null) {
                 Set<Integer> executors = ProcessExecutor.getExecutorsWithRole(e.getProcessExecutors(), 0);
                 if (executors.size() > 1) {
-                    throw new BGMessageException(
+                    throw new BGMessageExceptionWithoutL10n(
                             "Для процесса связанного с HelpDesk запрещена установка более одного исполнителя с ролью 0.");
                 }
 

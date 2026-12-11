@@ -250,7 +250,7 @@ public class Preferences extends ConfigMap {
                         data.put(tokens[1], "1");
                     variable = tokens[1];
                 } else if (validate)
-                    throw new BGMessageException("Unknown operation: " + tokens[0]);
+                    throw new BGMessageException("Unknown operation: {}", tokens[0]);
             }
 
             String value = data.get(variable);
@@ -258,7 +258,7 @@ public class Preferences extends ConfigMap {
             if (value != null)
                 result.append(value);
             else {
-                if (validate) throw new BGMessageException("Variable is not found: " + variable);
+                if (validate) throw new BGMessageException("Variable is not found: {}", variable);
                 // variables not found are left "as is", this is necessary for their later substitution
                 result.append(m.group(0));
             }
