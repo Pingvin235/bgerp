@@ -325,7 +325,7 @@ public class ProcessQueueAction extends ProcessAction {
     public ActionForward processAction(DynActionForm form, ConnectionSet conSet) throws Exception {
         Queue queue = getQueueOrThrow(form.getId(), form.getUser());
 
-        Process process = getProcess(new ProcessDAO(conSet.getSlaveConnection()), form.getParamInt("processId"));
+        Process process = new ProcessDAO(conSet.getSlaveConnection()).getProcessOrThrow(form.getParamInt("processId"));
 
         var action = queue.getActionList().get(form.getParamInt("index"));
 

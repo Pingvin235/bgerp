@@ -23,8 +23,6 @@ import org.bgerp.app.event.EventProcessor;
 import org.bgerp.app.exception.BGException;
 import org.bgerp.app.exception.BGIllegalArgumentException;
 import org.bgerp.app.exception.BGMessageException;
-import org.bgerp.app.exception.nf.ProcessNotFoundException;
-import org.bgerp.app.exception.nf.ProcessTypeNotFoundException;
 import org.bgerp.cache.ParameterCache;
 import org.bgerp.cache.ProcessTypeCache;
 import org.bgerp.cache.UserCache;
@@ -301,7 +299,7 @@ public class ProcessAction extends BaseAction {
             throw new BGIllegalArgumentException();
         }
 
-        Process process = getProcess(processDao, form.getId());
+        Process process = processDao.getProcessOrThrow(form.getId());
         processDao.deleteProcess(process.getId());
 
         TemporaryObjectOpenListener.flushUserData(form.getUserId());
@@ -310,7 +308,7 @@ public class ProcessAction extends BaseAction {
     }
 
     public ActionForward processDelete(DynActionForm form, Connection con) throws Exception {
-        var process = getProcess(new ProcessDAO(con), form.getId());
+        var process = new ProcessDAO(con).getProcessOrThrow(form.getId());
         processDelete(form, con, process);
         return json(con, form);
     }
@@ -323,7 +321,7 @@ public class ProcessAction extends BaseAction {
     public ActionForward processFinishCreateTmp(DynActionForm form, Connection con) throws Exception {
         ProcessDAO processDao = new ProcessDAO(con);
 
-        Process process = getProcess(processDao, form.getId());
+        Process process = processDao.getProcessOrThrow(form.getId());
 
         processDao.processIdInvert(process);
 
@@ -335,7 +333,7 @@ public class ProcessAction extends BaseAction {
     }
 
     public ActionForward processStatusEdit(DynActionForm form, Connection con) throws Exception {
-        Process process = getProcess(new ProcessDAO(con), form.getId());
+        Process process = new ProcessDAO(con).getProcessOrThrow(form.getId());
 
         form.setResponseData("process", process);
 
@@ -344,7 +342,7 @@ public class ProcessAction extends BaseAction {
 
 
     public ActionForward processStatusUpdate(DynActionForm form, Connection con) throws Exception {
-        Process process = getProcess(new ProcessDAO(con), form.getId());
+        Process process = new ProcessDAO(con).getProcessOrThrow(form.getId());
 
         int statusId = Utils.parseInt(form.getParam("statusId"));
         if ("prev".equals(form.getParam("statusId"))) {
@@ -372,7 +370,7 @@ public class ProcessAction extends BaseAction {
     public static void processStatusUpdate(DynActionForm form, Connection con, Process process, StatusChange change) throws Exception {
         StatusChangeDAO changeDao = new StatusChangeDAO(con, form);
 
-        ProcessType type = getProcessType(process.getTypeId());
+        ProcessType type = ProcessTypeCache.getProcessTypeOrThrow(process.getTypeId());
 
         // parameters required to be filled in when changing to this status
         final String requireParamName = "requireFillParamIdsBeforeStatusSet." + change.getStatusId();
@@ -427,7 +425,7 @@ public class ProcessAction extends BaseAction {
     public ActionForward processPriorityUpdate(DynActionForm form, Connection con) throws Exception {
         ProcessDAO processDAO = new ProcessDAO(con, form);
 
-        Process process = getProcess(processDAO, form.getId());
+        Process process = processDAO.getProcessOrThrow(form.getId());
         int priority = Utils.parseInt(form.getParam("priority"));
 
         processPriorityUpdate(form, process, con, priority);
@@ -452,7 +450,7 @@ public class ProcessAction extends BaseAction {
     }
 
     public ActionForward processTypeUpdate(DynActionForm form, Connection con) throws Exception {
-        Process process = getProcess(new ProcessDAO(con, form), form.getId());
+        Process process = new ProcessDAO(con, form).getProcessOrThrow(form.getId());
         int typeId = form.getParamInt("typeId", Utils::isPositive);
         processTypeUpdate(form, process, con, typeId);
 
@@ -472,7 +470,7 @@ public class ProcessAction extends BaseAction {
     public ActionForward processDescriptionUpdate(DynActionForm form, Connection con) throws Exception {
         ProcessDAO processDAO = new ProcessDAO(con, form);
 
-        Process process = getProcess(processDAO, form.getId());
+        Process process = processDAO.getProcessOrThrow(form.getId());
         String description = form.getParam("description");
 
         processDescriptionUpdate(form, con, process, description);
@@ -491,14 +489,14 @@ public class ProcessAction extends BaseAction {
     public ActionForward processDescriptionAdd(DynActionForm form, Connection con) throws Exception {
         ProcessDAO processDAO = new ProcessDAO(con, form);
 
-        final Process process = getProcess(processDAO, form.getId());
+        final Process process = processDAO.getProcessOrThrow(form.getId());
         final String description = form.getParam("description");
 
         if (Utils.isBlankString(description)) {
             throw new BGIllegalArgumentException();
         }
 
-        ProcessType type = getProcessType(process.getTypeId());
+        ProcessType type = ProcessTypeCache.getProcessTypeOrThrow(process.getTypeId());
 
         String pattern = type.getProperties().getConfigMap().get("descriptionAddPattern", "(${description}\n)(${text})\t[(${time}) (${user})]");
         final String timePattern = type.getProperties().getConfigMap().get("descriptionAddPattern.timePattern", TimeUtils.FORMAT_TYPE_YMDHMS);
@@ -530,7 +528,7 @@ public class ProcessAction extends BaseAction {
     }
 
     public ActionForward processGroupsEdit(DynActionForm form, Connection con) throws Exception {
-        form.setResponseData("process", getProcess(new ProcessDAO(con), form.getId()));
+        form.setResponseData("process", new ProcessDAO(con).getProcessOrThrow(form.getId()));
 
         return html(con, form, PATH_JSP + "/process/editor_groups_with_roles.jsp");
     }
@@ -538,7 +536,7 @@ public class ProcessAction extends BaseAction {
     public ActionForward processGroupsUpdate(DynActionForm form, Connection con) throws Exception {
         ProcessDAO processDao = new ProcessDAO(con, form);
 
-        Process process = getProcess(processDao, form.getId());
+        Process process = processDao.getProcessOrThrow(form.getId());
         Set<ProcessGroup> allowedGroups = ProcessTypeCache.getProcessType(process.getTypeId()).getProperties().getAllowedGroups();
 
         Set<String> groupRoleSet = form.getParamValuesStr("groupRole");
@@ -609,7 +607,7 @@ public class ProcessAction extends BaseAction {
     }
 
     public ActionForward processExecutorsEdit(DynActionForm form, ConnectionSet conSet) throws Exception {
-        var process = getProcess(new ProcessDAO(conSet.getConnection()), form.getId());
+        var process = new ProcessDAO(conSet.getConnection()).getProcessOrThrow(form.getId());
 
         List<Pair<IdStringTitle, Object[]>> groupsWithRoles = new ArrayList<>();
 
@@ -660,7 +658,7 @@ public class ProcessAction extends BaseAction {
     }
 
     public ActionForward processExecutorsUpdate(DynActionForm form, Connection con) throws Exception {
-        Process process = getProcess(new ProcessDAO(con, form), form.getId());
+        Process process = new ProcessDAO(con, form).getProcessOrThrow(form.getId());
 
         // group-roles for which executors are being updated
         Set<ProcessGroup> updateGroups = ProcessGroup.parseFromStringSet(form.getParamValuesStr("group"));
@@ -673,7 +671,7 @@ public class ProcessAction extends BaseAction {
 
     public ActionForward processExecutorsSwap(DynActionForm form, Connection con) throws Exception {
         ProcessDAO dao = new ProcessDAO(con, form);
-        Process process = getProcess(dao, form.getId());
+        Process process = dao.getProcessOrThrow(form.getId());
 
         var groups = process.getGroups();
         if (groups.size() != 2)
@@ -797,36 +795,6 @@ public class ProcessAction extends BaseAction {
         }
     }
 
-    /**
-     * Gets process entity by ID
-     * @param processDao DAO
-     * @param id process ID
-     * @return the process
-     * @throws SQLException - DB exception
-     * @throws ProcessNotFoundException entity not found
-     */
-    protected Process getProcess(ProcessDAO processDao, int id) throws SQLException, ProcessNotFoundException {
-        Process process = processDao.getProcess(id);
-        if (process == null) {
-            throw new ProcessNotFoundException(id);
-        }
-        return process;
-    }
-
-    /**
-     * Returns the process type from the cache by its code, or throws an exception if it doesn't exist
-     * @param typeId
-     * @return the process type
-     * @throws ProcessTypeNotFoundException entity not found
-     */
-    public static ProcessType getProcessType(int typeId) throws ProcessTypeNotFoundException {
-        ProcessType type = ProcessTypeCache.getProcessType(typeId);
-        if (type == null) {
-            throw new ProcessTypeNotFoundException(typeId);
-        }
-        return type;
-    }
-
     public ActionForward messagePossibleProcessList(DynActionForm form, ConnectionSet conSet) throws Exception {
         restoreRequestParams(conSet.getConnection(), form, true, true, "open");
 
@@ -849,7 +817,7 @@ public class ProcessAction extends BaseAction {
 
     public ActionForward unionLog(DynActionForm form, Connection con) throws Exception {
         new ProcessLogDAO(con).searchProcessLog(form.l,
-                getProcessType(getProcess(new ProcessDAO(con), form.getId()).getTypeId()), form.getId(),
+                ProcessTypeCache.getProcessTypeOrThrow(new ProcessDAO(con).getProcessOrThrow(form.getId()).getTypeId()), form.getId(),
                 new Pageable<>(form));
 
         return html(con, form, BaseAction.PATH_JSP + "/union_log.jsp");
@@ -898,8 +866,8 @@ public class ProcessAction extends BaseAction {
         var processDao = new ProcessDAO(con);
         var messageDao = new MessageDAO(con);
 
-        var process = getProcess(processDao, form.getId());
-        var processTo = getProcess(processDao, form.getParamInt("processId"));
+        var process = processDao.getProcessOrThrow(form.getId());
+        var processTo = processDao.getProcessOrThrow(form.getParamInt("processId"));
 
         var mergeText = l.l("Merged from: {}\n", process.getId());
 

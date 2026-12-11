@@ -11,8 +11,9 @@ import java.util.Set;
 import java.util.stream.Collectors;
 
 import org.apache.commons.collections4.CollectionUtils;
-import org.bgerp.action.ProcessAction;
 import org.bgerp.app.exception.BGMessageException;
+import org.bgerp.action.ProcessAction;
+import org.bgerp.cache.ProcessTypeCache;
 import org.bgerp.cache.UserCache;
 import org.bgerp.plugin.msg.email.ExpressionObject;
 import org.bgerp.util.Log;
@@ -73,7 +74,7 @@ public class ProcessChangeExpressionObject extends ExpressionContextAccessingObj
      * @throws Exception
      */
     public void addGroups(Set<Integer> groupIds, int roleId) throws Exception {
-        ProcessType type = ProcessAction.getProcessType(process.getTypeId());
+        ProcessType type = ProcessTypeCache.getProcessTypeOrThrow(process.getTypeId());
 
         Set<ProcessGroup> processGroups = new HashSet<>(process.getGroups());
         Set<ProcessGroup> addingProcessGroups = ProcessGroup.toProcessGroupSet(groupIds, roleId);

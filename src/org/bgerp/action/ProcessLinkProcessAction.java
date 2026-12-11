@@ -13,6 +13,7 @@ import org.bgerp.app.event.EventProcessor;
 import org.bgerp.app.exception.BGIllegalArgumentException;
 import org.bgerp.app.exception.BGMessageException;
 import org.bgerp.app.exception.BGMessageExceptionWithoutL10n;
+import org.bgerp.cache.ProcessTypeCache;
 import org.bgerp.cache.ParameterCache;
 import org.bgerp.dao.param.ParamValueDAO;
 import org.bgerp.dao.process.Order;
@@ -65,8 +66,8 @@ public class ProcessLinkProcessAction extends ProcessLinkAction {
             new IfaceStateDAO(conSet.getConnection()).compareAndUpdateState(currentState, newState, form);
         }
 
-        Process process = getProcess(new ProcessDAO(conSet.getSlaveConnection()), form.getId());
-        var processType = getProcessType(process.getTypeId());
+        Process process = new ProcessDAO(conSet.getSlaveConnection()).getProcessOrThrow(form.getId());
+        var processType = ProcessTypeCache.getProcessTypeOrThrow(process.getTypeId());
 
         form.setRequestAttribute("config", processType.getProperties().getConfigMap().getConfig(ProcessLinkCategoryConfig.class));
 
@@ -80,7 +81,7 @@ public class ProcessLinkProcessAction extends ProcessLinkAction {
     }
 
     public ActionForward showCategory(DynActionForm form, ConnectionSet conSet) throws Exception {
-        var processType = getProcessType(getProcess(new ProcessDAO(conSet.getSlaveConnection()), form.getId()).getTypeId());
+        var processType = ProcessTypeCache.getProcessTypeOrThrow(new ProcessDAO(conSet.getSlaveConnection()).getProcessOrThrow(form.getId()).getTypeId());
         int categoryId = form.getParamInt("categoryId", Utils::isPositive);
         var category = processType.getProperties().getConfigMap().getConfig(ProcessLinkCategoryConfig.class).getCategories().get(categoryId);
 
@@ -99,8 +100,8 @@ public class ProcessLinkProcessAction extends ProcessLinkAction {
     }
 
     public ActionForward addCreated(DynActionForm form, ConnectionSet conSet) throws Exception {
-        Process process = getProcess(new ProcessDAO(conSet.getSlaveConnection()), form.getId());
-        ProcessType processType = getProcessType(process.getTypeId());
+        Process process = new ProcessDAO(conSet.getSlaveConnection()).getProcessOrThrow(form.getId());
+        ProcessType processType = ProcessTypeCache.getProcessTypeOrThrow(process.getTypeId());
 
         var createTypeList = processType.getProperties().getConfigMap()
             .getConfig(ProcessCreateLinkConfig.class)
@@ -123,7 +124,7 @@ public class ProcessLinkProcessAction extends ProcessLinkAction {
 
         String description = Utils.maskNull(form.getParam("description"));
 
-        Process linkedProcess = getProcess(new ProcessDAO(con), id);
+        Process linkedProcess = new ProcessDAO(con).getProcessOrThrow(id);
         linkProcessCreate(con, form, linkedProcess, typeId, objectType, createTypeId, description, form.getParamInt("groupId", -1));
 
         return json(con, form);
@@ -140,7 +141,7 @@ public class ProcessLinkProcessAction extends ProcessLinkAction {
 
         Process process = new Process();
         if (createTypeId > 0) {
-            linkedType = getProcessType(linkedProcess.getTypeId());
+            linkedType = ProcessTypeCache.getProcessTypeOrThrow(linkedProcess.getTypeId());
 
             var itemPair = linkedType.getProperties().getConfigMap()
                 .getConfig(ProcessCreateLinkConfig.class)
@@ -218,7 +219,7 @@ public class ProcessLinkProcessAction extends ProcessLinkAction {
     }
 
     public ActionForward addExisting(DynActionForm form, ConnectionSet conSet) throws Exception {
-        var processType = getProcessType(getProcess(new ProcessDAO(conSet.getSlaveConnection()), form.getId()).getTypeId());
+        var processType = ProcessTypeCache.getProcessTypeOrThrow(new ProcessDAO(conSet.getSlaveConnection()).getProcessOrThrow(form.getId()).getTypeId());
         int categoryId = form.getParamInt("categoryId", Utils::isPositive);
         var category = processType.getProperties().getConfigMap().getConfig(ProcessLinkCategoryConfig.class).getCategories().get(categoryId);
         Set<Integer> bufferProcessIds = form.getParamValues("bufferProcessId");
@@ -253,7 +254,7 @@ public class ProcessLinkProcessAction extends ProcessLinkAction {
     }
 
     public ActionForward linkProcessExisting(DynActionForm form, ConnectionSet conSet) throws Exception {
-        var processType = getProcessType(getProcess(new ProcessDAO(conSet.getSlaveConnection()), form.getId()).getTypeId());
+        var processType = ProcessTypeCache.getProcessTypeOrThrow(new ProcessDAO(conSet.getSlaveConnection()).getProcessOrThrow(form.getId()).getTypeId());
         int categoryId = form.getParamInt("categoryId", Utils::isPositive);
         var category = processType.getProperties().getConfigMap().getConfig(ProcessLinkCategoryConfig.class).getCategories().get(categoryId);
 
