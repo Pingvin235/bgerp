@@ -5,35 +5,6 @@
 	<p><en>Calculate</en><ru>Посчитать</ru></p>
 	<p><en>Cost per month</en><ru>Стоимость в месяц</ru></p>
 	<p><en>Order</en><ru>Заказать</ru></p>
-	<p><en>IP address has not defined.</en><ru>IP адрес не определён.</ru></p>
-	<p><en>The next order from your IP may be done after: {}</en><ru>Следующий заказ с этого IP можно сделать через: {}</ru></p>
-	<p><sys>subscription.mail.subject</sys><en>BGERP SUBSCRIPTION</en><ru>BGERP ПОДПИСКА</ru></p>
-	<p>
-		<sys>subscription.mail.text</sys>
-		<en>
-			Dear customer,
-
-			you requested a subscription on product BGERP including the following plugins and services:
-			%
-
-			The subscription's cost for % days is: {} EUR.
-
-			Please, respond on the email for beginning
-
-		</en>
-		<ru>
-			Уважаемый клиент,
-
-			вы запросили подписку на продукт BGERP в составе следующих плагинов и услуг:
-			{}
-
-			Cтоимость подписки за {} дней составляет: {} рублей.
-
-			Пожалуйста, ответьте на данный email для начала процесса оформления
-			подписки либо для уточнения интересующих вас деталей.
-		</ru>
-	</p>
-	<p><en>License file</en><ru>Лицензионный файл</ru></p>
 	<p><en>Subscription Payments</en><ru>Платежи за подписки</ru></p>
 	<p><en>Subscription</en><ru>Подписка</ru></p>
 	<p><en>Incoming Tax</en><ru>Входящий налог</ru></p>

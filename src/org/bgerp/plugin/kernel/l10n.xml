@@ -6,7 +6,6 @@
 	<p><en>Password</en><ru>Пароль</ru></p>
 	<p><en>Property</en><ru>Свойство</ru></p>
 	<p><en>Parameter</en><ru>Параметр</ru></p>
-	<p><en>Parameters (saved immediately)</en><ru>Параметры (сохраняются сразу)</ru></p>
 	<p><en>Interface Options</en><ru>Опции интерфейса</ru></p>
 	<p><en>Option</en><ru>Опция</ru></p>
 	<p><en>Yes</en><ru>Да</ru></p>
@@ -18,7 +17,6 @@
 	<p><en>Options configuration text</en><ru>Текст конфигурации опций</ru></p>
 	<p><en>Save options</en><ru>Сохранить опции</ru></p>
 	<p><en>Saved, for applying reboot the interface by Ctrl+F5</en><ru>Сохранено, для применения изменений перегрузите интерфейс нажатием Ctrl+F5</ru></p>
-	<p><en>My Profile</en><ru>Мой профиль</ru></p>
 	<p><en>Logout</en><ru>Выход</ru></p>
 	<p><en>My Processes</en><ru>Мои процессы</ru></p>
 	<p><en>Profile</en><ru>Профиль</ru></p>
@@ -30,12 +28,10 @@
 	<p><en>Finish</en><ru>Завершить</ru></p>
 	<p><en>Creation abort</en><ru>Прервать создание</ru></p>
 	<p><en>Abort process creation?</en><ru>Прервать создание процесса?</ru></p>
-	<p><en>New process</en><ru>Новый процесс</ru></p>
 	<p><en>undefined</en><ru>не указано</ru></p>
 	<p><en>Value</en><ru>Значение</ru></p>
 	<p><en>Name</en><ru>Имя</ru></p>
 	<p><en>Children</en><ru>Дочерние</ru></p>
-	<p><en>Parents</en><ru>Родительские к</ru></p>
 	<p><en>Related Processes</en><ru>Связанные процессы</ru></p>
 	<p><en>Parameters</en><ru>Параметры</ru></p>
 	<p><en>Status history</en><ru>История статусов</ru></p>
@@ -66,7 +62,6 @@
 	<p><en>type</en><ru>тип</ru></p>
 	<p><en>priority</en><ru>приоритет</ru></p>
 	<p><en>PREVIOUS</en><ru>ПРЕДЫДУЩИЙ</ru></p>
-	<p><en>Change status to</en><ru>Переключить статус в</ru></p>
 	<p><en>Messages</en><ru>Сообщения</ru></p>
 	<p><en>Objects in buffer</en><ru>Объектов в буфере</ru></p>
 	<p><en>BGERP will not work correctly in this browser!</en><ru>BGERP не будет корректно работать в вашем браузере!</ru></p>
@@ -137,7 +132,6 @@
 	<p><en>Pressing Enter - street search</en><ru>Нажатие Enter - поиск по улице</ru></p>
 	<p><en>Pressing Enter - search by house</en><ru>Нажатие Enter - поиск по дому</ru></p>
 	<p><en>Pressing Enter - search by apartment</en><ru>Нажатие Enter - поиск по квартире</ru></p>
-	<p><en>Colour</en><ru>Цвет</ru></p>
 	<p><en>Created by me</en><ru>Cозданные мной</ru></p>
 	<p><en>Closed by me</en><ru>Закрытые мной</ru></p>
 	<p><en>Status changed by me</en><ru>Статус изменён мной</ru></p>
@@ -193,7 +187,6 @@
 	<p><en>Script</en><ru>Скрипт</ru></p>
 	<p><en>Where is used</en><ru>Где используется</ru></p>
 	<p><en>Change log</en><ru>Лог изменений</ru></p>
-	<p><en>Created (status)</en><ru>Создан (статус)</ru></p>
 	<p><en>Executors</en><ru>Исполнители</ru></p>
 	<p><en>Role</en><ru>Роль</ru></p>
 	<p><en>Created from</en><ru>Создан с</ru></p>
@@ -216,7 +209,6 @@
 	<p><en>Comment</en><ru>Коментарий</ru></p>
 	<p><en>PARAMETERS</en><ru>ПАРАМЕТРЫ</ru></p>
 	<p><en>Postcode</en><ru>Индекс</ru></p>
-	<p><en>quater</en><ru>квартала</ru></p>
 	<p><en>area</en><ru>района</ru></p>
 	<p><en>street</en><ru>улицы</ru></p>
 	<p><en>Total</en><ru>Сумма</ru></p>
@@ -227,9 +219,6 @@
 	<p><en>Permissions</en><ru>Разрешения</ru></p>
 	<p><en>Filter by ID, title, login, comment</en><ru>Фильтр по ID, наименованию, логину, комментарию</ru></p>
 	<p><en>value is undefined</en><ru>значение не установлено</ru></p>
-	<p><en>Turn on</en><ru>Включить</ru></p>
-	<p><en>Turn off</en><ru>Выключить</ru></p>
-	<p><en>Current log</en><ru>Текущий лог</ru></p>
 	<p><en>Message type</en><ru>Тип сообщения</ru></p>
 	<p><en>all</en><ru>все</ru></p>
 	<p><en>Descending</en><ru>Обратная</ru></p>
@@ -250,7 +239,6 @@
 	<p><en>Filter is not selected</en><ru>Фильтр не выбран</ru></p>
 	<p><en>Export to Excel</en><ru>Выгрузка в Excel</ru></p>
 	<p><en>Class was executed, check logs</en><ru>Класс выполнен, проверьте логи</ru></p>
-	<p><en>Class was started in a separated thread,\nsee output in logs.</en><ru>Класс запущен в отдельном потоке,\nвывод в логах.</ru></p>
 	<p><en>Run</en><ru>Выполнить</ru></p>
 	<p><en>Wait of execution is done</en><ru>Ожидание окончания выполнения</ru></p>
 	<p><en>synch</en><ru>синхронно</ru></p>
@@ -263,7 +251,6 @@
 	<p><en>Are you sure you want to delete it?</en><ru>Вы уверены, что хотите удалить?</ru></p>
 	<p><en>Such name already exists here</en><ru>Такое имя уже существует в данной ветке</ru></p>
 	<p><en>Filter by title, configuration</en><ru>Фильтр по наименованию, конфигурации</ru></p>
-	<p><en>Update files not found.</en><ru>Не найдены файлы обновлений.</ru></p>
 	<p><en>Using queues</en><ru>Использующие очереди</ru></p>
 	<p><en>Copy properties from another type</en><ru>Копировать свойства другого типа</ru></p>
 	<p><en>Restore</en><ru>Восстановить</ru></p>
@@ -283,11 +270,6 @@
 	<p><en>File</en><ru>Файл</ru></p>
 	<p><en>Size</en><ru>Размер</ru></p>
 	<p><en>Choose a street</en><ru>Выберите улицу</ru></p>
-	<p><en>From date</en><ru>С даты</ru></p>
-	<p><en>To date</en><ru>По дату</ru></p>
-	<p><en>Filter by IP address</en><ru>Фильтр по IP адресу</ru></p>
-	<p><en>Filter by Parameters</en><ru>Фильтр по Параметрам</ru></p>
-	<p><en>Filter by action</en><ru>Фильтр по действию</ru></p>
 	<p><en>Sort</en><ru>Сортировать</ru></p>
 	<p><en>User</en><ru>Пользователю</ru></p>
 	<p><en>Action</en><ru>Действию</ru></p>
@@ -297,10 +279,8 @@
 	<p><en>Position of status in various lists</en><ru>Позиция статуса в различных перечнях</ru></p>
 	<p><en>Inherit properties from parent</en><ru>Наследовать свойства от предка</ru></p>
 	<p><en>Values</en><ru>Значения</ru></p>
-	<p><en>Adding file with same name two times is denied.</en><ru>Запрещено повторное добавление файла с одинаковым именем.</ru></p>
 	<p><en>Replace set permissions with permissions from another set</en><ru>Заменить права набора на права из другого набора</ru></p>
 	<p><en>Filter by name, comment, configuration, action parameters</en><ru>Фильтр по наименованию, комментарию, конфигурации, параметрам действий</ru></p>
-	<p><en>Reset selection</en><ru>Сбросить выделение</ru></p>
 	<p><en>Parameter change log</en><ru>Лог изменений параметров</ru></p>
 	<p><en>Processing</en><ru>Обработка</ru></p>
 	<p><en>New Process</en><ru>Новый процесс</ru></p>
@@ -318,8 +298,6 @@
 	<p><en>Do not save</en><ru>Не сохранять</ru></p>
 	<p><en>Save</en><ru>Cохранить</ru></p>
 	<p><en>Generation date</en><ru>Дата генерации</ru></p>
-	<p><en>Test title</en><ru>Тест title</ru></p>
-	<p><en>Test state</en><ru>Тест state</ru></p>
 	<p><en>More</en><ru>Больше</ru></p>
 	<p><en>Recipient</en><ru>Получатель</ru></p>
 	<p><en>For</en><ru>Для</ru></p>
@@ -336,19 +314,16 @@
 	<p><en>Add</en><ru>Добавить</ru></p>
 	<p><en>Select processes!</en><ru>Выберите процессы!</ru></p>
 	<p><en>Statuses</en><ru>Статусы</ru></p>
-	<p><en>Sessions of users</en><ru>Сессии пользователей</ru></p>
 	<p><en>Modification time</en><ru>Время изменения</ru></p>
 	<p><en>Logs</en><ru>Логи</ru></p>
 	<p><en>Application</en><ru>Приложение</ru></p>
 	<p><en>Access</en><ru>Доступ</ru></p>
 	<p><en>Copy properties from</en><ru>Копировать свойства из</ru></p>
 	<p><en>Files</en><ru>Файлы</ru></p>
-	<p><en>Download file</en><ru>Загрузить файл</ru></p>
 	<p><en>Regular</en><ru>Нормально</ru></p>
 	<p><en>Force</en><ru>Принудительно</ru></p>
 	<p><en>Restart has been done, refresh the browser site</en><ru>Выполнен перезапуск, обновите страницу браузера</ru></p>
 	<p><en>Buffer of opened objects</en><ru>Буфер открытых объектов</ru></p>
-	<p><en>Select / deselect all</en><ru>Выделить все / снять выделение</ru></p>
 	<p><en>Create and link</en><ru>Создать и привязать</ru></p>
 	<p><en>You can drag rarely used filters here</en><ru>Вы можете перетащить сюда редко используемые фильтры</ru></p>
 	<p><en>Common filters</en><ru>Общие фильтры</ru></p>
@@ -406,7 +381,6 @@
 	<p><en>Value must match one of regexps: {}</en><ru>Значение должно соответствовать одному из шаблонов: {}</ru></p>
 	<p><en>Close Others</en><ru>Закрыть другие</ru></p>
 	<p><en>Refresh</en><ru>Обновить</ru></p>
-	<p><en>Object was changed by user "{}" {}</en><ru>Объект был изменен пользователем "{}" {}</ru></p>
 	<p><en>Make a copy</en><ru>Создать копию</ru></p>
 	<p><en>Make a queue copy?</en><ru>Создать копию очереди?</ru></p>
 	<p><en>Copy</en><ru>Копия</ru></p>
@@ -423,7 +397,6 @@
 	<p><en>New config</en><ru>Новая конфигурация</ru></p>
 	<p><en>Enabled plugins</en><ru>Включенные плагины</ru></p>
 	<p><en>Signature is undefined</en><ru>Подпись не определена</ru></p>
-	<p><en>Action '{}' not found.</en><ru>Действие '{}' не найдено.</ru></p>
 	<p><en>Action '{}' is denied</en><ru>Действие '{}' запрещено</ru></p>
 	<p><en>Status date</en><ru>Дата статуса</ru></p>
 	<p><en>status</en><ru>статус</ru></p>
@@ -444,7 +417,6 @@
 	<p><en>Executors: [{}]</en><ru>Исполнители: [{}]</ru></p>
 	<p><en>Mark as read</en><ru>Отметить прочитанным</ru></p>
 	<p><en>Mark as unread</en><ru>Отметить непрочитанным</ru></p>
-	<p><en>Search string must be {} and more symbols length.</en><ru>Строка поиска должна быть {} и более симоволов длинной.</ru></p>
 	<p><en>Extend right process card area on scroll down</en><ru>Расширять правую часть карточки процесса при промотке вниз</ru></p>
 	<p><en>set</en><ru>уст.</ru></p>
 	<p><en>License Check Error</en><ru>Ошибка проверки лицензии</ru></p>
@@ -571,7 +543,6 @@ if position isn't re-defined in process type or parameter group.</en>
 	<p><en>Actions</en><ru>Действия</ru></p>
 	<p><en>DB</en><ru>БД</ru></p>
 	<p><en>DB Trace</en><ru>БД Трассировка</ru></p>
-	<p><en>The parameter's type is not supported.</en><ru>Параметры данного типа не поддержаны.</ru></p>
 	<p><en>Select processes in the table for making a report</en><ru>Выберите процессы в таблице для генерации отчёта</ru></p>
 	<p><en>Number</en><ru>Номер</ru></p>
 	<p><en>Date from</en><ru>Дата с</ru></p>
@@ -588,7 +559,6 @@ if position isn't re-defined in process type or parameter group.</en>
 	<p><en>Master Release</en><ru>Мастер релиз</ru></p>
 	<p><en>Author</en><ru>Автор</ru></p>
 	<p><en>Maintenance</en><ru>Обслуживание</ru></p>
-	<p><en>Delay in minutes before user's logoff</en><ru>Задержка в минутах до вывода пользователей</ru></p>
 	<p><en>Logged in users</en><ru>Вошедшие пользователи</ru></p>
 	<p><en>Maintenance start?</en><ru>Начать обслуживание?</ru></p>
 	<p><en>Start</en><ru>Начать</ru></p>
@@ -639,10 +609,6 @@ if position isn't re-defined in process type or parameter group.</en>
 	<p><en>Incorrect email value: {}</en><ru>Неверное значение email: {}</ru></p>
 	<p><en>The '{}' parameter is not filled in</en><ru>Параметр '{}' не заполнен</ru></p>
 	<p><en>The '{}' parameter is filled in</en><ru>Параметр '{}' заполнен</ru></p>
-	<p>
-		<en>Parameter with ID {} does not exist. Specified in the '{}' parameter configuration.</en>
-		<ru>Параметр с ID  {} не существует.\nУказан в ' {}'  конфигурации параметра.</ru>
-	</p>
 	<p><en>The maximum number of executors for group {} is {}</en><ru>Максимальное количество исполнителей для группы {} равно {}</ru></p>
 	<!--
 		TODO:
