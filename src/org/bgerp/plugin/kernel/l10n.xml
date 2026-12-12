@@ -173,6 +173,7 @@
 	<p><en>Linked</en><ru>Ссылаемую</ru></p>
 	<p><en>Link a transitive linked object</en><ru>Привязать связанный с уже привязаным объектом</ru></p>
 	<p><en>Process created</en><ru>Процесс создан</ru></p>
+	<p><en>Merged from: {}</en><ru>Объединено из: {}</ru></p>
 	<p><en>Sent</en><ru>Отправлено</ru></p>
 	<p><en>Toggle line breaks</en><ru>Вкл./выкл. разрывы строк</ru></p>
 	<p><en>Delete the message?</en><ru>Удалить сообщение?</ru></p>
@@ -248,6 +249,7 @@
 	<p><en>Compilation result</en><ru>Результат компиляции</ru></p>
 	<p><en>Class not found: {}</en><ru>Класс не найден: {}</ru></p>
 	<p><en>The class does not implement java.lang.Runnable: {}</en><ru>Класс не реализует java.lang.Runnable: {}</ru></p>
+	<p><en>Process exit code: {}</en><ru>Код завершения процесса: {}</ru></p>
 	<p><en>Are you sure you want to delete it?</en><ru>Вы уверены, что хотите удалить?</ru></p>
 	<p><en>Such name already exists here</en><ru>Такое имя уже существует в данной ветке</ru></p>
 	<p><en>Filter by title, configuration</en><ru>Фильтр по наименованию, конфигурации</ru></p>
@@ -610,6 +612,14 @@ if position isn't re-defined in process type or parameter group.</en>
 	<p><en>The '{}' parameter is not filled in</en><ru>Параметр '{}' не заполнен</ru></p>
 	<p><en>The '{}' parameter is filled in</en><ru>Параметр '{}' заполнен</ru></p>
 	<p><en>The maximum number of executors for group {} is {}</en><ru>Максимальное количество исполнителей для группы {} равно {}</ru></p>
+	<p><en>Editing of not own messages is not allowed</en><ru>Нельзя редактировать чужие сообщения</ru></p>
+	<p><en>Object was changed by user "{}" {}</en><ru>Объект был изменен пользователем "{}" {}</ru></p>
+	<p><en>Search string must be {} or more chars</en><ru>Строка поиска должна содержать не менее {} символов</ru></p>
+	<p><en>src directory is missing</en><ru>Каталог src отсутствует</ru></p>
+	<p><en>Swap operation is possible only with two groups</en><ru>Операцию перестановки можно выполнить только для двух групп</ru></p>
+	<p><en>The set executors are not members of process execution groups</en><ru>Назначенные исполнители не входят в группы исполнения процесса</ru></p>
+	<p><en>Unknown operation: {}</en><ru>Неизвестная операция: {}</ru></p>
+	<p><en>Variable is not found: {}</en><ru>Переменная не найдена: {}</ru></p>
 	<!--
 		TODO:
 		Есть незакрытый процесс: {}, привязанный к данному с типом: {}

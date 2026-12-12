@@ -3,6 +3,8 @@
 	<p><en>Add a message</en><ru>Написать сообщение</ru></p>
 	<p><en>Subject</en><ru>Тема</ru></p>
 	<p><en>Message was received, wait for response on the email</en><ru>Сообщение получено, ждите ответа на указанный email</ru></p>
+	<p><en>No message type with ID: {} found</en><ru>Не найден тип сообщения с ID: {}</ru></p>
+	<p><en>Wrong class instead of MessageTypeEmail: {}</en><ru>Вместо MessageTypeEmail указан объект класса {}</ru></p>
 	<!--
 	<p><en></en><ru></ru></p>
 	-->

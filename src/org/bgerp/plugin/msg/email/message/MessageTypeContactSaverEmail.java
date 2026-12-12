@@ -7,7 +7,7 @@ import java.util.SortedMap;
 import org.apache.commons.lang3.StringUtils;
 import org.bgerp.app.cfg.ConfigMap;
 import org.bgerp.app.cfg.bean.annotation.Bean;
-import org.bgerp.app.exception.BGMessageException;
+import org.bgerp.app.exception.BGException;
 import org.bgerp.app.l10n.Localization;
 import org.bgerp.app.l10n.Localizer;
 import org.bgerp.dao.param.ParamValueDAO;
@@ -41,7 +41,7 @@ public class MessageTypeContactSaverEmail extends MessageTypeContactSaver {
 
         this.paramId = config.getInt("paramId", -1);
         if (paramId <= 0) {
-            throw new BGMessageException("paramId not defined");
+            throw new BGException("paramId not defined");
         }
     }
 

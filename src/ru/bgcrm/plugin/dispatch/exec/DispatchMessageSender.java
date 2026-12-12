@@ -42,7 +42,7 @@ public class DispatchMessageSender extends Task {
 
             Config config = setup.getConfig(Config.class);
             if (!config.getMailConfig().check()) {
-                log.error("Mail config is not configured!");
+                log.error("Mail config is not defined");
                 return;
             }
 

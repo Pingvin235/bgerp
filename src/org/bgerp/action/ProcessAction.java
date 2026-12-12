@@ -870,7 +870,7 @@ public class ProcessAction extends BaseAction {
         var process = processDao.getProcessOrThrow(form.getId());
         var processTo = processDao.getProcessOrThrow(form.getParamInt("processId"));
 
-        var mergeText = l.l("Merged from: {}\n", process.getId());
+        var mergeText = l.l("Merged from: {}", process.getId()) + "\n";
 
         // TODO: Params as in customer!
 

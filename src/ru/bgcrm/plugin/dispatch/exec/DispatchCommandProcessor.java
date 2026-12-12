@@ -59,7 +59,7 @@ public class DispatchCommandProcessor extends Task {
 
             MailConfig mailConfig = config.getMailConfig();
             if (!mailConfig.check()) {
-                log.error("Mail config is not configured!");
+                log.error("Mail config is not defined");
                 return;
             }
 
