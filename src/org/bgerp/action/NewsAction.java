@@ -30,7 +30,7 @@ public class NewsAction extends BaseAction {
         // 0 - regular, 1 - popup
         int type = form.getParamInt("type");
         if (type < 0) {
-            throw new BGMessageException("Не выбран тип новости");
+            throw new BGMessageException("No news type selected");
         }
 
         News news = new News();
@@ -44,13 +44,13 @@ public class NewsAction extends BaseAction {
 
         int requestUserId = form.getParamInt("requestUserId", 0);
 
-        String kindOf = l.l(requestUserId > 0 ? "сообщение" : "новость");
+        String kindOf = l.l(requestUserId > 0 ? "a message" : "a news");
         if (Utils.isBlankString(news.getTitle())) {
-            throw new BGMessageException("Нельзя добавить {} без заголовка", kindOf);
+            throw new BGMessageException("Cannot add {} without a title", kindOf);
         }
 
         if (Utils.isBlankString(news.getText())) {
-            throw new BGMessageException("Нельзя добавить {} без текста", kindOf);
+            throw new BGMessageException("Cannot add {} without text", kindOf);
         }
 
         Set<Integer> groups = form.getParamValues("group");
@@ -62,13 +62,13 @@ public class NewsAction extends BaseAction {
         if (requestUserId == 0) {
             if (groups.size() > 0) {
                 if (allowedGroups.size() > 0 && !CollectionUtils.containsAny(groups, allowedGroups)) {
-                    throw new BGMessageException("У вас нет прав добавлять новости для выбранных групп");
+                    throw new BGMessageException("You are not allowed to post news to the selected groups");
                 }
 
                 new NewsDAO(con).updateNewsGroups(news, groups);
             } else {
                 if (allowedGroups.size() > 0) {
-                    throw new BGMessageException("Вы не можете добавлять новости для всех пользователей");
+                    throw new BGMessageException("You are not allowed to post news to all users");
                 }
 
                 new NewsDAO(con).updateNewsUsers(news, Utils.getObjectIdsSet(UserCache.getActiveUsers()));

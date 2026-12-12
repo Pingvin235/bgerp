@@ -41,7 +41,7 @@ public class DynamicAction extends BaseAction {
                 else
                     new Thread((Runnable) clazz.getDeclaredConstructor().newInstance()).start();
             } else {
-                throw new BGMessageException("Класс не реализует java.land.Runnable: {}", className);
+                throw new BGMessageException("Class does not implement java.lang.Runnable: {}", className);
             }
         }
 

@@ -158,7 +158,7 @@ public class ProcessAction extends BaseAction {
         type.setUseParentProperties(Utils.parseBoolean(form.getParam("useParent")));
 
         if (Utils.isBlankString(type.getTitle())) {
-            throw new BGMessageException("Пустое имя");
+            throw new BGMessageException("Title is not specified");
         }
         if (!processTypeDAO.checkType(type.getId(), type.getParentId(), type.getTitle())) {
             throw new BGMessageException("Such name already exists here");
@@ -175,7 +175,7 @@ public class ProcessAction extends BaseAction {
         ProcessTypeDAO typeDAO = new ProcessTypeDAO(con);
 
         if (!typeDAO.checkProcessTypeForDelete(id)) {
-            throw new BGMessageException("Невозможно удалить тип, пока он имеет потомков");
+            throw new BGMessageException("Cannot delete a type while it has child types");
         }
 
         typeDAO.deleteProcessType(id);
@@ -197,7 +197,7 @@ public class ProcessAction extends BaseAction {
             }
 
             if (parentId == id) {
-                throw new BGMessageException("Нельзя копировать в самого себя");
+                throw new BGMessageException("Cannot copy to itself");
             }
 
             type.setParentId(parentId);
@@ -417,7 +417,7 @@ public class ProcessAction extends BaseAction {
     private void checkAllowedQueueIds(DynActionForm form) throws BGMessageException {
         Set<Integer> queueIds = Utils.toIntegerSet(form.getPermission().get("allowedQueueIds"));
         if (CollectionUtils.isNotEmpty(queueIds) && !queueIds.contains(form.getId())) {
-            throw new BGMessageException("Работа с данной очередью запрещена");
+            throw new BGMessageException("You are not allowed to access this queue");
         }
     }
 }

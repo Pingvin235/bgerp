@@ -147,7 +147,7 @@ public class ProcessLinkProcessAction extends ProcessLinkAction {
                 .getConfig(ProcessCreateLinkConfig.class)
                 .getItem(form, con, linkedProcess,createTypeId);
             if (itemPair == null)
-                throw new BGMessageException("Не найдено правило с ID: {}", createTypeId);
+                throw new BGMessageException("No rule found with ID: {}", createTypeId);
 
             final var item = itemPair.getFirst();
 

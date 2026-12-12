@@ -81,7 +81,7 @@ public class ProcessCommandExecutor {
                         User user = UserCache.getUser(executorId);
                         if (user.getGroupIds().contains(pg.getGroupId())) {
                             if (processGroup != null && processGroup.getGroupId() != pg.getGroupId()) {
-                                throw new BGMessageException("Устанавливаемые исполнители относится к нескольким группам процесса");
+                                throw new BGMessageException("The selected executors belong to multiple process groups");
                             }
                             processGroup = pg;
                         }

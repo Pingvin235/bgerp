@@ -77,11 +77,11 @@ public class PswdUtil {
         String passwordChars = getPasswordChars();
 
         if (Utils.isEmptyString(pswd1) || pswd1.length() < passwordMin || pswd1.length() > passwordMax) {
-            throw new BGMessageException("Длина пароля должна быть от {} до {} символов", passwordMin, passwordMax);
+            throw new BGMessageException("Password length must be between {} and {} characters", passwordMin, passwordMax);
         } else if (!checkPasswordChars(pswd1, passwordChars)) {
-            throw new BGMessageException("Пароль должен состоять из следующих символов: {}", passwordChars);
+            throw new BGMessageException("Password must contain only the following characters: {}", passwordChars);
         } else if (pswd2 != null && !pswd1.equals(pswd2)) {
-            throw new BGMessageException("Пароли не совпадают");
+            throw new BGMessageException("Passwords do not match");
         }
     }
 

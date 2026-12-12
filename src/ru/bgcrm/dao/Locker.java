@@ -46,7 +46,7 @@ public class Locker {
                 if (existLock.getToTime() < System.currentTimeMillis()) {
                     freeLock(existLock);
                 } else {
-                    throw new BGMessageException("Ресурс заблокирован пользователем: {}", UserCache.getUser(existLock.getUserId()).getTitle());
+                    throw new BGMessageException("Resource is locked by user: {}", UserCache.getUser(existLock.getUserId()).getTitle());
                 }
             } else {
                 log.debug("Move lock time: {}", lock.getId());

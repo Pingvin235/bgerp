@@ -620,11 +620,54 @@ if position isn't re-defined in process type or parameter group.</en>
 	<p><en>The set executors are not members of process execution groups</en><ru>Назначенные исполнители не входят в группы исполнения процесса</ru></p>
 	<p><en>Unknown operation: {}</en><ru>Неизвестная операция: {}</ru></p>
 	<p><en>Variable is not found: {}</en><ru>Переменная не найдена: {}</ru></p>
-	<!--
-		TODO:
-		Есть незакрытый процесс: {}, привязанный к данному с типом: {}
-		Есть незакрытый процесс: {}, к которому привязан данный с типом: {}
-	-->
+	<p><en>You are not allowed to post news to all users</en><ru>Вы не можете добавлять новости для всех пользователей</ru></p>
+	<p><en>City is used in {}</en><ru>Город используется в {}</ru></p>
+	<p><en>Group is not specified</en><ru>Группа не указана</ru></p>
+	<p><en>Group {} with role {} is not part of the process</en><ru>Группа: {} с ролью: {} не участвует в процессе</ru></p>
+	<p><en>Password length must be between {} and {} characters</en><ru>Длина пароля должна быть от {} до {} символов</ru></p>
+	<p><en>Adding this group is not allowed</en><ru>Добавление этой группы запрещено</ru></p>
+	<p><en>House is used in parameters</en><ru>Дом используется в параметрах</ru></p>
+	<p><en>There is an open process {} of type '{}' linked to this one from above</en><ru>Есть незакрытый процесс {} типом '{}' привязанный к данному сверху </ru></p>
+	<p><en>There is an open process {} of type '{}' linked to this one from below</en><ru>Есть незакрытый процесс {} с типом '{}', привязанный к данному снизу</ru></p>
+	<p><en>Editing executors in groups {} is not allowed</en><ru>Запрещена правка исполнителей в группах: {}</ru></p>
+	<p><en>Editing executors for this process type is not allowed</en><ru>Запрещена правка исполнителей у данного типа процесса</ru></p>
+	<p><en>Editing executors {} is not allowed</en><ru>Запрещена правка исполнителей: {}</ru></p>
+	<p><en>Activating a configuration is not allowed for you</en><ru>Вам запрещено делать конфигурацию активной</ru></p>
+	<p><en>Not allowed for this city</en><ru>Запрещено для данного города</ru></p>
+	<p><en>Values of parameter '{}' must match</en><ru>Значения параметра '{}' должны совпадать</ru></p>
+	<p><en>Class does not implement java.lang.Runnable: {}</en><ru>Класс не реализует java.lang.Runnable: {}</ru></p>
+	<p><en>Login is already in use by an active user</en><ru>Логин занят активным пользователем</ru></p>
+	<p><en>No house selected</en><ru>Не выбран дом</ru></p>
+	<p><en>No news type selected</en><ru>Не выбран тип новости</ru></p>
+	<p><en>No rule found with ID: {}</en><ru>Не найдено правило с ID: {}</ru></p>
+	<p><en>Login is not specified</en><ru>Не указан логин</ru></p>
+	<p><en>Name is not specified</en><ru>Не указано имя</ru></p>
+	<p><en>Title is not specified</en><ru>Не указано название</ru></p>
+	<p><en>Invalid format</en><ru>Неверный формат</ru></p>
+	<p><en>Cannot delete a type while it has child types</en><ru>Невозможно удалить тип, пока он имеет потомков</ru></p>
+	<p><en>a message</en><ru>сообщение</ru></p>
+	<p><en>a news</en><ru>новость</ru></p>
+	<p><en>Cannot add {} without a title</en><ru>Нельзя добавить {} без заголовка</ru></p>
+	<p><en>Cannot add {} without text</en><ru>Нельзя добавить {} без текста</ru></p>
+	<p><en>Cannot copy to itself</en><ru>Нельзя копировать в самого себя</ru></p>
+	<p><en>Parameter '{}' is not filled in</en><ru>Параметр '{}' не заполнен</ru></p>
+	<p><en>Parameter with ID {} does not exist.&#10;Specified in the '{}' configuration key of the process type.</en><ru>Параметр с кодом {} не существует.&#10;Указан в ключе '{}' конфигурации типа процесса.</ru></p>
+	<p><en>Passwords do not match</en><ru>Пароли не совпадают</ru></p>
+	<p><en>Password must contain only the following characters: {}</en><ru>Пароль должен состоять из следующих символов: {}</ru></p>
+	<p><en>A comment is required to transition to this status</en><ru>Перевод в данный статус обязан содержать комментарий</ru></p>
+	<p><en>Transition from status {} to status {} is not possible</en><ru>Переход со статуса {} на статус {} невозможен</ru></p>
+	<p><en>A user with this login already exists</en><ru>Пользователь с данным логином уже существует</ru></p>
+	<p><en>You are not allowed to access this configuration</en><ru>Работа с данной конфигурацией запрещена</ru></p>
+	<p><en>You are not allowed to access this queue</en><ru>Работа с данной очередью запрещена</ru></p>
+	<p><en>Resource is locked by user: {}</en><ru>Ресурс заблокирован пользователем: {}</ru></p>
+	<p><en>Country is used by cities</en><ru>Страна используется в городах</ru></p>
+	<p><en>Entity is linked to a house</en><ru>Сущность привязана к дому</ru></p>
+	<p><en>You are not allowed to post news to the selected groups</en><ru>У вас нет прав добавлять новости для выбранных групп</ru></p>
+	<p><en>The process had no previous status</en><ru>У процесса не было предыдущего статуса</ru></p>
+	<p><en>Cannot delete the group because it contains users</en><ru>Удаление группы невозможно, в ней содержатся пользователи</ru></p>
+	<p><en>Removing this user group is not allowed</en><ru>Удаление этой группы пользователя запрещено</ru></p>
+	<p><en>The selected executors belong to multiple process groups</en><ru>Устанавливаемые исполнители относится к нескольким группам процесса</ru></p>
+	<p><en>A city restriction has been set</en><ru>Установлено ограничение по городам</ru></p>
 	<!--
 	<p><en></en><ru></ru></p>
 	<p><sys></sys><en></en><ru></ru></p>

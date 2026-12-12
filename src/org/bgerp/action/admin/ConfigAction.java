@@ -92,10 +92,10 @@ public class ConfigAction extends BaseAction {
 
         boolean activeAllow = form.getPermission().getBoolean("activeAllow", true);
         if (!activeAllow && config.isActive())
-            throw new BGMessageException("Запрещено делать конфигурацию активной");
+            throw new BGMessageException("Activating a configuration is not allowed for you");
 
         if (Utils.isBlankString(config.getTitle()))
-            throw new BGMessageException("Не указано название");
+            throw new BGMessageException("Title is not specified");
 
         Preferences.processIncludes(configDAO, config.getData(), true);
 
@@ -139,7 +139,7 @@ public class ConfigAction extends BaseAction {
     public void checkAllowedConfigIds(DynActionForm form) throws BGMessageException {
         Set<Integer> allowedConfigIds = Utils.toIntegerSet(form.getPermission().get("allowedConfigIds"));
         if (CollectionUtils.isNotEmpty(allowedConfigIds) && !allowedConfigIds.contains(form.getId())) {
-            throw new BGMessageException("Работа с данной конфигурацией запрещена");
+            throw new BGMessageException("You are not allowed to access this configuration");
         }
     }
 }

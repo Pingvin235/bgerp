@@ -393,13 +393,13 @@ public class DirectoryAddressAction extends BaseAction {
 
     private void checkCityRestriction(Set<Integer> allowedCityIds) throws BGMessageException {
         if (allowedCityIds.size() != 0) {
-            throw new BGMessageException("Установлено ограничение по городам");
+            throw new BGMessageException("A city restriction has been set");
         }
     }
 
     private void checkCityAllow(Set<Integer> allowedCityIds, int cityId) throws BGMessageException {
         if (allowedCityIds.size() != 0 && !allowedCityIds.contains(cityId)) {
-            throw new BGMessageException("Запрещено для данного города");
+            throw new BGMessageException("Not allowed for this city");
         }
     }
 

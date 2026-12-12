@@ -234,7 +234,7 @@ public class CustomerAction extends BaseAction {
                         }
                     }
                 } else if (!paramCustomerValue.equals(paramMergingCustomerValue)) {
-                    throw new BGMessageException("Значения параметра '{}' должны совпадать", param.getTitle());
+                    throw new BGMessageException("Values of parameter '{}' must match", param.getTitle());
                 }
             } else if (paramMergingCustomerValue != null) {
                 paramValueDAO.copyParam(mergingCustomerId, customerId, paramId);
