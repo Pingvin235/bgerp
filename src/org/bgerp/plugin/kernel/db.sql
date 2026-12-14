@@ -1,6 +1,6 @@
 CREATE TABLE IF NOT EXISTS address_area (
 	id INT NOT NULL AUTO_INCREMENT,
-	city_id INT NOT NULL DEFAULT '-1',
+	city_id INT NOT NULL,
 	title VARCHAR(150) NOT NULL,
 	last_update TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
 	PRIMARY KEY (id),
@@ -13,7 +13,7 @@ CALL drop_key_if_exists('address_area', 'street_id');
 
 CREATE TABLE IF NOT EXISTS address_city (
 	id INT NOT NULL AUTO_INCREMENT,
-	country_id INT NOT NULL DEFAULT '-1',
+	country_id INT NOT NULL,
 	title VARCHAR(150) NOT NULL,
 	last_update TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
 	PRIMARY KEY (id),
@@ -59,7 +59,7 @@ ALTER TABLE address_house MODIFY frac VARCHAR(50) NOT NULL;
 
 CREATE TABLE IF NOT EXISTS address_quarter (
 	id INT NOT NULL AUTO_INCREMENT,
-	city_id INT NOT NULL DEFAULT '-1',
+	city_id INT NOT NULL,
 	title VARCHAR(150) NOT NULL,
 	last_update TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
 	PRIMARY KEY (id)
@@ -71,7 +71,7 @@ ALTER TABLE address_quarter DROP KEY city_id;
 
 CREATE TABLE IF NOT EXISTS address_street (
 	id INT NOT NULL AUTO_INCREMENT,
-	city_id INT NOT NULL DEFAULT '-1',
+	city_id INT NOT NULL,
 	title VARCHAR(150) NOT NULL,
 	last_update TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
 	PRIMARY KEY (id),
@@ -83,16 +83,16 @@ CALL add_unique_key_if_not_exists('address_street', 'city_title', '(city_id, tit
 ALTER TABLE address_street DROP KEY city_id;
 
 CREATE TABLE IF NOT EXISTS counter (
-	id INT(10) NOT NULL AUTO_INCREMENT,
+	id INT NOT NULL AUTO_INCREMENT,
 	title VARCHAR(200) NOT NULL,
-	`value` INT(10) NOT NULL,
+	`value` INT NOT NULL,
 	PRIMARY KEY (id)
 );
 
 CREATE TABLE IF NOT EXISTS customer (
 	id INT NOT NULL AUTO_INCREMENT,
 	title VARCHAR(255) NOT NULL,
-	title_pattern_id INT NOT NULL DEFAULT '-1',
+	title_pattern_id INT NOT NULL DEFAULT -1,
 	title_pattern VARCHAR(255) NOT NULL,
 	param_group_id INT NOT NULL,
 	create_dt DATETIME NOT NULL,
@@ -122,7 +122,7 @@ CREATE TABLE IF NOT EXISTS customer_group_title (
 CREATE TABLE IF NOT EXISTS customer_link (
 	customer_id INT NOT NULL,
 	object_type VARCHAR(30) NOT NULL,
-	object_id INT NOT NULL DEFAULT '-1',
+	object_id INT NOT NULL,
 	object_title VARCHAR(100) NOT NULL,
 	config VARCHAR(100) NOT NULL,
 	PRIMARY KEY (customer_id,object_type,object_id),
@@ -208,8 +208,8 @@ CREATE TABLE IF NOT EXISTS news (
 	title VARCHAR(255) NOT NULL,
 	`text` TEXT,
 	is_popup BIT NOT NULL,
-	life_time INT NOT NULL DEFAULT '30',
-	read_time INT NOT NULL DEFAULT '24',
+	life_time INT NOT NULL DEFAULT 30,
+	read_time INT NOT NULL DEFAULT 24,
 	`groups` VARCHAR(250) NOT NULL,
 	PRIMARY KEY (id)
 );
@@ -284,7 +284,7 @@ CREATE TABLE IF NOT EXISTS param_datetime (
 CREATE TABLE IF NOT EXISTS param_email (
 	id INT NOT NULL,
 	param_id INT NOT NULL,
-	n INT NOT NULL DEFAULT '1',
+	n INT NOT NULL DEFAULT 1,
 	`value` VARCHAR(255) NOT NULL,
 	comment VARCHAR(1024) NOT NULL,
 	PRIMARY KEY (id,param_id,n),
@@ -292,7 +292,7 @@ CREATE TABLE IF NOT EXISTS param_email (
 	KEY `value` (`value`)
 );
 CALL add_column_if_not_exists('param_email', 'comment', 'VARCHAR(1024) NOT NULL AFTER value');
-CALL add_column_if_not_exists('param_email', 'n', 'INT(10) NOT NULL AFTER param_id');
+CALL add_column_if_not_exists('param_email', 'n', 'INT NOT NULL AFTER param_id');
 ALTER TABLE param_email MODIFY n INT NOT NULL DEFAULT 1 AFTER param_id;
 CALL drop_key_if_exists('param_email', 'id_param');
 CALL add_key_if_not_exists('param_email', 'PRIMARY', '(id, param_id, n)');
@@ -300,7 +300,7 @@ CALL add_key_if_not_exists('param_email', 'PRIMARY', '(id, param_id, n)');
 CREATE TABLE IF NOT EXISTS param_file (
 	id INT NOT NULL,
 	param_id INT NOT NULL,
-	n INT NOT NULL DEFAULT '1',
+	n INT NOT NULL DEFAULT 1,
 	`value` INT NOT NULL,
 	UNIQUE KEY id_param_id_n (id,param_id,n),
 	KEY param_id (param_id)
@@ -368,14 +368,14 @@ CREATE TABLE IF NOT EXISTS param_listcount_value (
 );
 
 CREATE TABLE IF NOT EXISTS param_log (
-	dt DATETIME NOT NULL,
+	dt TIMESTAMP(4) NOT NULL DEFAULT CURRENT_TIMESTAMP,
 	object_id INT NOT NULL,
 	user_id INT NOT NULL,
 	param_id INT NOT NULL,
 	`text` VARCHAR(255) NOT NULL,
 	KEY object_id (object_id)
 );
-ALTER TABLE param_log MODIFY dt TIMESTAMP(4) NOT NULL;
+ALTER TABLE param_log MODIFY dt TIMESTAMP(4) NOT NULL DEFAULT CURRENT_TIMESTAMP;
 
 CREATE TABLE IF NOT EXISTS param_money (
 	id INT NOT NULL,
@@ -536,7 +536,7 @@ CALL add_key_if_not_exists('process_group', 'group_id', '(group_id)');
 CREATE TABLE IF NOT EXISTS process_link (
 	process_id INT NOT NULL,
 	object_type VARCHAR(30) NOT NULL,
-	object_id INT NOT NULL DEFAULT '-1',
+	object_id INT NOT NULL,
 	object_title VARCHAR(100) NOT NULL,
 	config VARCHAR(100) NOT NULL,
 	PRIMARY KEY (process_id,object_type,object_id),
@@ -573,7 +573,7 @@ CREATE TABLE IF NOT EXISTS process_status (
 	dt DATETIME NOT NULL,
 	status_id INT NOT NULL,
 	user_id INT NOT NULL,
-	`last` TINYINT NOT NULL DEFAULT '1',
+	`last` TINYINT NOT NULL DEFAULT 1,
 	comment VARCHAR(4096) NOT NULL,
 	KEY process_id (process_id)
 );
