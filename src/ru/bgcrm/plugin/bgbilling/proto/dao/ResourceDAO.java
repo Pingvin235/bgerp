@@ -54,9 +54,7 @@ public class ResourceDAO extends BillingModuleDAO {
     }
 
     public Integer getFreeVlan(Set<Integer> vlanResourceCategoryIds, Date dateFrom, Date dateTo) {
-        RequestJsonRpc req = new RequestJsonRpc(RESOURCE_MODULE_ID, moduleId, "ResourceService",
-                "freeVlan");
-        Date now = new Date();
+        RequestJsonRpc req = new RequestJsonRpc(RESOURCE_MODULE_ID, moduleId, "ResourceService", "freeVlan");
         req.setParam("vlanResourceCategoryIds", vlanResourceCategoryIds);
         req.setParam("dateFrom", dateFrom);
         req.setParam("dateTo", dateTo);

@@ -5,7 +5,6 @@ public abstract class EntityAttr {
     public static final int MODE_LIKE = 1;
     public static final int MODE_REGEX = 2;
 
-    private EntitySpecAttrType type;
     private int entityId;
     private int entitySpecAttrId;
 
@@ -17,7 +16,6 @@ public abstract class EntityAttr {
     }
 
     protected EntityAttr(EntitySpecAttrType type, int entityId, int entitySpecAttrId) {
-        this.type = type;
         this.entityId = entityId;
         this.entitySpecAttrId = entitySpecAttrId;
     }

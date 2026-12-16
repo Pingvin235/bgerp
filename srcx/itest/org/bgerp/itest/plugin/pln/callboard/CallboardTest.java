@@ -59,6 +59,7 @@ public class CallboardTest {
     private int workTypeInetKtvId;
     private int workTypeInetId;
     private int workTypeLunchId;
+    @SuppressWarnings("unused")
     private int workTypeSickId;
 
     private int shiftInetKtvId;

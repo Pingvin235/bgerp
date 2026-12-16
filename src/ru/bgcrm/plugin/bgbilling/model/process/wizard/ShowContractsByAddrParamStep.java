@@ -1,7 +1,6 @@
 package ru.bgcrm.plugin.bgbilling.model.process.wizard;
 
 import java.sql.Connection;
-import java.util.List;
 import java.util.Map;
 import java.util.SortedMap;
 
@@ -62,9 +61,9 @@ public class ShowContractsByAddrParamStep extends BaseStep {
         @Override
         public boolean isFilled(DynActionForm form, Connection con) throws Exception {
             if (contracts == null) {
+                /* TODO: Rewrite by request
                 List<StepData<?>> stepDataList = data.getStepDataList();
 
-                /* TODO: Rewrite by request
                 for (int i = stepDataList.indexOf(this); i >= 0; i--) {
                     StepData<?> stepData = stepDataList.get(i);
 

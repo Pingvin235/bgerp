@@ -59,6 +59,7 @@ public class CustomerRuTest {
 
     //
     private int paramGroupOrgId;
+    @SuppressWarnings("unused")
     private int paramGroupPersonId;
 
     public static volatile Customer customerOrgIvan;

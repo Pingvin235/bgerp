@@ -5,7 +5,7 @@ import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 
-import org.apache.commons.lang3.StringUtils;
+import org.apache.commons.lang3.Strings;
 import org.bgerp.app.cfg.ConfigMap;
 import org.bgerp.app.cfg.Setup;
 import org.bgerp.app.exception.BGException;
@@ -31,7 +31,7 @@ public class DBInfoManager {
             try {
                 DBInfo dbInfo = new DBInfo(config);
 
-                if (Utils.notBlankString(dbInfo.getVersion()) && !StringUtils.startsWithAny(dbInfo.getVersion(), SUPPORTED_VERSIONS))
+                if (Utils.notBlankString(dbInfo.getVersion()) && !Strings.CS.startsWithAny(dbInfo.getVersion(), SUPPORTED_VERSIONS))
                     throw new BGException("Unsupported billing version: {}", dbInfo.getVersion());
 
                 dbInfoMap.put(dbInfo.getId(), dbInfo);
