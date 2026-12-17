@@ -19,6 +19,7 @@ import org.bgerp.dao.FileDataDAO;
 import org.bgerp.model.base.IdTitle;
 import org.bgerp.model.file.FileData;
 import org.bgerp.model.file.tmp.SessionTemporaryFiles;
+import org.bgerp.util.Log;
 
 import ru.bgcrm.servlet.ActionServlet.Action;
 import ru.bgcrm.struts.form.DynActionForm;
@@ -27,6 +28,8 @@ import ru.bgcrm.util.sql.ConnectionSet;
 
 @Action(path = "/user/file")
 public class FileAction extends BaseAction {
+    private final static Log log = Log.getLog();
+
     @Override
     public ActionForward unspecified(DynActionForm form, Connection con) throws SQLException, FileNotFoundException {
         var response = form.getHttpResponse();

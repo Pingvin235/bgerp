@@ -45,6 +45,7 @@ import org.bgerp.model.base.IdTitle;
 import org.bgerp.model.file.FileData;
 import org.bgerp.model.param.Parameter;
 import org.bgerp.model.param.ParameterValue;
+import org.bgerp.util.Log;
 
 import ru.bgcrm.dao.AddressDAO;
 import ru.bgcrm.dao.EntityLogDAO;
@@ -69,6 +70,8 @@ import ru.bgcrm.util.sql.SingleConnectionSet;
 
 @Action(path = "/user/parameter")
 public class ParameterAction extends BaseAction {
+    private final static Log log = Log.getLog();
+
     protected static final String PATH_JSP = PATH_JSP_USER + "/parameter";
 
     public ActionForward parameterLog(DynActionForm form, ConnectionSet conSet) throws Exception {

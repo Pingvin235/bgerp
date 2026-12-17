@@ -6,6 +6,7 @@ import org.apache.struts.action.ActionForward;
 import org.bgerp.action.base.BaseAction;
 import org.bgerp.custom.Custom;
 import org.bgerp.plugin.git.Plugin;
+import org.bgerp.util.Log;
 import org.bgerp.util.RuntimeRunner;
 
 import ru.bgcrm.servlet.ActionServlet.Action;
@@ -15,6 +16,8 @@ import ru.bgcrm.util.sql.ConnectionSet;
 
 @Action(path = "/admin/plugin/git/custom")
 public class CustomAction extends BaseAction {
+    private final static Log log = Log.getLog();
+
     private static final String PATH_JSP = Plugin.PATH_JSP_USER;
 
     public ActionForward unspecified(DynActionForm form, ConnectionSet conSet) throws Exception {

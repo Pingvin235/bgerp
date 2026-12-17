@@ -6,6 +6,7 @@ import org.bgerp.app.cfg.bean.Bean;
 import org.bgerp.app.event.iface.Event;
 import org.bgerp.app.event.iface.EventListener;
 import org.bgerp.app.exception.BGMessageException;
+import org.bgerp.util.Log;
 
 import ru.bgcrm.event.RunClassRequestEvent;
 import ru.bgcrm.servlet.ActionServlet.Action;
@@ -14,6 +15,8 @@ import ru.bgcrm.util.sql.ConnectionSet;
 
 @Action(path = "/admin/dynamic")
 public class DynamicAction extends BaseAction {
+    private final static Log log = Log.getLog();
+
     public ActionForward runDynamicClass(DynActionForm form, ConnectionSet conSet) throws Exception {
         log.warnd("Used deprecated 'runDynamicClass' action call, use 'runClass' instead.");
 

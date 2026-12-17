@@ -15,6 +15,7 @@ import org.bgerp.model.msg.config.MessageTypeConfig;
 import org.bgerp.plugin.msg.email.config.RecipientsConfig;
 import org.bgerp.plugin.msg.email.dao.EmailDAO;
 import org.bgerp.plugin.msg.email.message.MessageTypeEmail;
+import org.bgerp.util.Log;
 
 import ru.bgcrm.dao.process.ProcessDAO;
 import ru.bgcrm.dao.process.ProcessLinkDAO;
@@ -27,6 +28,8 @@ import ru.bgcrm.util.sql.ConnectionSet;
 
 @Action(path = "/user/plugin/email/email")
 public class EMailAction extends BaseAction {
+    private final static Log log = Log.getLog();
+
     public ActionForward recipients(DynActionForm form, ConnectionSet conSet) throws Exception {
         int processId = form.getParamInt("processId", Utils::isPositive);
 

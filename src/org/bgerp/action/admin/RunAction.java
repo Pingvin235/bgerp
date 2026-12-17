@@ -14,6 +14,7 @@ import org.bgerp.app.exec.Runnable;
 import org.bgerp.app.exec.scheduler.Scheduler;
 import org.bgerp.app.exec.scheduler.TasksConfig;
 import org.bgerp.model.base.IdStringTitle;
+import org.bgerp.util.Log;
 
 import ru.bgcrm.event.RunClassRequestEvent;
 import ru.bgcrm.plugin.PluginManager;
@@ -24,6 +25,8 @@ import ru.bgcrm.util.sql.ConnectionSet;
 
 @Action(path = "/admin/run")
 public class RunAction extends BaseAction {
+    private final static Log log = Log.getLog();
+
     private static final String PATH_JSP = PATH_JSP_ADMIN + "/run";
 
     /** List of runnable classes, ID and titles are class names. Those classes extend {@link Runnable} and placed in application {@link PluginManager#ERP_PACKAGES}. */

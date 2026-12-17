@@ -62,6 +62,8 @@ import ru.bgcrm.util.sql.ConnectionSet;
 import ru.bgcrm.util.sql.SingleConnectionSet;
 
 public abstract class BaseAction extends DispatchAction {
+    private final static Log log = Log.getLog();
+
     public static final ObjectMapper MAPPER = new ObjectMapper();
 
     static {
@@ -78,8 +80,6 @@ public abstract class BaseAction extends DispatchAction {
     public static final String PATH_JSP_USER = PATH_JSP + "/user";
     public static final String PATH_JSP_USERMOB = PATH_JSP + "/usermob";
     public static final String PATH_JSP_OPEN = PATH_JSP + "/open";
-
-    protected final Log log = Log.getLog(this.getClass());
 
     protected final Setup setup = Setup.getSetup();
 

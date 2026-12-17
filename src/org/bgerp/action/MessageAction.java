@@ -36,6 +36,7 @@ import org.bgerp.model.process.ProcessCreateType;
 import org.bgerp.model.process.link.ProcessLink;
 import org.bgerp.model.process.link.ProcessLinkProcess;
 import org.bgerp.util.Dynamic;
+import org.bgerp.util.Log;
 import org.bgerp.util.sql.LikePattern;
 
 import com.google.common.collect.Maps;
@@ -61,6 +62,8 @@ import ru.bgcrm.util.sql.SingleConnectionSet;
 
 @Action(path = "/user/message")
 public class MessageAction extends BaseAction {
+    private final static Log log = Log.getLog();
+
     private static final String PATH_JSP = PATH_JSP_USER + "/message";
     /**
      * Maximum messages deleted at once

@@ -57,6 +57,7 @@ import org.bgerp.plugin.pln.callboard.model.work.CellRange;
 import org.bgerp.plugin.pln.callboard.model.work.FreeSlotRange;
 import org.bgerp.plugin.pln.callboard.model.work.ShiftData;
 import org.bgerp.plugin.pln.callboard.model.work.SlotRange;
+import org.bgerp.util.Log;
 
 import ru.bgcrm.dao.process.ProcessDAO;
 import ru.bgcrm.dao.user.UserDAO;
@@ -80,6 +81,8 @@ import ru.bgcrm.util.sql.SingleConnectionSet;
 
 @Action(path = "/user/plugin/callboard/work")
 public class WorkAction extends BaseAction {
+    private final static Log log = Log.getLog();
+
     private static final String PATH_JSP = Plugin.PATH_JSP_USER;
 
     private static final Object SET_TIME_MUTEX = new Object();
