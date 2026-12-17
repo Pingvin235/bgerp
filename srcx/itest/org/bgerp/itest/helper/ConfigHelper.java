@@ -42,7 +42,7 @@ public class ConfigHelper {
         config.setData(content);
         config.getLastMod().setTime(new Date());
 
-        dao.updateGlobalConfig(config);
+        dao.update(config);
 
         Assert.assertTrue(config.getId() > 0);
 
@@ -57,12 +57,12 @@ public class ConfigHelper {
         var con = DbTest.conRoot;
         var dao = new ConfigDAO(con);
 
-        var config = dao.getGlobalConfig(configId);
+        var config = dao.get(configId);
         Assert.assertNotNull(config);
 
         config.setData(config.getData() + content);
 
-        dao.updateGlobalConfig(config);
+        dao.update(config);
     }
 
     public static String generateConstants(Object... pairs) {

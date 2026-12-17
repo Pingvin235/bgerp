@@ -138,9 +138,9 @@ public class Setup extends Preferences {
     private void loadConfigMap(Map<String, String> data, Connection con) throws Exception {
         ConfigDAO configDAO = new ConfigDAO(con);
 
-        ru.bgcrm.model.Config config = configDAO.getActiveGlobalConfig();
+        ru.bgcrm.model.Config config = configDAO.getActive();
         if (config == null) {
-            log.error("Active config not found!");
+            log.info("Active config not found");
             return;
         }
 
@@ -165,14 +165,14 @@ public class Setup extends Preferences {
             log.warn("Used old-style included config {} in config {}", includedId, config.getId());
 
             if (!includes.containsKey(includedId)) {
-                var included = configDAO.getGlobalConfig(includedId);
+                var included = configDAO.get(includedId);
                 if (included == null) {
                     log.warn("Not found included config {} in config {}", includedId, config.getId());
                     continue;
                 }
 
                 included.setParentId(config.getId());
-                configDAO.updateGlobalConfig(included);
+                configDAO.update(included);
                 con.commit();
 
                 includes.put(included.getId(), new Pair<>(included.source(), included.getData()));

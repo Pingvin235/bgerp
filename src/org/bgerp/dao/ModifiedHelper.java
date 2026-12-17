@@ -7,6 +7,7 @@ import java.sql.SQLException;
 import org.bgerp.model.base.LastMod;
 import org.bgerp.model.base.iface.Modified;
 import org.bgerp.util.TimeConvert;
+import org.bgerp.util.sql.PreparedQuery;
 
 /**
  * Last modification helper
@@ -20,6 +21,12 @@ public class ModifiedHelper {
         LastMod lm = modified.getLastMod();
         ps.setInt(pos1, lm.getUserId());
         ps.setTimestamp(pos2, TimeConvert.toTimestamp(lm.getTime()));
+    }
+
+    public static final void setLastModFields(PreparedQuery pq, Modified modified) throws SQLException {
+        LastMod lm = modified.getLastMod();
+        pq.addInt(lm.getUserId());
+        pq.addTimestamp(TimeConvert.toTimestamp(lm.getTime()));
     }
 
     public static LastMod getLastMod(ResultSet rs) throws SQLException {

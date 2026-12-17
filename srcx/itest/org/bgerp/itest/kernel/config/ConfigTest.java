@@ -30,12 +30,12 @@ public class ConfigTest {
             "generation.time=" + TimeUtils.format(new Date(), TimeUtils.FORMAT_TYPE_YMDHMS) + "\n" +
             ResourceHelper.getResource(this, "config.main.txt"));
 
-        dao.updateGlobalConfig(config);
+        dao.update(config);
 
         configMainId = config.getId();
         Assert.assertTrue(configMainId > 0);
 
-        dao.setActiveGlobalConfig(configMainId);
+        dao.setActive(configMainId);
 
         // other plugins are initialized inside their tests
         PluginHelper.initPlugin(org.bgerp.plugin.kernel.Plugin.INSTANCE);

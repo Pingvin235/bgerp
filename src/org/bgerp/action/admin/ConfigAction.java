@@ -38,7 +38,7 @@ public class ConfigAction extends BaseAction {
         result.getPage().setPageIndex(Page.PAGE_INDEX_NO_PAGING);
         List<Config> resultList = result.getList();
 
-        new ConfigDAO(conSet.getConnection()).searchGlobalConfigList(result, allowedConfigIds, filter);
+        new ConfigDAO(conSet.getConnection()).search(result, allowedConfigIds, filter);
         Map<Integer, Config> configMap = resultList.stream().collect(Collectors.toMap(Config::getId, c -> c));
 
         for (Config config : new ArrayList<>(resultList)) {
@@ -57,7 +57,7 @@ public class ConfigAction extends BaseAction {
     }
 
     public ActionForward delete(DynActionForm form, ConnectionSet conSet) throws Exception {
-        new ConfigDAO(conSet.getConnection()).deleteGlobalConfig(form.getId());
+        new ConfigDAO(conSet.getConnection()).delete(form.getId());
 
         return json(conSet, form);
     }
@@ -65,7 +65,7 @@ public class ConfigAction extends BaseAction {
     public ActionForward get(DynActionForm form, ConnectionSet conSet) throws Exception {
         checkAllowedConfigIds(form);
 
-        Config config = new ConfigDAO(conSet.getConnection()).getGlobalConfig(form.getId());
+        Config config = new ConfigDAO(conSet.getConnection()).get(form.getId());
         if (config != null)
             form.setResponseData("config", config);
 
@@ -79,7 +79,7 @@ public class ConfigAction extends BaseAction {
 
         int id = form.getId();
 
-        Config config = id > 0 ? configDAO.getGlobalConfig(form.getId()) : new Config();
+        Config config = id > 0 ? configDAO.get(form.getId()) : new Config();
 
         if (config == null)
             throw new NotFoundException("Not found configuration with ID: " + id);
@@ -99,10 +99,10 @@ public class ConfigAction extends BaseAction {
 
         checkModified(config, form);
 
-        configDAO.updateGlobalConfig(config);
+        configDAO.update(config);
 
         if (config.isActive())
-            configDAO.setActiveGlobalConfig(config.getId());
+            configDAO.setActive(config.getId());
 
         EventProcessor.processEvent(new SetupChangedEvent(form), conSet);
 
@@ -127,7 +127,7 @@ public class ConfigAction extends BaseAction {
 
         checkModified(config, form);
 
-        new ConfigDAO(conSet.getConnection()).updateGlobalConfig(config);
+        new ConfigDAO(conSet.getConnection()).update(config);
 
         EventProcessor.processEvent(new SetupChangedEvent(form), conSet);
 

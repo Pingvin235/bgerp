@@ -64,7 +64,7 @@ public class Preferences extends ConfigMap {
 
             boolean load = Utils.parseBoolean(me.getValue());
             if (load && configId > 0) {
-                Config include = configDao.getGlobalConfig(configId);
+                Config include = configDao.get(configId);
                 if (include == null) {
                     String message = "Not found included config: {}";
                     if (validate) throw new BGMessageException(message, configId);

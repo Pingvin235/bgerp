@@ -108,7 +108,7 @@ public class PreferencesTest {
 
         ConfigDAO configDao = new ConfigDAO(null) {
             @Override
-            public Config getGlobalConfig(int id) throws SQLException {
+            public Config get(int id) throws SQLException {
                 if (id != 1)
                     return null;
 
