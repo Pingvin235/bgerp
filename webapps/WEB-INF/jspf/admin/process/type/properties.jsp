@@ -18,8 +18,10 @@
 	<input type="hidden" name="returnUrl" value="${form.returnUrl}"/>
 	<html:hidden property="id"/>
 
-	<c:set var="modified" value="${frd.properties}"/>
-	<%@ include file="/WEB-INF/jspf/last_modify_hiddens.jsp"%>
+	<u:sc>
+		<c:set var="modified" value="${frd.properties}"/>
+		<%@ include file="/WEB-INF/jspf/last_mod_hiddens.jsp"%>
+	</u:sc>
 
 	<ul>
 		<li><a href="#${formUiid}-1">${l.l('Properties')}</a></li><%--

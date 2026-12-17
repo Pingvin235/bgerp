@@ -13,11 +13,10 @@
 	<html:hidden property="method" value="update"/>
 
 	<c:set var="config" value="${frd.config}"/>
-	<c:set var="lastModifyUiid" value="${u:uiid()}"/>
-	<div id="${lastModifyUiid}">
+	<u:sc>
 		<c:set var="modified" value="${config}"/>
-		<%@ include file="/WEB-INF/jspf/last_modify_hiddens.jsp"%>
-	</div>
+		<%@ include file="/WEB-INF/jspf/last_mod_hiddens.jsp"%>
+	</u:sc>
 
 	<div class="in-inline-block in-va-top">
 		<div style="width: 30%;">

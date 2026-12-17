@@ -7,11 +7,10 @@
 <html:form action="/admin/process" styleId="${formUiid}" styleClass="center1020">
 	<input type="hidden" name="method" value="queueUpdate"/>
 
-	<c:set var="lastModifyUiid" value="${u:uiid()}"/>
-	<div id="${lastModifyUiid}">
+	<u:sc>
 		<c:set var="modified" value="${queue}"/>
-		<%@ include file="/WEB-INF/jspf/last_modify_hiddens.jsp"%>
-	</div>
+		<%@ include file="/WEB-INF/jspf/last_mod_hiddens.jsp"%>
+	</u:sc>
 
 	<div class="in-inline-block" style="height: 700px;">
 		<div style="width: 50%; height: 100%;">
