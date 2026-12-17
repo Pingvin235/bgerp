@@ -14,6 +14,7 @@ import org.junit.Test;
 
 import ru.bgcrm.dao.ConfigDAO;
 import ru.bgcrm.model.Config;
+import ru.bgcrm.model.Pair;
 import ru.bgcrm.util.Utils;
 
 public class PreferencesTest {
@@ -67,11 +68,11 @@ public class PreferencesTest {
 
     @Test
     public void testIncludes() throws Exception {
-        String includeFirst = "CONST=1\n"
-            + "key+=,{@CONST}";
-        String includeSecond = "key+=,2";
+        Pair<String, String>
+            includeFirst = new Pair<>("", "CONST=1\n" + "key+=,{@CONST}"),
+            includeSecond = new Pair<>("", "key+=,2");
 
-        var config = new Preferences("key+=,3", List.of(includeFirst, includeSecond), false);
+        var config = new Preferences("","key+=,3",  List.of(includeFirst, includeSecond), false);
         Assert.assertEquals(Set.of(1, 2, 3), Utils.toIntegerSet(config.get("key")));
     }
 
@@ -118,7 +119,7 @@ public class PreferencesTest {
             }
         };
 
-        ConfigMap config = Preferences.processIncludes(configDao, data, true);
+        ConfigMap config = Preferences.processIncludes(configDao, "", data, true);
 
         Assert.assertEquals("val1", config.get("key1"));
         Assert.assertEquals("val1", config.get("key2"));
@@ -131,7 +132,7 @@ public class PreferencesTest {
         data =  "include.2=1\n";
         boolean exception = false;
         try {
-            Preferences.processIncludes(configDao, data, true);
+            Preferences.processIncludes(configDao, "", data, true);
         } catch (BGMessageException e) {
             exception = true;
         }
@@ -141,7 +142,7 @@ public class PreferencesTest {
                 + "key3= {@keyX}\n";
         exception = false;
         try {
-            Preferences.processIncludes(configDao, data, true);
+            Preferences.processIncludes(configDao, "", data, true);
         } catch (BGMessageException e) {
             exception = true;
         }

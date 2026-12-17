@@ -16,7 +16,7 @@ public class TypePropertiesTest {
         var data = transactionPropertiesCreate().serializeToData();
         Assert.assertTrue(data.contains("transaction.1-2.enable=1"));
         Assert.assertTrue(data.contains("transaction.3-2.enable=0"));
-        var props = new TypeProperties(data, null, null);
+        var props = new TypeProperties(0, data, null, null);
         transactionPropertiesCheck(props);
     }
 

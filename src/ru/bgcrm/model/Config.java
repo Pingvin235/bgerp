@@ -77,10 +77,17 @@ public class Config extends IdTitle implements Modified {
         return includes;
     }
 
+    @Override
+    public String source() {
+        return "c" + id;
+    }
+
+    @Override
     public LastMod getLastMod() {
         return lastMod;
     }
 
+    @Override
     public void setLastMod(LastMod value) {
         this.lastMod = value;
     }
@@ -91,7 +98,7 @@ public class Config extends IdTitle implements Modified {
      */
     @Dynamic
     public String getEnabledPluginsTitles() {
-        var config = new Preferences(data);
+        var config = new Preferences(source(), data);
         return
             PluginManager.getInstance().getFullSortedPluginList().stream()
             .filter(p -> !p.isSystem() && p.isEnabled(config, "0"))

@@ -378,7 +378,7 @@ public class ProcessAction extends BaseAction {
 
             checkModified(properties, form);
 
-            Preferences.processIncludes(configDao, properties.getConfig(), true);
+            Preferences.processIncludes(configDao, properties.source(), properties.getConfig(), true);
 
             checkAllowedQueueIds(form);
 

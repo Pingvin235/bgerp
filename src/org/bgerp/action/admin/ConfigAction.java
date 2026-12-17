@@ -79,9 +79,7 @@ public class ConfigAction extends BaseAction {
 
         int id = form.getId();
 
-        Config config = new Config();
-        if (id > 0)
-            config = configDAO.getGlobalConfig(form.getId());
+        Config config = id > 0 ? configDAO.getGlobalConfig(form.getId()) : new Config();
 
         if (config == null)
             throw new NotFoundException("Not found configuration with ID: " + id);
@@ -97,7 +95,7 @@ public class ConfigAction extends BaseAction {
         if (Utils.isBlankString(config.getTitle()))
             throw new BGMessageException("Title is not specified");
 
-        Preferences.processIncludes(configDAO, config.getData(), true);
+        Preferences.processIncludes(configDAO, config.source(), config.getData(), true);
 
         checkModified(config, form);
 

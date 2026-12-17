@@ -132,7 +132,8 @@ public class ProcessTypeCache extends Cache<ProcessTypeCache> {
 
             for (ProcessType type : result.typeList) {
                 if (!type.isUseParentProperties())
-                    type.getProperties().setConfigMap(Preferences.processIncludes(configDao, type.getProperties().getConfig(), false));
+                    type.getProperties().setConfigMap(
+                            Preferences.processIncludes(configDao, type.getProperties().source(), type.getProperties().getConfig(), false));
                 result.typeMap.put(type.getId(), type);
             }
 

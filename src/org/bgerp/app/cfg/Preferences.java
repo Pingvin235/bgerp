@@ -20,6 +20,7 @@ import org.bgerp.util.Log;
 import ru.bgcrm.dao.ConfigDAO;
 import ru.bgcrm.model.Config;
 import ru.bgcrm.util.Utils;
+import ru.bgcrm.model.Pair;
 
 /**
  * {@link ConcurrentHashMap} based implementation of {@link ConfigMap}
@@ -33,41 +34,44 @@ public class Preferences extends ConfigMap {
 
     /**
      * Inserts includes placed with <pre>include.ID=1</pre> expressions
-     * @param configDao DAO for getting includes
-     * @param config key-value lines of main configuration
+     * @param configDao configuration retriever
+     * @param source the source
+     * @param config the configuration
      * @param validate check existence of includes configurations, variables
+     * @return new configuration with included parts
      * @throws BGMessageException
      * @throws SQLException
      */
-    public static ConfigMap processIncludes(ConfigDAO configDao, String config, boolean validate) throws BGMessageException, SQLException {
-        Iterable<String> includes = getIncludes(configDao, new Preferences(config), validate);
-        return new Preferences(config, includes, validate);
+    public static ConfigMap processIncludes(ConfigDAO configDao, String source, String config, boolean validate) throws BGMessageException, SQLException {
+        Iterable<Pair<String, String>> includes = getIncludes(configDao, new Preferences(source, config), validate);
+        return new Preferences(source, config, includes, validate);
     }
 
     /**
      * Selects includes from global configuration like: {@code include.<ID>=1}
      * @param configDao configuration retriever
-     * @param data configuration raw data, containing includes
-     * @param validate whether to throw an exception when the configuration is not found
-     * @throws BGMessageException validation failed
+     * @param config the configuration, containing includes
+     * @param validate whether to throw an exception when an included configuration is not found
+     * @return pairs of source with config
+     * @throws BGMessageException validation exception
      * @throws SQLException
      */
-    private static Iterable<String> getIncludes(ConfigDAO configDao, ConfigMap data, boolean validate) throws BGMessageException, SQLException {
-        List<String> result = new ArrayList<>();
+    private static Iterable<Pair<String, String>> getIncludes(ConfigDAO configDao, ConfigMap config, boolean validate) throws BGMessageException, SQLException {
+        List<Pair<String, String>> result = new ArrayList<>();
 
-        for (Map.Entry<String, String> me : data.sub(Config.INCLUDE_PREFIX).entrySet()) {
+        for (Map.Entry<String, String> me : config.sub(Config.INCLUDE_PREFIX).entrySet()) {
             int configId = Utils.parseInt(me.getKey());
 
             boolean load = Utils.parseBoolean(me.getValue());
             if (load && configId > 0) {
-                Config config = configDao.getGlobalConfig(configId);
-                if (config == null) {
+                Config include = configDao.getGlobalConfig(configId);
+                if (include == null) {
                     String message = "Not found included config: {}";
                     if (validate) throw new BGMessageException(message, configId);
                     log.error(message, configId);
                     continue;
                 }
-                result.add(config.getData());
+                result.add(new Pair<>(include.source(), include.getData()));
             }
         }
 
@@ -77,21 +81,25 @@ public class Preferences extends ConfigMap {
     protected final ConcurrentHashMap<String, String> data = new ConcurrentHashMap<>();
 
     public Preferences() {
-        super();
+        this("", "");
     }
 
-    public Preferences(String data) {
-        super();
+    public Preferences(String config) {
+        this("", config);
+    }
+
+    public Preferences(String source, String config) {
+        super(source);
         try {
-            loadData(data, this.data, null, false);
+            loadData(config, this.data, null, false);
         } catch (Exception e) {
             log.error(e);
         }
     }
 
-    Preferences(String data, Iterable<String> includes, boolean validate) throws BGMessageException {
-        super();
-        loadData(data, this.data, includes, validate);
+    Preferences(String source, String config, Iterable<Pair<String, String>> includes, boolean validate) throws BGMessageException {
+        super(source);
+        loadData(config, this.data, includes, validate);
     }
 
     @Override
@@ -148,15 +156,15 @@ public class Preferences extends ConfigMap {
         }
     }
 
-    private void loadData(String conf, Map<String, String> data, Iterable<String> includes, boolean validate) throws BGMessageException {
+    private void loadData(String config, Map<String, String> data, Iterable<Pair<String, String>> includes, boolean validate) throws BGMessageException {
         MultilineContext context = new MultilineContext();
 
-        for (String line : Utils.maskNull(conf).split("\n"))
+        for (String line : Utils.maskNull(config).split("\n"))
             loadDataEntry(context, data, line.trim(), validate);
 
         if (includes != null)
-            for (String include : includes)
-                loadData(include, data, null, validate);
+            for (var pair : includes)
+                loadData(pair.getSecond(), data, null, validate);
     }
 
     /**

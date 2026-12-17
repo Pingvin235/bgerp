@@ -10,6 +10,7 @@ import java.util.stream.Collectors;
 
 import org.bgerp.app.cfg.ConfigMap;
 import org.bgerp.app.cfg.Preferences;
+import org.bgerp.model.base.Id;
 import org.bgerp.model.base.LastMod;
 import org.bgerp.model.base.iface.Modified;
 import org.bgerp.model.process.ProcessGroups;
@@ -24,7 +25,7 @@ import ru.bgcrm.util.Utils;
  *
  * @author Shamil Vakhitov
  */
-public class TypeProperties implements Modified {
+public class TypeProperties extends Id implements Modified {
     private static final Log log = Log.getLog();
 
     /** Creation status */
@@ -55,12 +56,14 @@ public class TypeProperties implements Modified {
     public TypeProperties() {
     }
 
-    public TypeProperties(String data, String config, LastMod lastMod) {
+    public TypeProperties(int id, String data, String config, LastMod lastMod) {
+        setId(id);
+
         transactionPropertiesMap.clear();
 
         this.lastMod = lastMod;
 
-        Preferences configMap = new Preferences(data);
+        Preferences configMap = new Preferences(source(), data);
 
         for (String key : configMap.subKeyed("transaction.").keySet()) {
             var properties = new TransactionProperties(configMap, "transaction." + key + ".");
@@ -206,7 +209,7 @@ public class TypeProperties implements Modified {
 
     public ConfigMap getConfigMap() {
         if (configMap == null)
-            configMap = new Preferences(config);
+            configMap = new Preferences(source(), config);
         return configMap;
     }
 
@@ -251,10 +254,17 @@ public class TypeProperties implements Modified {
         this.allowedGroups = allowedGroups;
     }
 
+    @Override
+    public String source() {
+       return "p" + id;
+    }
+
+    @Override
     public LastMod getLastMod() {
         return lastMod;
     }
 
+    @Override
     public void setLastMod(LastMod value) {
         this.lastMod = value;
     }

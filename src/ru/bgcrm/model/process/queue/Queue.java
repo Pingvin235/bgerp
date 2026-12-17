@@ -170,7 +170,7 @@ public class Queue extends IdTitle implements Modified {
 
     public ConfigMap getConfigMap() {
         if (configMap == null) {
-            configMap = new Preferences(config);
+            configMap = new Preferences(source(), config);
         }
         return configMap;
     }
@@ -247,10 +247,17 @@ public class Queue extends IdTitle implements Modified {
         return createAllowedProcessList;
     }
 
+    @Override
+    public String source() {
+        return "q" + id;
+    }
+
+    @Override
     public LastMod getLastMod() {
         return lastMod;
     }
 
+    @Override
     public void setLastMod(LastMod value) {
         this.lastMod = value;
     }
@@ -262,7 +269,7 @@ public class Queue extends IdTitle implements Modified {
     public void extractFiltersAndSorts() throws Exception {
         log.debug("Extracting queue ID: {}, title: {}", id, title);
 
-        var config = new Preferences(this.config);
+        var config = getConfigMap();
 
         columnMap = new TreeMap<>();
         for (var me : config.subIndexed("column.").entrySet())

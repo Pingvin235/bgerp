@@ -16,6 +16,7 @@ import com.google.common.annotations.VisibleForTesting;
 import ru.bgcrm.dao.ConfigDAO;
 import ru.bgcrm.event.SetupChangedEvent;
 import ru.bgcrm.model.Config;
+import ru.bgcrm.model.Pair;
 import ru.bgcrm.util.TimeUtils;
 import ru.bgcrm.util.Utils;
 
@@ -143,9 +144,9 @@ public class Setup extends Preferences {
             return;
         }
 
-        Map<Integer, String> includes = configDAO.getIncludes(config.getId());
+        var includes = configDAO.getIncludes(config.getId());
         oldIncludes(con, includes, config);
-        data.putAll(new Preferences(config.getData(), includes.values(), false));
+        data.putAll(new Preferences(config.source(), config.getData(), includes.values(), false));
     }
 
     /**
@@ -155,10 +156,10 @@ public class Setup extends Preferences {
      * @param config config with includes
      * @throws SQLException
      */
-    private void oldIncludes(Connection con, Map<Integer, String> includes, Config config) throws SQLException {
+    private void oldIncludes(Connection con, Map<Integer, Pair<String, String>> includes, Config config) throws SQLException {
         var configDAO = new ConfigDAO(con);
 
-        for (Map.Entry<String, String> me : new Preferences(config.getData()).sub(Config.INCLUDE_PREFIX).entrySet()) {
+        for (Map.Entry<String, String> me : new Preferences(config.source(), config.getData()).sub(Config.INCLUDE_PREFIX).entrySet()) {
             int includedId = Utils.parseInt(me.getKey());
 
             log.warn("Used old-style included config {} in config {}", includedId, config.getId());
@@ -174,7 +175,7 @@ public class Setup extends Preferences {
                 configDAO.updateGlobalConfig(included);
                 con.commit();
 
-                includes.put(included.getId(), included.getData());
+                includes.put(included.getId(), new Pair<>(included.source(), included.getData()));
             }
         }
     }

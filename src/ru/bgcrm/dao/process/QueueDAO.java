@@ -127,7 +127,7 @@ public class QueueDAO extends CommonDAO {
         }
         ps.close();
 
-        Preferences.processIncludes(new ConfigDAO(con), queue.getConfig(), true);
+        Preferences.processIncludes(new ConfigDAO(con), queue.source(), queue.getConfig(), true);
 
         if (queue.getProcessTypeIds() != null) {
             updateIds(TABLE_QUEUE_PROCESS_TYPE, "queue_id", "type_id", queue.getId(), queue.getProcessTypeIds());

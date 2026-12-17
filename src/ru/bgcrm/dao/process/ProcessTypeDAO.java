@@ -342,7 +342,7 @@ public class ProcessTypeDAO extends CommonDAO {
         type.setParentId(rs.getInt("parent_id"));
         type.setUseParentProperties(rs.getBoolean("use_parent_props"));
         if (loadFull) {
-            type.setProperties(new TypeProperties(rs.getString("data"), rs.getString("config"), ModifiedHelper.getLastMod(rs)));
+            type.setProperties(new TypeProperties(type.getId(), rs.getString("data"), rs.getString("config"), ModifiedHelper.getLastMod(rs)));
         }
 
         return type;

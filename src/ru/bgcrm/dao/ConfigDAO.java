@@ -18,6 +18,7 @@ import org.bgerp.model.Pageable;
 import ru.bgcrm.model.Config;
 import ru.bgcrm.model.ConfigRecord;
 import ru.bgcrm.model.Page;
+import ru.bgcrm.model.Pair;
 import ru.bgcrm.util.Utils;
 
 public class ConfigDAO extends CommonDAO {
@@ -215,8 +216,8 @@ public class ConfigDAO extends CommonDAO {
      * @return map with key {@link Config#getId()}
      * @throws SQLException
      */
-    public Map<Integer, String> getIncludes(int parentId) throws SQLException {
-        var result = new TreeMap<Integer, String>();
+    public Map<Integer, Pair<String, String>> getIncludes(int parentId) throws SQLException {
+        var result = new TreeMap<Integer, Pair<String, String>>();
 
         String query = SQL_SELECT_ALL_FROM + TABLE_CONFIG_GLOBAL + SQL_WHERE + "parent_id=?";
         var ps = con.prepareStatement(query);
@@ -225,7 +226,7 @@ public class ConfigDAO extends CommonDAO {
         try (var rs = ps.executeQuery()) {
             while (rs.next()) {
                 var config = getGlobalConfigFromRs(rs);
-                result.put(config.getId(), config.getData());
+                result.put(config.getId(), new Pair<>(config.source(), config.getData()));
             }
         }
 

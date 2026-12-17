@@ -36,10 +36,19 @@ public abstract class ConfigMap extends AbstractMap<String, String> {
     private static final Class<?>[] CONFIG_CONSTR_ARGS_WITH_VALIDATION = new Class[] { ConfigMap.class, boolean.class };
     private static final Class<?>[] CONFIG_CONSTR_ARGS = new Class[] { ConfigMap.class };
 
+    private final String source;
     /**
      * Parsed configurations
      */
     private volatile ConcurrentHashMap<Class<?>, Config> configs;
+
+    protected ConfigMap(String source) {
+        this.source = source;
+    }
+
+    public String getSource() {
+        return source;
+    }
 
     public abstract String get(String key, String def);
 

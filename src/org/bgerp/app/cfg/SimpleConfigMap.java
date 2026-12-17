@@ -13,6 +13,7 @@ public class SimpleConfigMap extends ConfigMap {
     private final Map<String, String> data;
 
     SimpleConfigMap(Map<String, String> data) {
+        super("");
         this.data = data;
     }
 

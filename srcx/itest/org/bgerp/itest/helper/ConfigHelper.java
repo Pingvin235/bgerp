@@ -46,7 +46,7 @@ public class ConfigHelper {
 
         Assert.assertTrue(config.getId() > 0);
 
-        Preferences.processIncludes(new ConfigDAO(DbTest.conRoot), content, true);
+        Preferences.processIncludes(new ConfigDAO(DbTest.conRoot), config.source(), content, true);
 
         Setup.resetSetup(DbTest.conPoolRoot);
 

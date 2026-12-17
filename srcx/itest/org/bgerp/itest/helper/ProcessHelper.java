@@ -52,7 +52,7 @@ public class ProcessHelper {
         Assert.assertTrue(type.getId() > 0);
 
         if (props != null) {
-            Preferences.processIncludes(new ConfigDAO(DbTest.conRoot), props.getConfig(), true);
+            Preferences.processIncludes(new ConfigDAO(DbTest.conRoot), props.source(), props.getConfig(), true);
             type.setProperties(props);
             dao.updateTypeProperties(type);
         }
