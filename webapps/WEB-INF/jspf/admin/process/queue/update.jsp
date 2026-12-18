@@ -39,7 +39,12 @@
 			</script>
 		</div><%--
 	--%><div style="width: 50%; height: 100%;" class="pl1">
-			<h2>${l.l('Configuration')}</h2>
+			<h2>${l.l('Configuration')}
+				<u:sc>
+					<c:set var="source" value="${queue.source()}"/>
+					<%@ include file="/WEB-INF/jspf/admin/config/version/versions.jsp"%>
+				</u:sc>
+			</h2>
 			<c:set var="taUiid" value="${u:uiid()}"/>
 			<textarea id="${taUiid}" name="config" class="layout-height-rest" style="width: 100%; resize: none;" wrap="off">${queue.config}</textarea>
 		</div>

@@ -28,6 +28,7 @@ import javax.servlet.http.HttpServletResponse;
 import org.apache.commons.beanutils.DynaBean;
 import org.apache.commons.beanutils.DynaClass;
 import org.apache.commons.beanutils.DynaProperty;
+import org.apache.commons.lang3.StringUtils;
 import org.apache.struts.action.ActionForm;
 import org.apache.struts.upload.FormFile;
 import org.bgerp.action.base.Actions;
@@ -117,7 +118,7 @@ public class DynActionForm extends ActionForm implements DynaBean, DynaClass {
     private ConnectionSet connectionSet;
 
     private User user;
-    /** Action identifier, semicolon separated class and method names */
+    /** Action identifier, semicolon separated action ID and method names */
     private String action = "???";
     private ConfigMap permission;
 
@@ -304,10 +305,17 @@ public class DynActionForm extends ActionForm implements DynaBean, DynaClass {
     /**
      * Builds {@link #action} as semicolon separated action ID and method name from {@link #getMethod()}
      * @param clazz the action class
-     * @return the generated value
+     * @return the generated value of {@link #action}
      */
     public String action(Class<? extends BaseAction> clazz) {
         return action = Actions.getByClass(clazz).getId() + ":" + Utils.maskEmpty(getMethod(), "null");
+    }
+
+    /**
+     * @return the ID part of {@link #action}, before semicolon
+     */
+    public String actionId() {
+        return StringUtils.substringBefore(action, ":");
     }
 
     /**

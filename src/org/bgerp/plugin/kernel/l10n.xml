@@ -668,6 +668,8 @@ if position isn't re-defined in process type or parameter group.</en>
 	<p><en>Removing this user group is not allowed</en><ru>Удаление этой группы пользователя запрещено</ru></p>
 	<p><en>The selected executors belong to multiple process groups</en><ru>Устанавливаемые исполнители относится к нескольким группам процесса</ru></p>
 	<p><en>A city restriction has been set</en><ru>Установлено ограничение по городам</ru></p>
+	<p><en>versions</en><ru>версии</ru></p>
+	<p><en>Versions</en><ru>Версии</ru></p>
 	<!--
 	<p><en></en><ru></ru></p>
 	<p><sys></sys><en></en><ru></ru></p>

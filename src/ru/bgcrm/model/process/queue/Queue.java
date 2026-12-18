@@ -43,6 +43,8 @@ import ru.bgcrm.util.Utils;
 public class Queue extends IdTitle implements Modified {
     private static final Log log = Log.getLog();
 
+    public static final String SOURCE_PREFIX = "q";
+
     public static final String MEDIA_HTML = "html";
     public static final String MEDIA_HTML_OPEN = "html.open";
     public static final String MEDIA_PRINT = "print";
@@ -249,11 +251,13 @@ public class Queue extends IdTitle implements Modified {
 
     @Override
     public String source() {
-        return "q" + id;
+        return SOURCE_PREFIX + id;
     }
 
     @Override
     public LastMod getLastMod() {
+        if (lastMod != null)
+            lastMod.setConfig(config);
         return lastMod;
     }
 

@@ -21,17 +21,20 @@ import ru.bgcrm.model.process.queue.Queue;
 import ru.bgcrm.servlet.ActionServlet.Action;
 import ru.bgcrm.struts.form.DynActionForm;
 import ru.bgcrm.util.Utils;
+import ru.bgcrm.util.sql.ConnectionSet;
 
 @Action(path = "/admin/process/queue")
 public class ProcessQueueAction extends BaseAction {
-    private static final String PATH_JSP = PATH_JSP_ADMIN + "/process";
+    private static final String PATH_JSP = PATH_JSP_ADMIN + "/process/queue";
+
+    private static final ConfigVersionAction VERSIONS = new ConfigVersionAction(Queue.SOURCE_PREFIX);
 
     public ActionForward queueList(DynActionForm form, Connection con) throws Exception {
         Set<Integer> queueIds = Utils.toIntegerSet(form.getPermission().get("allowedQueueIds"));
 
         new QueueDAO(con).searchQueue(new Pageable<>(form), queueIds, form.getParam("filter"));
 
-        return html(con, form, PATH_JSP + "/queue/list.jsp");
+        return html(con, form, PATH_JSP + "/list.jsp");
     }
 
     public ActionForward queueGet(DynActionForm form, Connection con) throws Exception {
@@ -51,7 +54,7 @@ public class ProcessQueueAction extends BaseAction {
 
         request.setAttribute("typeTreeRoot", ProcessTypeCache.getTypeTreeRoot());
 
-        return html(con, form, PATH_JSP + "/queue/update.jsp");
+        return html(con, form, PATH_JSP + "/update.jsp");
     }
 
     public ActionForward queueUpdate(DynActionForm form, Connection con) throws Exception {
@@ -66,7 +69,7 @@ public class ProcessQueueAction extends BaseAction {
         queue.setProcessTypeIds(form.getParamValues("type"));
         queue.setLastMod(new LastMod(form.getUserId(), new Date()));
 
-        checkModified(queueDAO.getQueue(form.getId()), form);
+        modified(con, queueDAO.getQueue(form.getId()), form);
 
         queueDAO.updateQueue(queue, form.getUserId());
 
@@ -105,6 +108,18 @@ public class ProcessQueueAction extends BaseAction {
         ProcessQueueCache.flush(con);
 
         return json(con, form);
+    }
+
+    public ActionForward versions(DynActionForm form, ConnectionSet conSet) throws Exception {
+        return VERSIONS.versions(form, conSet);
+    }
+
+    public ActionForward versionGet(DynActionForm form, ConnectionSet conSet) throws Exception {
+        return VERSIONS.get(form, conSet);
+    }
+
+    public ActionForward versionDelete(DynActionForm form, ConnectionSet conSet) throws Exception {
+        return VERSIONS.delete(form, conSet);
     }
 
     private void checkAllowedQueueIds(DynActionForm form) throws BGMessageException {

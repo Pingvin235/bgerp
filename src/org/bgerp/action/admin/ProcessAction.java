@@ -37,12 +37,15 @@ import ru.bgcrm.model.user.Permset;
 import ru.bgcrm.servlet.ActionServlet.Action;
 import ru.bgcrm.struts.form.DynActionForm;
 import ru.bgcrm.util.Utils;
+import ru.bgcrm.util.sql.ConnectionSet;
 
 @Action(path = "/admin/process")
 public class ProcessAction extends BaseAction {
     private static final String PATH_JSP = PATH_JSP_ADMIN + "/process";
 
     public static final String JSP_USED_IN_TYPES = PATH_JSP + "/used_in_types.jsp";
+
+    private static final ConfigVersionAction VERSIONS = new ConfigVersionAction(TypeProperties.SOURCE_PREFIX);
 
     public ActionForward statusList(DynActionForm form, Connection con) throws Exception {
         new StatusDAO(con).searchStatus(new Pageable<>(form));
@@ -289,7 +292,7 @@ public class ProcessAction extends BaseAction {
                 throw new BGException("Попытка сохранения пустой конфигурации.");
             }
 
-            checkModified(properties, form);
+            modified(con, properties, form);
 
             Preferences.processIncludes(configDao, properties.source(), properties.getConfig(), true);
 
@@ -302,6 +305,18 @@ public class ProcessAction extends BaseAction {
         }
 
         return json(con, form);
+    }
+
+    public ActionForward versions(DynActionForm form, ConnectionSet conSet) throws Exception {
+        return VERSIONS.versions(form, conSet);
+    }
+
+    public ActionForward versionGet(DynActionForm form, ConnectionSet conSet) throws Exception {
+        return VERSIONS.get(form, conSet);
+    }
+
+    public ActionForward versionDelete(DynActionForm form, ConnectionSet conSet) throws Exception {
+        return VERSIONS.delete(form, conSet);
     }
 
     private void updateTransactions(DynActionForm form, ProcessType type) throws Exception {

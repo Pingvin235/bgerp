@@ -222,6 +222,10 @@
 				<b>allowedConfigIds</b> - comma-separated allowed configuration IDs<br/>
 				<b>activeAllow</b> - 0, deny to set in active<br/>
 			</item>
+			<item title="Versions" action="/admin/config:versions">
+				<item title="Restore" action="/admin/config:versionGet"/>
+				<item title="Delete" action="/admin/config:versionDelete"/>
+			</item>
 			<item title="Delete" action="/admin/config:delete, ru.bgcrm.struts.action.admin.ConfigAction:delete"/>
 		</item>
 
@@ -296,6 +300,10 @@
 					<item title="Edit" action="/admin/process:propertiesUpdate, ru.bgcrm.struts.action.admin.ProcessAction:propertiesUpdate">
 						<b>allowedQueueIds</b> - comma-separated queue IDs
 					</item>
+					<item title="Versions" action="/admin/process:versions">
+						<item title="Restore" action="/admin/process:versionGet"/>
+						<item title="Delete" action="/admin/process:versionDelete"/>
+					</item>
 				</item>
 				<item title="Delete" action="/admin/process:typeDelete, ru.bgcrm.struts.action.admin.ProcessAction:typeDelete"/>
 			</item>
@@ -304,6 +312,10 @@
 				<item title="Duplicate" action="/admin/process/queue:queueDuplicate, /admin/process:queueDuplicate, org.bgerp.action.admin.ProcessQueueAction:queueDuplicate, ru.bgcrm.struts.action.admin.ProcessAction:queueDuplicate"/>
 				<item title="Edit" action="/admin/process/queue:queueUpdate, /admin/process/queue:queueGet, /admin/process:queueUpdate,  /admin/process:queueGet, org.bgerp.action.admin.ProcessQueueAction:queueUpdate, org.bgerp.action.admin.ProcessQueueAction:queueGet, ru.bgcrm.struts.action.admin.ProcessAction:queueUpdate, ru.bgcrm.struts.action.admin.ProcessAction:queueGet">
 					<b>allowedQueueIds</b> - comma-separated queue IDs
+				</item>
+				<item title="Versions" action="/admin/process/queue:versions">
+					<item title="Restore" action="/admin/process/queue:versionGet"/>
+					<item title="Delete" action="/admin/process/queue:versionDelete"/>
 				</item>
 				<item title="Delete" action="/admin/process/queue:queueDelete, /admin/process:queueDelete, org.bgerp.action.admin.ProcessQueueAction:queueDelete, ru.bgcrm.struts.action.admin.ProcessAction:queueDelete">
 					<b>allowedQueueIds</b> - comma-separated queue IDs

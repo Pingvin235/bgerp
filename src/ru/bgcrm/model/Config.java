@@ -19,6 +19,8 @@ import ru.bgcrm.plugin.PluginManager;
  * @author Shamil Vakhitov
  */
 public class Config extends IdTitle implements Modified {
+    public static final String SOURCE_PREFIX = "c";
+
     public static final String INCLUDE_PREFIX = "include.";
 
     private boolean active;
@@ -79,11 +81,13 @@ public class Config extends IdTitle implements Modified {
 
     @Override
     public String source() {
-        return "c" + id;
+        return SOURCE_PREFIX + id;
     }
 
     @Override
     public LastMod getLastMod() {
+        if (lastMod != null)
+            lastMod.setConfig(data);
         return lastMod;
     }
 

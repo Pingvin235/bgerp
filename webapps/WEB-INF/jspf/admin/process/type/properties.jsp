@@ -59,7 +59,12 @@
 					list="${parameterList}" map="${ctxParameterMap}" values="${properties.parameterIds}"/>
 			</div>
 			<div class="w100p pl1">
-				<h2>${l.l('Configuration')}</h2>
+				<h2>${l.l('Configuration')}
+					<u:sc>
+						<c:set var="source" value="${properties.source()}"/>
+						<%@ include file="/WEB-INF/jspf/admin/config/version/versions.jsp"%>
+					</u:sc>
+				</h2>
 				<c:set var="taUiid" value="${u:uiid()}"/>
 				<textarea id="${taUiid}" name="config" style="resize: none; width: 100%;" rows="40">${frd.config}</textarea>
 			</div>

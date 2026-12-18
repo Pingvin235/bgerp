@@ -28,6 +28,8 @@ import ru.bgcrm.util.Utils;
 public class TypeProperties extends Id implements Modified {
     private static final Log log = Log.getLog();
 
+    public static final String SOURCE_PREFIX = "p";
+
     /** Creation status */
     private int createStatusId;
     /** Closure Statuses */
@@ -256,11 +258,13 @@ public class TypeProperties extends Id implements Modified {
 
     @Override
     public String source() {
-       return "p" + id;
+       return SOURCE_PREFIX + id;
     }
 
     @Override
     public LastMod getLastMod() {
+        if (lastMod != null)
+            lastMod.setConfig(config);
         return lastMod;
     }
 

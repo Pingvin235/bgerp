@@ -37,9 +37,16 @@
 			</c:if>
 		</div><%--
 	--%><div style="width: 70%;" class="pl1">
-			<h2>${l.l('Configuration')}</h2>
-			<c:set var="taUiid" value="${u:uiid()}"/>
-			<textarea id="${taUiid}" name="data" style="width: 100%;" rows="40">${config.data}</textarea>
+			<div>
+				<h2>${l.l('Configuration')}
+					<u:sc>
+						<c:set var="source" value="${config.source()}"/>
+						<%@ include file="/WEB-INF/jspf/admin/config/version/versions.jsp"%>
+					</u:sc>
+				</h2>
+				<c:set var="taUiid" value="${u:uiid()}"/>
+				<textarea id="${taUiid}" name="data" style="width: 100%;" rows="40">${config.data}</textarea>
+			</div>
 		</div>
 	</div>
 

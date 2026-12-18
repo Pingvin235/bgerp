@@ -1,5 +1,6 @@
 package org.bgerp.action.admin;
 
+import java.sql.Connection;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Map;
@@ -25,10 +26,13 @@ import ru.bgcrm.servlet.ActionServlet.Action;
 import ru.bgcrm.struts.form.DynActionForm;
 import ru.bgcrm.util.Utils;
 import ru.bgcrm.util.sql.ConnectionSet;
+import ru.bgcrm.util.sql.SingleConnectionSet;
 
 @Action(path = "/admin/config")
 public class ConfigAction extends BaseAction {
-    private static final String PATH_JSP = PATH_JSP_ADMIN + "/config";
+    static final String PATH_JSP = PATH_JSP_ADMIN + "/config";
+
+    private static final ConfigVersionAction VERSIONS = new ConfigVersionAction(Config.SOURCE_PREFIX);
 
     public ActionForward list(DynActionForm form, ConnectionSet conSet) throws Exception {
         Set<Integer> allowedConfigIds = Utils.toIntegerSet(form.getPermission().get("allowedConfigIds"));
@@ -72,10 +76,10 @@ public class ConfigAction extends BaseAction {
         return html(conSet, form, PATH_JSP + "/update.jsp");
     }
 
-    public ActionForward update(DynActionForm form, ConnectionSet conSet) throws Exception {
+    public ActionForward update(DynActionForm form, Connection con) throws Exception {
         checkAllowedConfigIds(form);
 
-        ConfigDAO configDAO = new ConfigDAO(conSet.getConnection());
+        ConfigDAO configDAO = new ConfigDAO(con);
 
         int id = form.getId();
 
@@ -97,21 +101,28 @@ public class ConfigAction extends BaseAction {
 
         Preferences.processIncludes(configDAO, config.source(), config.getData(), true);
 
-        checkModified(config, form);
+        modified(con, config, form);
 
         configDAO.update(config);
 
         if (config.isActive())
             configDAO.setActive(config.getId());
 
-        EventProcessor.processEvent(new SetupChangedEvent(form), conSet);
+        EventProcessor.processEvent(new SetupChangedEvent(form), new SingleConnectionSet(con));
 
         form.setResponseData("config", config);
 
-        return json(conSet, form);
+        return json(con, form);
     }
 
-    public ActionForward addIncluded(DynActionForm form, ConnectionSet conSet) throws Exception {
+    private void checkAllowedConfigIds(DynActionForm form) throws BGMessageException {
+        Set<Integer> allowedConfigIds = Utils.toIntegerSet(form.getPermission().get("allowedConfigIds"));
+        if (CollectionUtils.isNotEmpty(allowedConfigIds) && !allowedConfigIds.contains(form.getId())) {
+            throw new BGMessageException("You are not allowed to access this configuration");
+        }
+    }
+
+    public ActionForward addIncluded(DynActionForm form, Connection con) throws Exception {
         String pluginId = form.getParam("pluginId");
 
         var config = new Config();
@@ -125,19 +136,24 @@ public class ConfigAction extends BaseAction {
             config.setTitle(l.l("New config"));
         }
 
-        checkModified(config, form);
+        modified(con, config, form);
 
-        new ConfigDAO(conSet.getConnection()).update(config);
+        new ConfigDAO(con).update(config);
 
-        EventProcessor.processEvent(new SetupChangedEvent(form), conSet);
+        EventProcessor.processEvent(new SetupChangedEvent(form), new SingleConnectionSet(con));
 
-        return json(conSet, form);
+        return json(con, form);
     }
 
-    public void checkAllowedConfigIds(DynActionForm form) throws BGMessageException {
-        Set<Integer> allowedConfigIds = Utils.toIntegerSet(form.getPermission().get("allowedConfigIds"));
-        if (CollectionUtils.isNotEmpty(allowedConfigIds) && !allowedConfigIds.contains(form.getId())) {
-            throw new BGMessageException("You are not allowed to access this configuration");
-        }
+    public ActionForward versions(DynActionForm form, ConnectionSet conSet) throws Exception {
+        return VERSIONS.versions(form, conSet);
+    }
+
+    public ActionForward versionGet(DynActionForm form, ConnectionSet conSet) throws Exception {
+        return VERSIONS.get(form, conSet);
+    }
+
+    public ActionForward versionDelete(DynActionForm form, ConnectionSet conSet) throws Exception {
+        return VERSIONS.delete(form, conSet);
     }
 }

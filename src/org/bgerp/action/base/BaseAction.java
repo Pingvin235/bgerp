@@ -36,6 +36,7 @@ import org.bgerp.app.servlet.filter.AuthFilter;
 import org.bgerp.app.servlet.user.LoginStat;
 import org.bgerp.app.servlet.user.event.ActionRequestEvent;
 import org.bgerp.cache.UserCache;
+import org.bgerp.dao.ConfigVersionDAO;
 import org.bgerp.model.base.LastMod;
 import org.bgerp.model.base.iface.Modified;
 import org.bgerp.util.Log;
@@ -383,17 +384,21 @@ public abstract class BaseAction extends DispatchAction {
     }
 
     /**
-     * Checks concurrent modifications by different users
+     * Checks a concurrent modification to conflict by another user, writes a version
+     * @param con DB connection
      * @param modified initial state of modified item
-     * @param form request with parameters {@code lastModUserId} and {@code lastModTime} for comparing to {@code lastMod}
+     * @param form request with parameters {@code lastModUserId} and {@code lastModTime} for comparing to {@link Modified#getLastMod()} of {@code modified}
      * @throws BGMessageException entity was stored by another user in between
+     * @throws SQLException
      */
-    protected void checkModified(Modified modified, DynActionForm form) throws BGMessageException {
+    protected void modified(Connection con, Modified modified, DynActionForm form) throws BGMessageException, SQLException {
         LastMod lastMod = modified == null ? new LastMod() : modified.getLastMod();
 
         if (lastMod.getTime() != null) {
-            int lastModUserId = Utils.parseInt(form.getParam("lastModUserId"), 0);
-            Date lastModTime = TimeUtils.parse(form.getParam("lastModTime"), TimeUtils.PATTERN_YYYYMMDDHHMMSS);
+            var lastModReq = new LastMod(form);
+
+            int lastModUserId = lastModReq.getUserId();
+            Date lastModTime = lastModReq.getTime();
 
             // equals doesn't work here, because lastMod.getTime() can be java.sql.Timestamp
             if (lastMod.getTime().getTime() != lastModTime.getTime() || lastMod.getUserId() != lastModUserId) {
@@ -404,6 +409,8 @@ public abstract class BaseAction extends DispatchAction {
 
         lastMod.setUserId(form.getUserId());
         lastMod.setTime(new Date());
+
+        new ConfigVersionDAO(con).add(modified);
     }
 
     /**

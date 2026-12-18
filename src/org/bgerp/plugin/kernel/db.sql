@@ -82,6 +82,16 @@ CALL add_key_if_not_exists('address_street', 'city_id', '(city_id)');
 CALL add_unique_key_if_not_exists('address_street', 'city_title', '(city_id, title)');
 ALTER TABLE address_street DROP KEY city_id;
 
+CREATE TABLE IF NOT EXISTS config_version (
+	id INT NOT NULL AUTO_INCREMENT,
+	source CHAR(20) NOT NULL,
+	user_id INT NOT NULL,
+	dt TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP,
+	config TEXT NOT NULL,
+	PRIMARY KEY (id),
+	KEY source(source)
+);
+
 CREATE TABLE IF NOT EXISTS counter (
 	id INT NOT NULL AUTO_INCREMENT,
 	title VARCHAR(200) NOT NULL,
