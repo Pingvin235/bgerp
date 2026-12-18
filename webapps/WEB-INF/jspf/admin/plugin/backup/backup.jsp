@@ -2,7 +2,7 @@
 <%@ include file="/WEB-INF/jspf/taglibs.jsp"%>
 
 <h2>${l.l('Create Backup')}</h2>
-<form action="/admin/plugin/backup/backup.do">
+<form action="${form.requestURI}">
 	<input type="hidden" name="method" value="backup"/>
 	<ui:combo-single name="db" widthTextValue="2em" prefixText="${l.l('Include DB')}:">
 		<jsp:attribute name="valuesHtml">
@@ -20,15 +20,15 @@
 
 <c:set var="files" value="<%=org.bgerp.plugin.svc.backup.action.admin.BackupAction.FILE_BACKUP%>"/>
 
-<c:set var="deletionAllowed" value="${ctxUser.checkPerm(files.deletePermissionAction)}"/>
-<c:set var="restoreAllowed" value="${ctxUser.checkPerm('/admin/plugin/backup/backup:restore')}"/>
+<c:set var="allowedDeletion" value="${ctxUser.checkPerm(files.deletePermissionAction)}"/>
+<c:set var="allowedRestore" value="${ctxUser.checkPerm('/admin/plugin/backup/backup:restore')}"/>
 
 <c:set var="cleanupCandidates" value="${config.cleanupCandidates(files)}"/>
 
 <form action="${files.deleteURL}">
 	<table class="data hl">
 		<tr>
-			<c:if test="${deletionAllowed}">
+			<c:if test="${allowedDeletion}">
 				<td width="1em">
 					<ui:button type="del" styleClass="btn-small" onclick="
 						$$.ajax.post(this).done(() => $$.ajax.loadContent('${form.requestUrl}', this))
@@ -36,15 +36,15 @@
 				</td>
 			</c:if>
 			<td width="50%">${l.l('File')}</td>
-			<td width="50%">${l.l('Modification time')}</td>
+			<td width="50%">${l.l('Time')}</td>
 			<td>${l.l('Size')}</td>
-			<c:if test="${restoreAllowed}">
+			<c:if test="${allowedRestore}">
 				<td width="1em"></td>
 			</c:if>
 		</tr>
 		<c:forEach var="file" items="${files.list()}">
 			<tr>
-				<c:if test="${deletionAllowed}">
+				<c:if test="${allowedDeletion}">
 					<td style="text-align: center;">
 						<input type="checkbox" name="name" value="${file.name}" ${cleanupCandidates.contains(file.name) ? 'checked' : ''}/>
 					</td>
@@ -63,23 +63,20 @@
 					<c:if test="${not empty a}"></a></c:if>
 				</td>
 				<td>${tu.format(tu.convertLongToTimestamp(file.lastModified()), 'ymdhms')}</td>
-				<td nowrap>${fu.byteCountToDisplaySize(file.length())}</td>
-				<c:if test="${restoreAllowed}">
-					<td nowrap>
-						<c:if test="${restoreAllowed}">
-							<c:url var="url" value="/admin/plugin/backup/backup.do">
-								<c:param name="method" value="restore"/>
-								<c:param name="name">${file.name}</c:param>
-							</c:url>
-							<button type="button" class="btn-white btn-small icon" onclick="
-									if (!confirm('${l.l('Do you really want to completely rewrite your DB and app files?')}')) return;
-									$$.ajax
-										.post('${url}', {control: this, failAlert: false})
-										.fail(() => {alert('${l.l('Restart has been done, refresh the browser site')}')});
-								"><i class="ti-share"></i>
-							</button>
-						</c:if>
-
+				<td nowrap="nowrap">${fu.byteCountToDisplaySize(file.length())}</td>
+				<c:if test="${allowedRestore}">
+					<td nowrap="nowrap">
+						<c:url var="url" value="${form.requestURI}">
+							<c:param name="method" value="restore"/>
+							<c:param name="name">${file.name}</c:param>
+						</c:url>
+						<button type="button" class="btn-white btn-small icon" onclick="
+								if (!confirm('${l.l('Do you really want to completely rewrite your DB and app files?')}')) return;
+								$$.ajax
+									.post('${url}', {control: this, failAlert: false})
+									.fail(() => {alert('${l.l('Restart has been done, refresh the browser site')}')});
+							"><i class="ti-share"></i>
+						</button>
 					</td>
 				</c:if>
 			</tr>
