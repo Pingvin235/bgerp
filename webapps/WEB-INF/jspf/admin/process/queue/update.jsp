@@ -4,7 +4,7 @@
 <c:set var="queue" value="${frd.queue}"/>
 <c:set var="formUiid" value="${u:uiid()}"/>
 
-<html:form action="/admin/process" styleId="${formUiid}" styleClass="center1020">
+<html:form action="/admin/process/queue" styleId="${formUiid}" styleClass="center1020">
 	<input type="hidden" name="method" value="queueUpdate"/>
 
 	<u:sc>
@@ -52,7 +52,7 @@
 		<button type="button" class="btn-grey mr1"  onclick="${saveCommand}.done(() => ${returnCommand})">OK</button>
 		<button type="button" class="btn-white" onclick="${returnCommand}">${l.l('Cancel')}</button>
 
-		<c:url var="editUrl" value="/admin/process.do">
+		<c:url var="editUrl" value="/admin/process/queue.do">
 			<c:param name="method" value="queueGet"/>
 			<c:param name="returnUrl" value="${form.returnUrl}"/>
 		</c:url>

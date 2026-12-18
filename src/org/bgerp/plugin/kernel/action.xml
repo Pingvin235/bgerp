@@ -299,13 +299,13 @@
 				</item>
 				<item title="Delete" action="/admin/process:typeDelete, ru.bgcrm.struts.action.admin.ProcessAction:typeDelete"/>
 			</item>
-			<item title="Queues" action="/admin/process:queueList, ru.bgcrm.struts.action.admin.ProcessAction:queueList">
+			<item title="Queues" action="/admin/process/queue:queueList, /admin/process:queueList, org.bgerp.action.admin.ProcessQueueAction:queueList, ru.bgcrm.struts.action.admin.ProcessAction:queueList">
 				<b>allowedQueueIds</b> - comma-separated queue IDs
-				<item title="Duplicate" action="/admin/process:queueDuplicate, ru.bgcrm.struts.action.admin.ProcessAction:queueDuplicate"/>
-				<item title="Edit" action="/admin/process:queueGet, ru.bgcrm.struts.action.admin.ProcessAction:queueGet, /admin/process:queueUpdate, ru.bgcrm.struts.action.admin.ProcessAction:queueUpdate">
+				<item title="Duplicate" action="/admin/process/queue:queueDuplicate, /admin/process:queueDuplicate, org.bgerp.action.admin.ProcessQueueAction:queueDuplicate, ru.bgcrm.struts.action.admin.ProcessAction:queueDuplicate"/>
+				<item title="Edit" action="/admin/process/queue:queueUpdate, /admin/process/queue:queueGet, /admin/process:queueUpdate,  /admin/process:queueGet, org.bgerp.action.admin.ProcessQueueAction:queueUpdate, org.bgerp.action.admin.ProcessQueueAction:queueGet, ru.bgcrm.struts.action.admin.ProcessAction:queueUpdate, ru.bgcrm.struts.action.admin.ProcessAction:queueGet">
 					<b>allowedQueueIds</b> - comma-separated queue IDs
 				</item>
-				<item title="Delete" action="/admin/process:queueDelete, ru.bgcrm.struts.action.admin.ProcessAction:queueDelete">
+				<item title="Delete" action="/admin/process/queue:queueDelete, /admin/process:queueDelete, org.bgerp.action.admin.ProcessQueueAction:queueDelete, ru.bgcrm.struts.action.admin.ProcessAction:queueDelete">
 					<b>allowedQueueIds</b> - comma-separated queue IDs
 				</item>
 			</item>

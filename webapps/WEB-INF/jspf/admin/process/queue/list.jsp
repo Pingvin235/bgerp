@@ -51,7 +51,7 @@
 			<td>${item.id}</td>
 			<td>${item.title}</td>
 			<td>
-				<p:check action="/admin/process:queueDuplicate">
+				<p:check action="/admin/process/queue:queueDuplicate">
 					<button type="button" class="btn-grey btn-small icon" title="${l.l('Make a copy')}"
 						onclick="
 							if (!confirm('${l.l('Make a queue copy?')}')) return;

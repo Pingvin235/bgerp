@@ -56,7 +56,7 @@
 			action="/admin/process:typeList" />
 
 		<ui:menu-item title="${l.l('Process Queues')}" href="admin/process/queue"
-			action="/admin/process:queueList" />
+			action="/admin/process/queue:queueList" />
 	</ui:menu-group>
 
 

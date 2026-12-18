@@ -3,7 +3,6 @@ package org.bgerp.action.admin;
 import java.sql.Connection;
 import java.util.ArrayList;
 import java.util.Collections;
-import java.util.Date;
 import java.util.List;
 import java.util.Map;
 import java.util.Set;
@@ -22,14 +21,11 @@ import org.bgerp.cache.ProcessQueueCache;
 import org.bgerp.cache.ProcessTypeCache;
 import org.bgerp.dao.param.ParamDAO;
 import org.bgerp.model.Pageable;
-import org.bgerp.model.base.LastMod;
 import org.bgerp.model.process.ProcessGroups;
 import org.bgerp.util.sql.LikePattern;
 
-import org.bgerp.app.exception.nf.ProcessQueueNotFoundException;
 import ru.bgcrm.dao.ConfigDAO;
 import ru.bgcrm.dao.process.ProcessTypeDAO;
-import ru.bgcrm.dao.process.QueueDAO;
 import ru.bgcrm.dao.process.StatusDAO;
 import ru.bgcrm.dao.user.UserPermsetDAO;
 import ru.bgcrm.model.process.Process;
@@ -48,7 +44,6 @@ public class ProcessAction extends BaseAction {
 
     public static final String JSP_USED_IN_TYPES = PATH_JSP + "/used_in_types.jsp";
 
-    // statuses
     public ActionForward statusList(DynActionForm form, Connection con) throws Exception {
         new StatusDAO(con).searchStatus(new Pageable<>(form));
 
@@ -239,88 +234,6 @@ public class ProcessAction extends BaseAction {
         form.setResponseData("types", types);
 
         return html(con, form, PATH_JSP + "/type/type_copy.jsp");
-    }
-
-    // queues
-    public ActionForward queueList(DynActionForm form, Connection con) throws Exception {
-        Set<Integer> queueIds = Utils.toIntegerSet(form.getPermission().get("allowedQueueIds"));
-
-        new QueueDAO(con).searchQueue(new Pageable<>(form), queueIds, form.getParam("filter"));
-
-        return html(con, form, PATH_JSP + "/queue/list.jsp");
-    }
-
-    public ActionForward queueGet(DynActionForm form, Connection con) throws Exception {
-        HttpServletRequest request = form.getHttpRequest();
-
-        checkAllowedQueueIds(form);
-
-        QueueDAO queueDAO = new QueueDAO(con);
-
-        int id = form.getId();
-
-        Queue queue = queueDAO.getQueue(id);
-        if (queue != null) {
-            queue.setProcessTypeIds(queueDAO.getQueueProcessTypeIds(id));
-            form.setResponseData("queue", queue);
-        }
-
-        request.setAttribute("typeTreeRoot", ProcessTypeCache.getTypeTreeRoot());
-
-        return html(con, form, PATH_JSP + "/queue/update.jsp");
-    }
-
-    public ActionForward queueUpdate(DynActionForm form, Connection con) throws Exception {
-        checkAllowedQueueIds(form);
-
-        QueueDAO queueDAO = new QueueDAO(con);
-
-        Queue queue = new Queue();
-        queue.setId(form.getId());
-        queue.setTitle(form.getParam("title"));
-        queue.setConfig(form.getParam("config"));
-        queue.setProcessTypeIds(form.getParamValues("type"));
-        queue.setLastMod(new LastMod(form.getUserId(), new Date()));
-
-        checkModified(queueDAO.getQueue(form.getId()), form);
-
-        queueDAO.updateQueue(queue, form.getUserId());
-
-        form.setResponseData("queue", queue);
-
-        ProcessQueueCache.flush(con);
-
-        return json(con, form);
-    }
-
-    public ActionForward queueDuplicate(DynActionForm form, Connection con) throws Exception {
-        var dao = new QueueDAO(con);
-
-        var queue = dao.getQueue(form.getId());
-        if (queue == null)
-            throw new ProcessQueueNotFoundException(form.getId());
-        queue.setProcessTypeIds(dao.getQueueProcessTypeIds(queue.getId()));
-
-        queue.setId(-1);
-        queue.setTitle(queue.getTitle() + " " + l.l("Copy"));
-
-        dao.updateQueue(queue, form.getUserId());
-
-        form.setResponseData("queue", queue);
-
-        ProcessQueueCache.flush(con);
-
-        return json(con, form);
-    }
-
-    public ActionForward queueDelete(DynActionForm form, Connection con) throws Exception {
-        checkAllowedQueueIds(form);
-
-        new QueueDAO(con).delete(form.getId());
-
-        ProcessQueueCache.flush(con);
-
-        return json(con, form);
     }
 
     public ActionForward properties(DynActionForm form, Connection con) throws Exception {
