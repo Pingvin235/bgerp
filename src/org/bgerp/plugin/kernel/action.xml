@@ -291,6 +291,12 @@
 				<item title="Cut and Paste" action="/admin/process:typeInsertMark, ru.bgcrm.struts.action.admin.ProcessAction:typeInsertMark"/>
 				<item title="Copy Properties from another Type" action="/admin/process:typeCopy, ru.bgcrm.struts.action.admin.ProcessAction:typeCopy"/>
 				<item title="Edit" action="/admin/process:typeUpdate, /admin/process:typeGet, ru.bgcrm.struts.action.admin.ProcessAction:typeUpdate, ru.bgcrm.struts.action.admin.ProcessAction:typeGet"/>
+				<item title="Properties" action="/admin/process:properties, ru.bgcrm.struts.action.admin.ProcessAction:properties">
+					<b>allowedQueueIds</b> - comma-separated queue IDs
+					<item title="Edit" action="/admin/process:propertiesUpdate, ru.bgcrm.struts.action.admin.ProcessAction:propertiesUpdate">
+						<b>allowedQueueIds</b> - comma-separated queue IDs
+					</item>
+				</item>
 				<item title="Delete" action="/admin/process:typeDelete, ru.bgcrm.struts.action.admin.ProcessAction:typeDelete"/>
 			</item>
 			<item title="Queues" action="/admin/process:queueList, ru.bgcrm.struts.action.admin.ProcessAction:queueList">
@@ -298,12 +304,6 @@
 				<item title="Duplicate" action="/admin/process:queueDuplicate, ru.bgcrm.struts.action.admin.ProcessAction:queueDuplicate"/>
 				<item title="Edit" action="/admin/process:queueGet, ru.bgcrm.struts.action.admin.ProcessAction:queueGet, /admin/process:queueUpdate, ru.bgcrm.struts.action.admin.ProcessAction:queueUpdate">
 					<b>allowedQueueIds</b> - comma-separated queue IDs
-				</item>
-				<item title="Properties" action="/admin/process:properties, ru.bgcrm.struts.action.admin.ProcessAction:properties">
-					<b>allowedQueueIds</b> - comma-separated queue IDs
-					<item title="Edit" action="/admin/process:propertiesUpdate, ru.bgcrm.struts.action.admin.ProcessAction:propertiesUpdate">
-						<b>allowedQueueIds</b> - comma-separated queue IDs
-					</item>
 				</item>
 				<item title="Delete" action="/admin/process:queueDelete, ru.bgcrm.struts.action.admin.ProcessAction:queueDelete">
 					<b>allowedQueueIds</b> - comma-separated queue IDs
