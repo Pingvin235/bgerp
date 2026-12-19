@@ -31,14 +31,14 @@
 	<ui:page-control nextCommand=";${sendForm}" />
 </html:form>
 
-<c:url var="baseUrl" value="/user/plugin/bgbilling/proto/bill.do">
+<c:url var="urlBase" value="/user/plugin/bgbilling/proto/bill.do">
 	<c:param name="method" value="getDocument"/>
 	<c:param name="billingId" value="${form.param.billingId}"/>
 	<c:param name="moduleId" value="${form.param.moduleId}"/>
 	<c:param name="type" value="${form.param.mode}"/>
 </c:url>
 
-<c:url var="setPayedUrl" value="/user/plugin/bgbilling/proto/bill.do">
+<c:url var="urlSetPayed" value="/user/plugin/bgbilling/proto/bill.do">
 	<c:param name="method" value="setPayed"/>
 	<c:param name="billingId" value="${form.param.billingId}"/>
 	<c:param name="moduleId" value="${form.param.moduleId}"/>
@@ -103,7 +103,7 @@
 										var comment = $dlg.find( "input[name=comment]" ).text();
 										var ids = bill.id;
 
-										var url = '${setPayedUrl}&ids=' + ids + '&summa=' + summa + '&comment' + comment +'&date=' + date;
+										var url = '${urlSetPayed}&ids=' + ids + '&summa=' + summa + '&comment' + comment +'&date=' + date;
 										$$.ajax.post(url).done(() => {
 											$dlg.dialog( "close" );
 											${sendForm}
@@ -117,7 +117,7 @@
 								}
 								else
 								{
-									var url = '${setPayedUrl}&ids=' + bill.id ;
+									var url = '${urlSetPayed}&ids=' + bill.id ;
 									$$.ajax.post(url).done(() => {
 										${sendForm}
 									})
@@ -207,7 +207,7 @@
 						<ui:button type="more" styleClass="btn-small menu" title="Меню"/>
 						<input type="hidden" name="date"/>
 					</td>
-					<c:url var="url" value="${baseUrl}">
+					<c:url var="url" value="${urlBase}">
 						<c:param name="ids" value="${item.id}"/>
 					</c:url>
 					<td><a href="${url}">${item.id}</a></td>
@@ -235,7 +235,7 @@
 			</tr>
 			<c:forEach var="item" items="${frd.list}">
 				<tr>
-					<c:url var="url" value="${baseUrl}">
+					<c:url var="url" value="${urlBase}">
 						<c:param name="ids" value="${item.id}"/>
 					</c:url>
 					<td><a href="${url}">${item.id}</a></td>

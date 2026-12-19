@@ -1,7 +1,7 @@
 <%@ page contentType="text/html; charset=UTF-8"%>
 <%@ include file="/WEB-INF/jspf/taglibs.jsp"%>
 
-<c:url var="baseUrl" value="${form.requestURI}">
+<c:url var="urlBase" value="${form.requestURI}">
 	<c:param name="billingId" value="${form.param.billingId}"/>
 	<c:param name="moduleId" value="${form.param.moduleId}"/>
 	<c:param name="contractId" value="${form.param.contractId}"/>
@@ -11,7 +11,7 @@
 
 <c:set var="reload" value="$$.ajax.load('${form.returnUrl}', document.getElementById('${form.returnChildUiid}').parentElement)"/>
 
-<c:url var="url" value="${baseUrl}">
+<c:url var="url" value="${urlBase}">
 	<c:param name="method" value="serviceStateModify"/>
 	<c:param name="state" value="1"/>
 </c:url>
@@ -21,7 +21,7 @@
 	return false;
 ">Включить (отладка)</a></li>
 
-<c:url var="url" value="${baseUrl}">
+<c:url var="url" value="${urlBase}">
 	<c:param name="method" value="serviceStateModify"/>
 	<c:param name="state" value="0"/>
 </c:url>
@@ -39,7 +39,7 @@
 <div id="${uiidDialog}" style="display:none;"></div>
 
 <c:forEach var="item" items="${frd.deviceMethods}">
-	<c:url var="url" value="${baseUrl}">
+	<c:url var="url" value="${urlBase}">
 		<c:param name="method" value="serviceDeviceManage"/>
 		<c:param name="operation" value="${item.method}"/>
 	</c:url>

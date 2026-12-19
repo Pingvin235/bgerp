@@ -22,18 +22,18 @@
 	<c:forEach var="note" items="${frd.list}" varStatus="status">
 		<tr>
 			<td align="center" nowrap="nowrap">
-				<c:url var="editUrl" value="${url}">
+				<c:url var="urlEdit" value="${url}">
 					<c:param name="id" value="${note.id}"/>
 				</c:url>
-				<ui:button type="edit" styleClass="btn-small" onclick="$$.ajax.load('${editUrl}', $('#${uiid}').parent())"/>
+				<ui:button type="edit" styleClass="btn-small" onclick="$$.ajax.load('${urlEdit}', $('#${uiid}').parent())"/>
 
-				<c:url var="deleteUrl" value="${form.requestURI}">
+				<c:url var="urlDelete" value="${form.requestURI}">
 					<c:param name="method" value="deleteMemo"/>
 					<c:param name="billingId" value="${form.param.billingId}"/>
 					<c:param name="contractId" value="${form.param.contractId}"/>
 					<c:param name="id" value="${note.getId()}"/>
 				</c:url>
-				<ui:button type="del" styleClass="btn-small" onclick="$$.ajax.post('${deleteUrl}').done(() => $$.ajax.load('${form.requestUrl}', $('#${uiid}').parent()))"/>
+				<ui:button type="del" styleClass="btn-small" onclick="$$.ajax.post('${urlDelete}').done(() => $$.ajax.load('${form.requestUrl}', $('#${uiid}').parent()))"/>
 			</td>
 			<td>${note.title}</td>
 			<td nowrap="nowrap">${tu.format(note.dateTime, 'ymdhms')}</td>

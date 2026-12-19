@@ -94,7 +94,7 @@
 		<td width="30">&#160;</td>
 	</tr>
 	<c:forEach var="item" items="${frd.list}" >
-		<c:url var="deleteUrl" value="${form.requestURI}">
+		<c:url var="urlDelete" value="${form.requestURI}">
 			<c:param name="method" value="deleteDocument"/>
 			<c:param name="id" value="${item.id}"/>
 			<c:param name="fileId" value="${item.fileData.id}"/>
@@ -112,7 +112,7 @@
 			<td>
 				<ui:button type="del" styleClass="btn-small" onclick="
 					$$.ajax
-						.post('${deleteUrl}', {control: this})
+						.post('${urlDelete}', {control: this})
 						.done(() => $$.ajax.load('${form.requestUrl}', $('#${uiid}').parent()))"/>
 			</td>
 		</tr>

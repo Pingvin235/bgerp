@@ -33,21 +33,21 @@
 
 		<c:forEach var="item" items="${frd.list}">
 			<tr>
-				<c:url var="editUrl" value="/admin/directory.do">
+				<c:url var="urlEdit" value="/admin/directory.do">
 					<c:param name="method" value="parameterGet" />
 					<c:param name="id" value="${item.id}" />
 					<c:param name="returnUrl" value="${form.requestUrl}" />
 					<c:param name="directoryId" value="${form.param.directoryId}" />
 				</c:url>
 
-				<c:url var="deleteUrl" value="/admin/directory.do">
+				<c:url var="urlDelete" value="/admin/directory.do">
 					<c:param name="method" value="parameterDelete" />
 					<c:param name="id" value="${item.id}" />
 				</c:url>
 
 				<td nowrap="nowrap">
-					<ui:button type="edit" styleClass="btn-small" onclick="$$.ajax.loadContent('${editUrl}', this)"/>
-					<ui:button type="del" styleClass="btn-small" onclick="$$.ajax.post('${deleteUrl}', {control: this}).done(() => $$.ajax.loadContent('${form.requestUrl}', this))"/>
+					<ui:button type="edit" styleClass="btn-small" onclick="$$.ajax.loadContent('${urlEdit}', this)"/>
+					<ui:button type="del" styleClass="btn-small" onclick="$$.ajax.post('${urlDelete}', {control: this}).done(() => $$.ajax.loadContent('${form.requestUrl}', this))"/>
 				</td>
 
 				<td>${item.id}</td>
@@ -64,13 +64,13 @@
 					<c:set var="parameterId" value="${item.id}" />
 
 						<td align="center">
-							<c:url var="showUrl" value="/admin/directory.do">
+							<c:url var="urlShow" value="/admin/directory.do">
 								<c:param name="method" value="parameterUseProcess" />
 								<c:param name="parameterId" value="${parameterId}" />
 							</c:url>
 
 							<button type="button" class="btn-grey btn-small icon" title="${l.l('Where is used')}')}"
-									onclick="$(this).hide(); $$.ajax.load('${showUrl}', $('#${showId}'));"><i class="ti-search"></i></button>
+									onclick="$(this).hide(); $$.ajax.load('${urlShow}', $('#${showId}'));"><i class="ti-search"></i></button>
 
 							<div id="${showId}">
 							</div>

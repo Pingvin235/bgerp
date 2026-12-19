@@ -9,7 +9,7 @@
 <%-- parameter IDs are hidden in Open interface --%>
 <c:set var="showId" value="${form.param.showId ne '0'}"/>
 
-<c:url var="paramLogUrl" value="/user/parameter.do">
+<c:url var="urlParamLog" value="/user/parameter.do">
 	<c:param name="method" value="parameterLog"></c:param>
 	<c:param name="id" value="${id}"></c:param>
 	<c:param name="objectType" value="${form.param.objectType}"></c:param>
@@ -19,7 +19,7 @@
 <c:if test="${not empty form.param.header}">
 	<div class="mt1 mb05">
 		<h2>${form.param.header}
-			<span class="normal"> [<a href="#" onclick="$$.ajax.load('${paramLogUrl}', $('#${tableId}').parent()); return false;">${l.l('log')}</a>]</span>
+			<span class="normal"> [<a href="#" onclick="$$.ajax.load('${urlParamLog}', $('#${tableId}').parent()); return false;">${l.l('log')}</a>]</span>
 		</h2>
 	</div>
 </c:if>
@@ -161,7 +161,7 @@
 
 						<%-- adding --%>
 						<c:if test="${(multiple or empty item.value) and not readonly}">
-							<c:url var="uploadUrl" value="/user/parameter.do">
+							<c:url var="urlUpload" value="/user/parameter.do">
 								<c:param name="method" value="parameterUpdate" />
 								<c:param name="id" value="${id}" />
 								<c:param name="paramId" value="${parameter.id}" />

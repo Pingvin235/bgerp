@@ -6,14 +6,14 @@
 	<div style="background-color: ${process.priorityColor}; padding-bottom: 0;" class="box">
 		<div id="${uiid}" class="pb05">
 			<ui:when type="user">
-				<c:set var="cloneAllowed" value="${ctxUser.checkPerm('/user/process:processClone')}"/>
-				<c:set var="mergeAllowed" value="${ctxUser.checkPerm('/user/process:processMerge')}"/>
-				<c:set var="deleteAllowed" value="${ctxUser.checkPerm('/user/process:processDelete')}"/>
+				<c:set var="allowedClone" value="${ctxUser.checkPerm('/user/process:processClone')}"/>
+				<c:set var="allowedMerge" value="${ctxUser.checkPerm('/user/process:processMerge')}"/>
+				<c:set var="allowedDelete" value="${ctxUser.checkPerm('/user/process:processDelete')}"/>
 
-				<c:if test="${cloneAllowed || mergeAllowed || deleteAllowed}">
+				<c:if test="${allowedClone || allowedMerge || allowedDelete}">
 					<c:set var="uiidMenu" value="${u:uiid()}"/>
 					<ui:popup-menu id="${uiidMenu}">
-						<c:if test="${cloneAllowed}">
+						<c:if test="${allowedClone}">
 							<c:url var="url" value="/user/process.do">
 								<c:param name="method" value="processClone"/>
 								<c:param name="id" value="${process.id}"/>
@@ -29,7 +29,7 @@
 							</li>
 						</c:if>
 
-						<c:if test="${mergeAllowed}">
+						<c:if test="${allowedMerge}">
 							<c:url var="url" value="/user/process.do">
 								<c:param name="method" value="processMergeEdit"/>
 								<c:param name="returnUrl" value="${requestUrl}"/>
@@ -44,7 +44,7 @@
 							</li>
 						</c:if>
 
-						<c:if test="${deleteAllowed}">
+						<c:if test="${allowedDelete}">
 							<c:url var="url" value="/user/process.do">
 								<c:param name="method" value="processDelete"/>
 								<c:param name="id" value="${process.id}"/>
@@ -92,7 +92,7 @@
 				</p:check>
 
 				<p:check action="/user/process:unionLog">
-					<c:url var="logUrl" value="/user/process.do">
+					<c:url var="urlLog" value="/user/process.do">
 						<c:param name="method" value="unionLog"></c:param>
 						<c:param name="id" value="${form.id}"></c:param>
 						<c:param name="type" value="process"></c:param>
@@ -100,7 +100,7 @@
 						<c:param name="returnUrl" value="${requestUrl}"></c:param>
 					</c:url>
 					<c:if test="${not empty processType}">
-						[<a href="#" onclick="$$.ajax.load('${logUrl}', $('#${tableId}').parent()); return false;">${l.l('log')}</a>]
+						[<a href="#" onclick="$$.ajax.load('${urlLog}', $('#${tableId}').parent()); return false;">${l.l('log')}</a>]
 					</c:if>
 				</p:check>
 			</ui:when>

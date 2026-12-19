@@ -1,7 +1,7 @@
 <%@ page contentType="text/html; charset=UTF-8"%>
 <%@ include file="/WEB-INF/jspf/taglibs.jsp"%>
 
-<c:url var="createUrl" value="news.do">
+<c:url var="urlCreate" value="news.do">
 	<c:param name="method" value="newsEdit"></c:param>
 	<c:param name="returnUrl" value="${form.requestUrl}"/>
 </c:url>
@@ -13,7 +13,7 @@
 <div class="center1020">
 	<html:form action="/user/news" onsubmit="return false;" styleClass="mb1 in-mr1" styleId="${uiid}">
 		<input type="hidden" name="method" value="newsList"/>
-		<ui:button type="add" onclick="$$.ajax.loadContent('${createUrl}', this);"/>
+		<ui:button type="add" onclick="$$.ajax.loadContent('${urlCreate}', this);"/>
 
 		<input type="text" size="30" onkeypress="if ($$.keys.enterPressed(event)) { ${showCode} }" placeholder="${l.l('Filter by text')}" name="text" value="${form.param.text}" class="ml1"/>
 
@@ -47,18 +47,18 @@
 						&nbsp;<c:if test="${item.popup}">${l.l('Popup')}</c:if>
 
 						<%-- editing is currently unavailable because of personal messages to users; fix later when editing messages
-						 <c:url var="editUrl" value="${createUrl }">
+						 <c:url var="urlEdit" value="${urlCreate }">
 							<c:param name="id" value="${item.id}"/>
 						</c:url>
-						[ <a title="${l.l('Edit')}" href="#" onclick="$$.ajax.loadContent('${editUrl}'); return false;">${item.id}</a> ] --%>
+						[ <a title="${l.l('Edit')}" href="#" onclick="$$.ajax.loadContent('${urlEdit}'); return false;">${item.id}</a> ] --%>
 
 						[ ${item.id} ]
 
-						<c:url var="deleteUrl" value="news.do">
+						<c:url var="urlDelete" value="news.do">
 							<c:param name="method" value="newsDelete"></c:param>
 							<c:param name="id" value="${item.id}"/>
 						</c:url>
-						[ <a title="${l.l('Delete')}" href="#" onclick="if (confirm('Удалить новость?')) $$.ajax.post('${deleteUrl}').done(() => { ${showCode} }); return false;">X</a> ]
+						[ <a title="${l.l('Delete')}" href="#" onclick="if (confirm('Удалить новость?')) $$.ajax.post('${urlDelete}').done(() => { ${showCode} }); return false;">X</a> ]
 
 						<c:if test="${not empty item.groupIds}">
 							<br/>${l.l('Groups')}: ${u.getObjectTitles( ctxUserGroupList, item.groupIds ) }

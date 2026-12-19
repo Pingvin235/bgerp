@@ -1,22 +1,22 @@
 <%@ page contentType="text/html; charset=UTF-8"%>
 <%@ include file="/WEB-INF/jspf/taglibs.jsp"%>
 
-<c:url var="baseUrl" value="${form.requestURI}">
+<c:url var="urlBase" value="${form.requestURI}">
 	<c:param name="contractId" value="${form.param.contractId}"/>
 	<c:param name="billingId" value="${form.param.billingId}"/>
 	<c:param name="moduleId" value="${form.param.moduleId}"/>
 	<c:param name="returnUrl" value="${form.requestUrl}"/>
 </c:url>
 
-<c:url var="editUrl" value="${baseUrl}">
+<c:url var="urlEdit" value="${urlBase}">
 	<c:param name="method" value="accountEdit"/>
 </c:url>
 
-<c:url var="deleteUrl" value="${baseUrl}">
+<c:url var="urlDelete" value="${urlBase}">
 	<c:param name="method" value="accountDelete"/>
 </c:url>
 
-<ui:button type="add" onclick="$$.ajax.load('${editUrl}', this.parentNode)"/>
+<ui:button type="add" onclick="$$.ajax.load('${urlEdit}', this.parentNode)"/>
 
 <table class="data hl mt1">
 	<tr>
@@ -31,12 +31,12 @@
 	<c:forEach var="item" items="${frd.list}">
 		<tr>
 			<td class="nowrap">
-				<c:url var="url" value="${editUrl}">
+				<c:url var="url" value="${urlEdit}">
 					<c:param name="id" value="${item.id}"/>
 				</c:url>
 				<ui:button type="edit" styleClass="btn-small" onclick="$$.ajax.load('${url}', this.closest('table').parentNode)"/>
 
-				<c:url var="url" value="${deleteUrl}">
+				<c:url var="url" value="${urlDelete}">
 					<c:param name="id" value="${item.id}"/>
 				</c:url>
 				<ui:button type="del" styleClass="btn-small" onclick="$$.ajax.post('${url}').done(() => { $$.ajax.load('${form.requestUrl}', this.closest('table').parentNode) })"/>

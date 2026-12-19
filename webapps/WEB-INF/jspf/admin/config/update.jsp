@@ -1,7 +1,7 @@
 <%@ page contentType="text/html; charset=UTF-8"%>
 <%@ include file="/WEB-INF/jspf/taglibs.jsp"%>
 
-<c:url var="editUrl" value="/admin/config.do">
+<c:url var="urlEdit" value="/admin/config.do">
 	<c:param name="method" value="get"/>
 	<c:param name="id" value="${form.id}"/>
 	<c:param name="returnUrl" value="${form.returnUrl}"/>
@@ -52,21 +52,21 @@
 
 	<div class="mt1">
 		<c:set var="loadReturn" value="$$.ajax.load('${form.returnUrl}', $(this.form).parent())"/>
-		<c:set var="updateAllowed" value="${ctxUser.checkPerm('/admin/config:update')}"/>
+		<c:set var="allowedUpdate" value="${ctxUser.checkPerm('/admin/config:update')}"/>
 
-		<c:if test="${updateAllowed}">
+		<c:if test="${allowedUpdate}">
 			<ui:button type="ok" styleClass="mr1" onclick="$$.ajax.post(this).done(() => {${loadReturn}})"/>
 		</c:if>
 
 		<ui:button type="cancel" onclick="${loadReturn}"/>
 
-		<c:if test="${updateAllowed}">
+		<c:if test="${allowedUpdate}">
 			<span style="float: right;">
 				<button type="button" class="btn-grey mr1"
-					onclick="$$.ajax.post(this).done(() => $$.ajax.load('${editUrl}', $('#${formUiid}').parent()))"
+					onclick="$$.ajax.post(this).done(() => $$.ajax.load('${urlEdit}', $('#${formUiid}').parent()))"
 					title="${l.l('Save without leaving editor')}">${l.l('Save')}</button>
 				<button type="button" class="btn-grey"
-					onclick="$$.ajax.load('${editUrl}', $('#${formUiid}').parent());">${l.l('Restore')}</button>
+					onclick="$$.ajax.load('${urlEdit}', $('#${formUiid}').parent());">${l.l('Restore')}</button>
 			</span>
 		</c:if>
 	</div>

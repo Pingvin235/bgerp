@@ -86,13 +86,13 @@
 			</c:url>
 			<ui:button type="edit" styleClass="btn-small" onclick="$$.ajax.load('${url}', $('#${uiid}').parent())"/>
 
-			<c:url var="deleteUrl" value="/user/customer.do">
+			<c:url var="urlDelete" value="/user/customer.do">
 				<c:param name="method" value="customerDelete"/>
 				<c:param name="id" value="${customer.id}"/>
 			</c:url>
 
 			<ui:button type="del" styleClass="btn-small" onclick="
-				$$.ajax.post('${deleteUrl}').done(() => {
+				$$.ajax.post('${urlDelete}').done(() => {
 					$$.closeObject = null;
 					$$.shell.removeCommandDiv('customer-${customer.id}');
 					window.history.back();

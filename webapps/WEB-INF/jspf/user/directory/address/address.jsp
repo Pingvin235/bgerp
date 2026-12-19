@@ -125,7 +125,7 @@
 			<c:set var="data" value="${frd}"/>
 			<c:set var="searchMode" value="${form.param.searchMode}"/>
 
-			<c:set var="doUrl" value="/user/directory/address.do" scope="request"/>
+			<c:set var="urlDo" value="/user/directory/address.do" scope="request"/>
 			<c:choose>
 				<c:when test="${form.method eq 'addressGet'}">
 					<c:choose>

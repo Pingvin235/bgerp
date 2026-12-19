@@ -25,11 +25,11 @@ valueId - ID узла с value
 		<tr style="cursor: pointer; color: blue;" clientPackage="${item.clientPackage}" onClick="markOutTr(this); alert('Функционал в разработке.');" ${rowAttrs}>
 	</c:when>
 	<c:when test="${not empty url}">
-		<c:url var="billingActionUrl" value="${url.startsWith('/') ? url : '/user/plugin/bgbilling/proto/'.concat(url)}">
+		<c:url var="urlBillingAction" value="${url.startsWith('/') ? url : '/user/plugin/bgbilling/proto/'.concat(url)}">
 			<c:param name="billingId" value="${contract.billingId}"/>
 			<c:param name="contractId" value="${contract.id}"/>
 		</c:url>
-		<tr style="cursor: pointer;" onClick="markOutTr(this); $$.ajax.load('${billingActionUrl}', $('#${contractTreeId} #content'));" ${rowAttrs}>
+		<tr style="cursor: pointer;" onClick="markOutTr(this); $$.ajax.load('${urlBillingAction}', $('#${contractTreeId} #content'));" ${rowAttrs}>
 	</c:when>
 	<c:otherwise>
 		<tr ${rowAttrs}>

@@ -1,13 +1,13 @@
 <%@ page contentType="text/html; charset=UTF-8"%>
 <%@ include file="/WEB-INF/jspf/taglibs.jsp"%>
 
-<c:set var="editAllowed" value="${ctxUser.checkPerm('${form.requestURI}:entityGet')}"/>
-<c:set var="deleteAllowed" value="${ctxUser.checkPerm('${form.requestURI}:entityDelete')}"/>
-<c:set var="changeAllowed" value="${editAllowed or deleteAllowed}"/>
+<c:set var="allowedEdit" value="${ctxUser.checkPerm('${form.requestURI}:entityGet')}"/>
+<c:set var="allowedDelete" value="${ctxUser.checkPerm('${form.requestURI}:entityDelete')}"/>
+<c:set var="allowedChange" value="${allowedEdit or allowedDelete}"/>
 
 <html:form action="${form.requestURI}">
 	<html:hidden property="method"/>
-	<c:if test="${editAllowed}">
+	<c:if test="${allowedEdit}">
 		<c:url var="url" value="${form.requestURI}">
 			<c:param name="method" value="entityGet"/>
 			<c:param name="returnUrl" value="${form.requestUrl}"/>
@@ -20,7 +20,7 @@
 
 <table class="data hl mt1">
 	<tr>
-		<c:if test="${changeAllowed}">
+		<c:if test="${allowedChange}">
 			<td width="1em"></td>
 		</c:if>
 		<td width="30em">ID</td>
@@ -28,9 +28,9 @@
 	</tr>
 	<c:forEach var="item" items="${frd.list}">
 		<tr>
-			<c:if test="${changeAllowed}">
+			<c:if test="${allowedChange}">
 				<td class="nowrap">
-					<c:if test="${editAllowed}">
+					<c:if test="${allowedEdit}">
 						<c:url var="url" value="${form.requestURI}">
 							<c:param name="method" value="entityGet"/>
 							<c:param name="returnUrl" value="${form.requestUrl}"/>
@@ -38,7 +38,7 @@
 						</c:url>
 						<ui:button type="edit" styleClass="btn-small" onclick="$$.ajax.load('${url}', $(this).closest('table').parent(), {control: this})"/>
 					</c:if>
-					<c:if test="${deleteAllowed}">
+					<c:if test="${allowedDelete}">
 						<c:url var="url" value="${form.requestURI}">
 							<c:param name="method" value="entityDelete"/>
 							<c:param name="id" value="${item.id}"/>

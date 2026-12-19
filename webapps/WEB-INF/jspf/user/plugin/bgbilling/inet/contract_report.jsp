@@ -34,8 +34,8 @@
 	</script>
 </html:form>
 
-<c:set var="closeAllowed" value="${ctxUser.checkPerm('/user/plugin/bgbilling/proto/inet:connectionClose')}"/>
-<c:set var="finishAllowed" value="${ctxUser.checkPerm('/user/plugin/bgbilling/proto/inet:connectionFinish')}"/>
+<c:set var="allowedClose" value="${ctxUser.checkPerm('/user/plugin/bgbilling/proto/inet:connectionClose')}"/>
+<c:set var="allowedFinish" value="${ctxUser.checkPerm('/user/plugin/bgbilling/proto/inet:connectionFinish')}"/>
 
 <c:if test="${not empty frd.list}">
 	<table class="data mt1 hl">
@@ -58,11 +58,11 @@
 		<c:forEach var="item" items="${frd.list}">
 			<tr>
 				<td>
-					<c:if test="${closeAllowed or finishAllowed}">
+					<c:if test="${allowedClose or allowedFinish}">
 						<u:sc>
 							<c:set var="menuUiid" value="${u:uiid()}"/>
 							<ui:popup-menu id="${menuUiid}">
-								<c:if test="${closeAllowed}">
+								<c:if test="${allowedClose}">
 									<c:url var="url" value="/user/plugin/bgbilling/proto/inet.do">
 										<c:param name="method" value="connectionClose"/>
 										<c:param name="billingId" value="${form.param.billingId}"/>
@@ -77,7 +77,7 @@
 										</a>
 									</li>
 								</c:if>
-								<c:if test="${finishAllowed}">
+								<c:if test="${allowedFinish}">
 									<c:url var="url" value="/user/plugin/bgbilling/proto/inet.do">
 										<c:param name="method" value="connectionFinish"/>
 										<c:param name="billingId" value="${form.param.billingId}"/>

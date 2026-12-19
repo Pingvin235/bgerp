@@ -29,14 +29,14 @@
 		<c:if test="${not empty createAllowedProcessList}">
 			<div style="white-space: nowrap;">
 				<c:forEach var="type" items="${createAllowedProcessList}">
-					<c:url var="createUrl" value="process.do">
+					<c:url var="urlCreate" value="process.do">
 						<c:param name="method" value="processCreate"/>
 						<c:param name="typeId" value="${type.id}"/>
 					</c:url>
 
 					<c:set var="showEditor">$('#processQueueShow').hide(); $('#processQueueEditProcess').show();</c:set>
 					<c:set var="createCommand">
-						$$.ajax.post('${createUrl}').done((result) => { $$.ajax.load('process.do?wizard=1&id=' + result.data.process.id, $('#processQueueEditProcess')); ${showEditor} });
+						$$.ajax.post('${urlCreate}').done((result) => { $$.ajax.load('process.do?wizard=1&id=' + result.data.process.id, $('#processQueueEditProcess')); ${showEditor} });
 					</c:set>
 
 					<button type="button" class="btn-green ml1" onclick="${createCommand}">${type.title}</button>

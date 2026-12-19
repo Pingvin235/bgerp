@@ -215,7 +215,7 @@
 						<%@ include file="editor_buttons.jsp"%>
 					</html:form>
 
-					<c:url var="readUrl" value="${form.requestURI}">
+					<c:url var="urlRead" value="${form.requestURI}">
 						<c:param name="method" value="messageUpdateRead"/>
 						<c:param name="id" value="${message.id}"/>
 					</c:url>
@@ -248,7 +248,7 @@
 
 							<c:if test="${messageType.readable and message.read and ctxUser.checkPerm('/user/message:messageUpdateRead')}">
 								<li><a href="#" onclick="
-									$$.ajax.post('${readUrl}&value=0').done(() => {
+									$$.ajax.post('${urlRead}&value=0').done(() => {
 										$$.ajax.load('${form.requestUrl}', $('#${editorContainerUiid}').parent());
 									});
 									">${l.l('Mark as unread')}</a></li>
@@ -291,7 +291,7 @@
 
 							<c:remove var="answerCommand"/>
 							<c:if test="${message.incoming and messageType.answerSupport}">
-								<c:url var="answerUrl" value="${form.requestURI}">
+								<c:url var="urlAnswer" value="${form.requestURI}">
 									<c:param name="method" value="processMessageCreateEdit"/>
 									<c:param name="returnChildUiid" value="${editorContainerUiid}"/>
 									<c:param name="returnUrl" value="${form.requestUrl}"/>
@@ -300,7 +300,7 @@
 								</c:url>
 
 								<c:set var="answerCommand" value="$$.ajax
-										.load('${answerUrl}', $('#${editorContainerUiid}'))
+										.load('${urlAnswer}', $('#${editorContainerUiid}'))
 										.done(function () {$(window).scrollTop(150)});"/>
 
 								<li><a href="#" onclick="${answerCommand}return false;">${l.l('Replay')}</a></li>
@@ -308,7 +308,7 @@
 
 							<c:if test="${form.user.id == message.userId or ctxUser.checkPerm(ACTION_MODIFY_NOT_OWNED)}">
 								<c:if test="${messageType.isEditable(message) and ctxUser.checkPerm('/user/message:processMessageEdit')}">
-									<c:url var="editUrl" value="${form.requestURI}">
+									<c:url var="urlEdit" value="${form.requestURI}">
 										<c:param name="method" value="processMessageEdit"/>
 										<c:param name="id" value="${message.id}"/>
 										<c:param name="processId" value="${message.processId}"/>
@@ -317,13 +317,13 @@
 									</c:url>
 
 									<li><a href="#" onclick="$$.lock.add('${message.lockEdit}').done(() => {
-											$$.ajax.load('${editUrl}', $('#${editorContainerUiid}')).done(() => $(window).scrollTop(150));
+											$$.ajax.load('${urlEdit}', $('#${editorContainerUiid}')).done(() => $(window).scrollTop(150));
 										});
 										return false;">${l.l('Edit')}</a></li>
 								</c:if>
 
 								<c:if test="${messageType.isRemovable(message) and ctxUser.checkPerm('/user/message:processMessageDelete')}">
-									<c:url var="deleteUrl" value="${form.requestURI}">
+									<c:url var="urlDelete" value="${form.requestURI}">
 										<c:param name="method" value="processMessageDelete"/>
 										<c:param name="id" value="${message.id}"/>
 									</c:url>
@@ -331,7 +331,7 @@
 									<li>
 										<a href="#" onclick="
 										if (confirm('${l.l('Delete the message?')}'))
-											$$.ajax.post('${deleteUrl}').done(() => {
+											$$.ajax.post('${urlDelete}').done(() => {
 												$$.ajax.load('${form.requestUrl}', $('#${formUiid}').parent());
 											});
 										return false;
@@ -345,7 +345,7 @@
 
 					<c:if test="${messageType.readable and message.unread and ctxUser.checkPerm('/user/message:messageUpdateRead')}">
 						<button class="btn-white icon mr05" title="${l.l('Mark as read')}" onclick="
-							$$.ajax.post('${readUrl}&value=1').done(() => {
+							$$.ajax.post('${urlRead}&value=1').done(() => {
 								$$.ajax.load('${form.requestUrl}', $('#${formUiid}').parent());
 							});
 						"><i class="ti-eye"></i></button>

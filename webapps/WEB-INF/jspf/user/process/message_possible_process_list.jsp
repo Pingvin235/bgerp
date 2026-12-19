@@ -19,7 +19,7 @@
 	<ui:page-control nextCommand="; ${sendCommand}"/>
 </html:form>
 
-<c:url var="updateProcessUrl" value="/user/message.do">
+<c:url var="urlUpdateProcess" value="/user/message.do">
 	<c:param name="method" value="messageUpdateProcess"/>
 	<c:param name="messageTypeId" value="${form.param.messageTypeId}"/>
 	<c:param name="messageId" value="${form.param.messageId}"/>
@@ -40,7 +40,7 @@
 		<%-- on empty color value expected to be ignored by browser --%>
 		<tr style="background-color: ${color}">
 			<td>
-				<c:url var="url" value="${updateProcessUrl}">
+				<c:url var="url" value="${urlUpdateProcess}">
 					<c:param name="processId" value="${process.id}"/>
 				</c:url>
 				<button class="btn-white btn-small icon" onclick="

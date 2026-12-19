@@ -13,21 +13,21 @@
 	</tr>
 	<c:forEach var="item" items="${parameterList}">
 		<tr>
-			<c:url var="editUrl" value="/admin/directory.do">
+			<c:url var="urlEdit" value="/admin/directory.do">
 				<c:param name="method" value="parameterGroupGet"/>
 				<c:param name="returnUrl" value="${form.requestUrl}"/>
 				<c:param name="directoryId" value="${form.param.directoryId}"/>
 				<c:param name="id" value="${item.id}"/>
 			</c:url>
 
-			<c:url var="deleteUrl" value="/admin/directory.do">
+			<c:url var="urlDelete" value="/admin/directory.do">
 				<c:param name="method" value="parameterGroupDelete"/>
 				<c:param name="id" value="${item.id}"/>
 			</c:url>
 
 			<td nowrap="nowrap">
-				<ui:button type="edit" styleClass="btn-small" onclick="$$.ajax.loadContent('${editUrl}', this)"/>
-				<ui:button type="del" styleClass="btn-small" onclick="$$.ajax.post('${deleteUrl}', {control: this}).done(() => $$.ajax.loadContent('${form.requestUrl}', this))"/>
+				<ui:button type="edit" styleClass="btn-small" onclick="$$.ajax.loadContent('${urlEdit}', this)"/>
+				<ui:button type="del" styleClass="btn-small" onclick="$$.ajax.post('${urlDelete}', {control: this}).done(() => $$.ajax.loadContent('${form.requestUrl}', this))"/>
 			</td>
 
 			<td>${item.id}</td>

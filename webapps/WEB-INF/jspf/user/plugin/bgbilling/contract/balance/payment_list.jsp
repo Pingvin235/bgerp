@@ -5,7 +5,7 @@
 
 <c:set var="uiid" value="${u:uiid()}"/>
 
-<c:url var="createUrl" value="${form.requestURI}">
+<c:url var="urlCreate" value="${form.requestURI}">
 	<c:param name="method" value="balanceEditor" />
 	<c:param name="billingId" value="${form.param.billingId}" />
 	<c:param name="contractId" value="${form.param.contractId}" />
@@ -13,7 +13,7 @@
 	<c:param name="returnUrl" value="${form.requestUrl}" />
 </c:url>
 
-<ui:button type="add" title="Добавить платёж" onclick="$$.ajax.load('${createUrl}', $('#${uiid}').parent())"/>
+<ui:button type="add" title="Добавить платёж" onclick="$$.ajax.load('${urlCreate}', $('#${uiid}').parent())"/>
 <c:set var="cashcheck" value="${ctxPluginManager.pluginMap['bgbilling'].dbInfoManager.dbInfoMap[form.param.billingId].pluginSet.contains( 'ru.bitel.bgbilling.plugins.cashcheck' ) }"/>
 
 <table class="data hl mt1" id="${uiid}">

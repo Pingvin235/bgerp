@@ -63,23 +63,23 @@
 	</tr>
 	<c:forEach var="item" items="${frd.list}">
 		<tr>
-			<c:url var="editUrl" value="/admin/user.do">
+			<c:url var="urlEdit" value="/admin/user.do">
 				<c:param name="method" value="userGet"/>
 				<c:param name="id" value="${item.id}"/>
 				<c:param name="returnUrl" value="${form.requestUrl}"/>
 			</c:url>
-			<c:url var="deleteUrl" value="/admin/user.do">
+			<c:url var="urlDelete" value="/admin/user.do">
 				<c:param name="method" value="userDelete"/>
 				<c:param name="id" value="${item.id}"/>
 			</c:url>
 
 			<td nowrap="nowrap">
 				<c:if test="${item.status ne STATUS_EXTERNAL}">
-					<ui:button type="edit" styleClass="btn-small" onclick="$$.ajax.loadContent('${editUrl}', this)"/>
+					<ui:button type="edit" styleClass="btn-small" onclick="$$.ajax.loadContent('${urlEdit}', this)"/>
 				</c:if>
 				<ui:button type="del" styleClass="btn-small" onclick="
 					$$.ajax
-						.post('${deleteUrl}', {control: this})
+						.post('${urlDelete}', {control: this})
 						.done(() => $$.ajax.loadContent('${form.requestUrl}', this))"/>
 
 				<c:set var="user" scope="request" value="${item}"/>

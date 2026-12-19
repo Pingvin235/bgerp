@@ -51,7 +51,7 @@
 	<c:forEach var="item" items="${frd.list}">
 		<c:set var="item" value="${item}" scope="request"/>
 
-		<c:url var="deleteAjaxUrl" value="/user/link.do">
+		<c:url var="urlDeleteAjax" value="/user/link.do">
 			<c:param name="method" value="deleteLink"/>
 			<c:param name="objectType" value="process"/>
 			<c:param name="id" value="${form.id}"/>
@@ -62,7 +62,7 @@
 		<%-- scope="request", for jsp:include --%>
 		<c:set var="delButton" scope="request">
 			<ui:button type="del" styleClass="btn-small"
-						onclick="$$.ajax.post('${deleteAjaxUrl}').done(() =>{ $$.ajax.load('${form.requestUrl}', $('#${uiid}').parent()); })"/>
+						onclick="$$.ajax.post('${urlDeleteAjax}').done(() =>{ $$.ajax.load('${form.requestUrl}', $('#${uiid}').parent()); })"/>
 		</c:set>
 
 		<c:set var="customerLinkRole" value="${customerLinkRoleConfig.map[item.linkObjectType]}"/>

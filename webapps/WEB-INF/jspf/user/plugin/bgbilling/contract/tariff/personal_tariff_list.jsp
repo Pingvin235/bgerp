@@ -21,18 +21,18 @@
 
 	<c:forEach var="personalTariff" items="${frd.personalTariffList}">
 		<tr>
-			<c:url var="eUrl" value="${url}">
+			<c:url var="urlE" value="${url}">
 				<c:param name="id" value="${personalTariff.id}"/>
 			</c:url>
 
-			<c:url var="delUrl" value="/user/plugin/bgbilling/proto/contractTariff.do">
+			<c:url var="urlDel" value="/user/plugin/bgbilling/proto/contractTariff.do">
 				<c:param name="method" value="deletePersonalTariff"/>
 				<c:param name="billingId" value="${form.param.billingId}"/>
 				<c:param name="id" value="${personalTariff.id}"/>
 			</c:url>
 			<td nowrap="nowrap">
-				<ui:button type="edit" styleClass="btn-small" onclick="$$.ajax.load('${eUrl}', $('#${uiid}').parent())"/>
-				<ui:button type="del" styleClass="btn-small" onclick="$$.ajax.post('${delUrl}').done(() => $$.ajax.load('${form.requestUrl}',$('#${uiid}').parent()))"/>
+				<ui:button type="edit" styleClass="btn-small" onclick="$$.ajax.load('${urlE}', $('#${uiid}').parent())"/>
+				<ui:button type="del" styleClass="btn-small" onclick="$$.ajax.post('${urlDel}').done(() => $$.ajax.load('${form.requestUrl}',$('#${uiid}').parent()))"/>
 			</td>
 
 			<td align="center" nowrap="nowrap">${personalTariff.pos}</td>

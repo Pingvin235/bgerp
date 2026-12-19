@@ -16,7 +16,7 @@
 	</tr>
 	<c:forEach var="item" items="${frd.list}">
 		<tr>
-			<c:url var="editUrl" value="${doUrl}">
+			<c:url var="urlEdit" value="${urlDo}">
 				<c:param name="method" value="addressGet"/>
 				<c:param name="returnUrl" value="${form.requestUrl}"/>
 				<c:param name="selectTab" value="${form.param.selectTab}"/>
@@ -28,7 +28,7 @@
 				<c:param name="addressHouseId" value="${item.id}"/>
 			</c:url>
 
-			<c:url var="delUrl" value="${doUrl}">
+			<c:url var="urlDel" value="${urlDo}">
 				<c:param name="method" value="addressDelete"/>
 				<c:param name="addressHouseId" value="${item.id}"/>
 			</c:url>

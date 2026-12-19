@@ -82,7 +82,7 @@
 									placeholder="${l.l('House')}" title="${l.l('House')}" style="width: 100%" />
 							</div>
 							<p:check action="/user/directory/address:addressUpdate">
-								<c:url var="addUrl" value="/user/directory/address.do">
+								<c:url var="urlAdd" value="/user/directory/address.do">
 									<c:param name="method" value="addressUpdate" />
 									<c:param name="addressHouseId" value="0" />
 								</c:url>
@@ -100,7 +100,7 @@
 										return;
 									}
 
-									const url = '${addUrl}&addressItemId=' + streetId + '&house=' + encodeURIComponent(house);
+									const url = '${urlAdd}&addressItemId=' + streetId + '&house=' + encodeURIComponent(house);
 									$$.ajax.post(url).done(() => alert('${l.l("House added")}'));
 								</c:set>
 								<div style="display: table-cell;">

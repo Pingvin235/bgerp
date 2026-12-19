@@ -5,13 +5,13 @@
 
 <c:set var="showCode" value="$$.ajax.loadContent($('#${uiid}'));"/>
 
-<c:url var="getUrl" value="/user/plugin/dispatch/dispatch.do">
+<c:url var="urlGet" value="/user/plugin/dispatch/dispatch.do">
 	<c:param name="method" value="messageGet"/>
 	<c:param name="returnUrl" value="${form.requestUrl}"/>
 </c:url>
 
 <html:form action="/user/plugin/dispatch/dispatch" styleClass="in-mr1 in-mb1" styleId="${uiid}" style="vertical-align: middle;">
-	<ui:button type="add" onclick="$$.ajax.loadContent('${getUrl}');"/>
+	<ui:button type="add" onclick="$$.ajax.loadContent('${urlGet}');"/>
 
 	<input type="hidden" name="method" value="messageList"/>
 
@@ -32,17 +32,17 @@
 	</tr>
 	<c:forEach var="item" items="${frd.list}">
 		<tr>
-		 	<c:url var="editUrl" value="${getUrl}">
+			<c:url var="urlEdit" value="${urlGet}">
 				<c:param name="id" value="${item.id}"/>
 			</c:url>
-			<c:url var="delUrl" value="/user/plugin/dispatch/dispatch.do">
+			<c:url var="urlDel" value="/user/plugin/dispatch/dispatch.do">
 				<c:param name="method" value="messageDelete"/>
 				<c:param name="id" value="${item.id}"/>
 			</c:url>
 
 			<td nowrap="nowrap">
-				<ui:button type="edit" styleClass="btn-small" onclick="$$.ajax.loadContent('${editUrl}')"/>
-				<ui:button type="del" styleClass="btn-small" onclick="$$.ajax.post('${delUrl}').done(() => { ${showCode} })"/>
+				<ui:button type="edit" styleClass="btn-small" onclick="$$.ajax.loadContent('${urlEdit}')"/>
+				<ui:button type="del" styleClass="btn-small" onclick="$$.ajax.post('${urlDel}').done(() => { ${showCode} })"/>
 			</td>
 			<td>${item.id}</td>
 			<td>${item.title}</td>

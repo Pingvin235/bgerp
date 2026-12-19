@@ -8,11 +8,11 @@
 	<c:param name="billingId" value="${form.param.billingId}"/>
 	<c:param name="returnUrl" value="${form.requestUrl}"/>
 </c:url>
-<c:url var="addUrl" value="${url}">
+<c:url var="urlAdd" value="${url}">
 	<c:param name="method" value="getScript"/>
 	<c:param name="scriptId" value="-1"/>
 </c:url>
-<ui:button type="add" styleClass="btn-green mb1" onclick="$$.ajax.load('${addUrl}', $('#${uiid}').parent())"/>
+<ui:button type="add" styleClass="btn-green mb1" onclick="$$.ajax.load('${urlAdd}', $('#${uiid}').parent())"/>
 
 <div id="${uiid}">
 	<table class="data hl">
@@ -26,17 +26,17 @@
 		<c:forEach var="script" items="${frd.scriptList}" varStatus="status">
 			<tr>
 				<td class="nowrap">
-					<c:url var="editUrl" value="${url}">
+					<c:url var="urlEdit" value="${url}">
 						<c:param name="method" value="getScript"/>
 						<c:param name="scriptId" value="${script.id}"/>
 					</c:url>
-					<ui:button type="edit" styleClass="btn-small" onclick="$$.ajax.load('${editUrl}', $('#${uiid}').parent())"/>
+					<ui:button type="edit" styleClass="btn-small" onclick="$$.ajax.load('${urlEdit}', $('#${uiid}').parent())"/>
 
-					<c:url var="delUrl" value="${url}">
+					<c:url var="urlDel" value="${url}">
 						<c:param name="method" value="deleteScript"/>
 						<c:param name="scriptId" value="${script.id}"/>
 					</c:url>
-					<ui:button type="del" styleClass="btn-small" onclick="$$.ajax.post('${delUrl}').done(() => $$.ajax.load('${form.requestUrl}', $('#${uiid}').parent()))"/>
+					<ui:button type="del" styleClass="btn-small" onclick="$$.ajax.post('${urlDel}').done(() => $$.ajax.load('${form.requestUrl}', $('#${uiid}').parent()))"/>
 				</td>
 				<td class="nowrap" >${script.script}</td>
 				<td align="center" class="nowrap">${script.period}</td>

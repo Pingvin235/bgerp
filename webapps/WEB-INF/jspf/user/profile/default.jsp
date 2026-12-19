@@ -104,13 +104,13 @@
 			</p:check>
 
 			<p:check action="/user/news:newsEdit">
-				<c:url var="createUrl" value="/user/news.do">
+				<c:url var="urlCreate" value="/user/news.do">
 					<c:param name="method" value="newsEdit"/>
 					<c:param name="requestUserId" value="${requestUserId}"/>
 					<c:param name="returnUrl" value="${form.requestUrl}"/>
 				</c:url>
 
-				<button class="btn-grey mt1" type="button" onclick="$$.ajax.loadContent('${createUrl}', this);">${l.l('Send personal news')}</button>
+				<button class="btn-grey mt1" type="button" onclick="$$.ajax.loadContent('${urlCreate}', this);">${l.l('Send personal news')}</button>
 			</p:check>
 		</c:otherwise>
 	</c:choose>

@@ -184,11 +184,11 @@
 				Биллинг: <b>${ctxPluginManager.pluginMap['bgbilling'].dbInfoManager.dbInfoMap[billingId].title}</b>
 			</div>
 			<div>
-				<c:url var="openUrl" value="${url}">
+				<c:url var="urlOpen" value="${url}">
 					<c:param name="method" value="bgbillingOpenContract" />
 				</c:url>
 
-				<button type="button" class="btn-white btn-small" onclick="$$.ajax.post('${openUrl}')">Открыть в биллинге</button>
+				<button type="button" class="btn-white btn-small" onclick="$$.ajax.post('${urlOpen}')">Открыть в биллинге</button>
 			</div>
 		</c:if>
 	</div>

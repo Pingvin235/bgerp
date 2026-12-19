@@ -57,14 +57,14 @@
 		<button type="button" class="btn-grey mr1"  onclick="${saveCommand}.done(() => ${returnCommand})">OK</button>
 		<button type="button" class="btn-white" onclick="${returnCommand}">${l.l('Cancel')}</button>
 
-		<c:url var="editUrl" value="/admin/process/queue.do">
+		<c:url var="urlEdit" value="/admin/process/queue.do">
 			<c:param name="method" value="queueGet"/>
 			<c:param name="returnUrl" value="${form.returnUrl}"/>
 		</c:url>
 
 		<button type="button" class="btn-grey" onclick="
 				${saveCommand}.done((result) => {
-					$$.ajax.load('${editUrl}&id=' + result.data.queue.id, $(this.form).parent())
+					$$.ajax.load('${urlEdit}&id=' + result.data.queue.id, $(this.form).parent())
 				})"
 			style="float: right;" title="${l.l('Save without leaving editor')}">${l.l('Save')}</button>
 	</div>

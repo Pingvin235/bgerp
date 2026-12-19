@@ -13,7 +13,7 @@
 	</tr>
 	<c:forEach var="item" items="${frd.list}">
 		<tr>
-			<c:url var="editUrl" value="${doUrl}">
+			<c:url var="urlEdit" value="${urlDo}">
 				<c:param name="method" value="addressGet"/>
 				<c:param name="returnUrl" value="${form.requestUrl}"/>
 				<c:param name="selectTab" value="${form.param.selectTab}"/>
@@ -23,7 +23,7 @@
 				<c:param name="addressCityTitle" value="${form.param.addressCityTitle}"/>
 			</c:url>
 
-			<c:url var="delUrl" value="${doUrl}">
+			<c:url var="urlDel" value="${urlDo}">
 				<c:param name="method" value="addressDelete"/>
 				<c:param name="selectTab" value="${form.param.selectTab}"/>
 				<c:param name="addressItemId" value="${item.id}"/>
@@ -36,7 +36,7 @@
 
 			<c:choose>
 				<c:when test="${form.param.selectTab eq 'street'}">
-					<c:url var="url" value="${doUrl}">
+					<c:url var="url" value="${urlDo}">
 						<c:param name="selectTab" value="${form.param.selectTab}"/>
 						<c:param name="addressItemId" value="${item.id}"/>
 						<c:param name="searchMode" value="house"/>

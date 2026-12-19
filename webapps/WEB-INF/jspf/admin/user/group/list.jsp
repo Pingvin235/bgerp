@@ -65,21 +65,21 @@
 	</tr>
 	<c:forEach var="item" items="${frd.list}">
 		<tr>
-			<c:url var="editUrl" value="/admin/user.do">
+			<c:url var="urlEdit" value="/admin/user.do">
 				<c:param name="method" value="groupGet"/>
 				<c:param name="id" value="${item.id}"/>
 				<c:param name="parentGroupId" value="${item.parentId}"/>
 				<c:param name="returnUrl" value="${form.requestUrl}"/>
 			</c:url>
-			<c:url var="deleteUrl" value="/admin/user.do">
+			<c:url var="urlDelete" value="/admin/user.do">
 				<c:param name="method" value="groupDelete"/>
 				<c:param name="id" value="${item.id}"/>
 			</c:url>
 			<td nowrap="nowrap">
-				<ui:button type="edit" styleClass="btn-small" onclick="$$.ajax.loadContent('${editUrl}', this)"/>
+				<ui:button type="edit" styleClass="btn-small" onclick="$$.ajax.loadContent('${urlEdit}', this)"/>
 				<ui:button type="del" styleClass="btn-small" onclick="
 					$$.ajax
-						.post('${deleteUrl}', {control: this})
+						.post('${urlDelete}', {control: this})
 						.done(() => $$.ajax.loadContent('${form.requestUrl}', this))"/>
 
 				<ui:button type="cut" styleClass="btn-small"

@@ -2,19 +2,19 @@
 <%@ include file="/WEB-INF/jspf/taglibs.jsp"%>
 
 <tr>
-	<c:url var="editUrl" value="/admin/config.do">
+	<c:url var="urlEdit" value="/admin/config.do">
 		<c:param name="method" value="get"/>
 		<c:param name="id" value="${item.id}"/>
 		<c:param name="returnUrl" value="${form.requestUrl}"/>
 	</c:url>
-	<c:url var="deleteUrl" value="/admin/config.do">
+	<c:url var="urlDelete" value="/admin/config.do">
 		<c:param name="method" value="delete"/>
 		<c:param name="id" value="${item.id}"/>
 	</c:url>
 
 	<td nowrap="nowrap">
-		<ui:button type="edit" styleClass="btn-small" onclick="$$.ajax.loadContent('${editUrl}', this)"/>
-		<ui:button type="del" styleClass="btn-small" onclick="$$.ajax.post('${deleteUrl}').done(() => $$.ajax.loadContent('${form.requestUrl}', this))"/>
+		<ui:button type="edit" styleClass="btn-small" onclick="$$.ajax.loadContent('${urlEdit}', this)"/>
+		<ui:button type="del" styleClass="btn-small" onclick="$$.ajax.post('${urlDelete}').done(() => $$.ajax.loadContent('${form.requestUrl}', this))"/>
 	</td>
 
 	<td>${item.id}</td>

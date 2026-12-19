@@ -39,7 +39,7 @@
 		<tr openUrl="${url}">
 			<c:if test="${allowLinkDelete}">
 				<td class="min">
-					<c:url var="deleteUrl" value="${form.requestURI}">
+					<c:url var="urlDelete" value="${form.requestURI}">
 						<c:param name="method" value="linkProcessDelete"/>
 						<c:param name="linkedObjectType" value="${item.first}"/>
 
@@ -56,7 +56,7 @@
 					</c:url>
 
 					<ui:button type="del" styleClass="btn-small" onclick="
-						$$.ajax.post('${deleteUrl}').done(() => {
+						$$.ajax.post('${urlDelete}').done(() => {
 							$$.ajax.load('${form.requestUrl}', $('#${uiid}').parent());
 						})
 					"/>

@@ -3,7 +3,7 @@
 
 <c:set var="uiid" value="${u:uiid()}"/>
 
-<c:url var="showUrl" value="/user/plugin/blow/board.do">
+<c:url var="urlShow" value="/user/plugin/blow/board.do">
 	<c:param name="method" value="show"/>
 </c:url>
 
@@ -23,14 +23,14 @@
 	widthTextValue="15em"
 	prefixText="${l.l('Board')}:"
 	list="${frd.boards}"
-	onChange="$$.ajax.loadContent('${showUrl}&id=' + this.value, this)"/>
+	onChange="$$.ajax.loadContent('${urlShow}&id=' + this.value, this)"/>
 
 <shell:state moveSelector="#${uiid}" help="plugin/pln/blow#usage"/>
 
 <shell:title text="${l.l('Blow Board')}"/>
 
 <c:if test="${boardId gt 0}">
-	<c:url var="url" value="${showUrl}">
+	<c:url var="url" value="${urlShow}">
 		<c:param name="id" value="${boardId}"/>
 	</c:url>
 	<c:import url="${url}"/>

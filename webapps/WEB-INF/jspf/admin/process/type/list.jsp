@@ -71,23 +71,23 @@
 			<%-- loading the type from cache allows retrieving the number of subtypes --%>
 			<c:set var="item" value="${ctxProcessTypeMap[item.id]}"/>
 
-			<c:url var="editUrl" value="${form.requestURI}">
+			<c:url var="urlEdit" value="${form.requestURI}">
 				<c:param name="method" value="typeGet"/>
 				<c:param name="id" value="${item.id}"/>
 				<c:param name="returnUrl" value="${form.requestUrl}"/>
 				<c:param name="parentTypeId" value="${form.param.parentTypeId}"/>
 			</c:url>
-			<c:url var="deleteUrl" value="${form.requestURI}">
+			<c:url var="urlDelete" value="${form.requestURI}">
 				<c:param name="method" value="typeDelete"/>
 				<c:param name="id" value="${item.id}"/>
 				<c:param name="parentTypeId" value="${form.param.parentTypeId}"/>
 			</c:url>
 
 			<td nowrap="nowrap">
-				<ui:button type="edit" styleClass="btn-small" onclick="$$.ajax.loadContent('${editUrl}', this)"/>
+				<ui:button type="edit" styleClass="btn-small" onclick="$$.ajax.loadContent('${urlEdit}', this)"/>
 				<ui:button type="del" styleClass="btn-small" onclick="
 					$$.ajax
-						.post('${deleteUrl}', {control: this})
+						.post('${urlDelete}', {control: this})
 						.done(() => $$.ajax.loadContent('${form.requestUrl}', this) )"/>
 
 				<ui:button type="cut" styleClass="btn-small"
@@ -137,23 +137,23 @@
 				<div class="buttons">
 					<c:set var="hideButtonsScript">$(this).closest('.buttons').hide();</c:set>
 					<p:check action="/admin/process:typeUsed">
-						<c:url var="showUrl" value="${form.requestURI}">
+						<c:url var="urlShow" value="${form.requestURI}">
 							<c:param name="method" value="typeUsed" />
 							<c:param name="typeId" value="${item.id}" />
 						</c:url>
 
 						<button type="button" class="btn-grey btn-small icon" title="${l.l('Using queues')}"
-							onclick="${hideButtonsScript} $$.ajax.load('${showUrl}', $('#${showId}'));"><i class="ti-search"></i></button>
+							onclick="${hideButtonsScript} $$.ajax.load('${urlShow}', $('#${showId}'));"><i class="ti-search"></i></button>
 					</p:check>
 					<p:check action="/admin/process:typeCopy">
-						<c:url var="showUrl" value="${form.requestURI}">
+						<c:url var="urlShow" value="${form.requestURI}">
 							<c:param name="method" value="typeCopy" />
 							<c:param name="id" value="${item.id}"/>
 							<c:param name="parentId" value="${form.param.parentTypeId}"/>
 						</c:url>
 
 						<button type="button" class="btn-white btn-small icon" title="${l.l('Copy properties from another type')}"
-							onclick="${hideButtonsScript} $$.ajax.load('${showUrl}', $('#${showId}'));"><i class="ti-import"></i></button>
+							onclick="${hideButtonsScript} $$.ajax.load('${urlShow}', $('#${showId}'));"><i class="ti-import"></i></button>
 					</p:check>
 				</div>
 				<div id="${showId}" class="editor"></div>

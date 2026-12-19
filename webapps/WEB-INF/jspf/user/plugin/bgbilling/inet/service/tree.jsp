@@ -36,31 +36,31 @@
 			<td>${item.id}</td>
 
 			<td nowrap="nowrap">
-				<c:url var="serviceMenuUrl" value="${url}">
+				<c:url var="urlServiceMenu" value="${url}">
 					<c:param name="method" value="serviceMenu"/>
 					<c:param name="id" value="${item.id}"/>
 					<c:param name="deviceId" value="${item.deviceId}"/>
 				</c:url>
 				<ui:button type="more" styleClass="btn-small menu" title="Управление состоянием" onclick="
 					$$.ajax
-						.load('${serviceMenuUrl}', document.getElementById('${uiidMenu}'), {control: this})
+						.load('${urlServiceMenu}', document.getElementById('${uiidMenu}'), {control: this})
 						.done(() => $$.ui.menuInit($(this), $('#${uiidMenu}'), 'left', true));
 				"/>
 
-				<c:url var="editUrl" value="${url}">
+				<c:url var="urlEdit" value="${url}">
 					<c:param name="method" value="serviceGet"/>
 					<c:param name="id" value="${item.id}"/>
 				</c:url>
-				<ui:button type="edit" styleClass="btn-small" onclick="$$.ajax.load('${editUrl}', $('#${uiid}').parent())"/>
+				<ui:button type="edit" styleClass="btn-small" onclick="$$.ajax.load('${urlEdit}', $('#${uiid}').parent())"/>
 
-				<c:url var="deleteUrl" value="${form.requestURI}">
+				<c:url var="urlDelete" value="${form.requestURI}">
 					<c:param name="method" value="serviceDelete"/>
 					<c:param name="contractId" value="${form.param.contractId}"/>
 					<c:param name="billingId" value="${form.param.billingId}"/>
 					<c:param name="moduleId" value="${form.param.moduleId}"/>
 					<c:param name="id" value="${item.id}"/>
 				</c:url>
-				<ui:button type="del" styleClass="btn-small" onclick="$$.ajax.post('${deleteUrl}', {control: this}).done(() => $$.ajax.load('${form.requestUrl}', $('#${uiid}').parent()))"/>
+				<ui:button type="del" styleClass="btn-small" onclick="$$.ajax.post('${urlDelete}', {control: this}).done(() => $$.ajax.load('${form.requestUrl}', $('#${uiid}').parent()))"/>
 			</td>
 		</tr>
 	</c:forEach>

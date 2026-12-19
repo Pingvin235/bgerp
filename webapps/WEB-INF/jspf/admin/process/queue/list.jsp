@@ -28,23 +28,23 @@
 	</tr>
 	<c:forEach var="item" items="${frd.list}">
 		<tr>
-			<c:url var="editUrl" value="${form.requestURI}">
+			<c:url var="urlEdit" value="${form.requestURI}">
 				<c:param name="method" value="queueGet"/>
 				<c:param name="id" value="${item.id}"/>
 				<c:param name="returnUrl" value="${form.requestUrl}"/>
 			</c:url>
-			<c:url var="deleteUrl" value="${form.requestURI}">
+			<c:url var="urlDelete" value="${form.requestURI}">
 				<c:param name="method" value="queueDelete"/>
 				<c:param name="id" value="${item.id}"/>
 			</c:url>
-			<c:url var="duplicateUrl" value="${form.requestURI}">
+			<c:url var="urlDuplicate" value="${form.requestURI}">
 				<c:param name="method" value="queueDuplicate"/>
 				<c:param name="id" value="${item.id}"/>
 			</c:url>
 
 			<td nowrap="nowrap">
-				<ui:button type="edit" styleClass="btn-small" onclick="$$.ajax.loadContent('${editUrl}', this)"/>
-				<ui:button type="del" styleClass="btn-small" onclick="$$.ajax.post('${deleteUrl}', {control: this}).done(
+				<ui:button type="edit" styleClass="btn-small" onclick="$$.ajax.loadContent('${urlEdit}', this)"/>
+				<ui:button type="del" styleClass="btn-small" onclick="$$.ajax.post('${urlDelete}', {control: this}).done(
 					() => $$.ajax.loadContent('${form.requestUrl}', this)
 				)"/>
 			</td>
@@ -55,7 +55,7 @@
 					<button type="button" class="btn-grey btn-small icon" title="${l.l('Make a copy')}"
 						onclick="
 							if (!confirm('${l.l('Make a queue copy?')}')) return;
-							$$.ajax.post('${duplicateUrl}').done(() => $$.ajax.loadContent('${form.requestUrl}', this))">
+							$$.ajax.post('${urlDuplicate}').done(() => $$.ajax.loadContent('${form.requestUrl}', this))">
 						<i class="ti-layers"></i>
 					</button>
 				</p:check>

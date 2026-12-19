@@ -24,19 +24,19 @@
 	<c:forEach var="item" items="${frd.list}">
 		<tr>
 			<td nowrap="nowrap">
-				<c:url var="editUrl" value="${url}">
+				<c:url var="urlEdit" value="${url}">
 					<c:param name="id" value="${item.id}"/>
 				</c:url>
-				<ui:button type="edit" styleClass="btn-small" onclick="$$.ajax.load('${editUrl}', $('#${uiid}').parent(), {control: this})"/>
+				<ui:button type="edit" styleClass="btn-small" onclick="$$.ajax.load('${urlEdit}', $('#${uiid}').parent(), {control: this})"/>
 
-				<c:url var="deleteUrl" value="${form.requestURI}">
+				<c:url var="urlDelete" value="${form.requestURI}">
 					<c:param name="method" value="serviceDelete"/>
 					<c:param name="contractId" value="${form.param.contractId}"/>
 					<c:param name="billingId" value="${form.param.billingId}"/>
 					<c:param name="moduleId" value="${form.param.moduleId}"/>
 					<c:param name="id" value="${item.id}"/>
 				</c:url>
-				<ui:button type="del" styleClass="btn-small" onclick="$$.ajax.post('${deleteUrl}', {control: this}).done(() => $$.ajax.load('${form.requestUrl}', $('#${uiid}').parent()))"/>
+				<ui:button type="del" styleClass="btn-small" onclick="$$.ajax.post('${urlDelete}', {control: this}).done(() => $$.ajax.load('${form.requestUrl}', $('#${uiid}').parent()))"/>
 			</td>
 			<td>${item.serviceTitle}</td>
 			<td>${item.count}</td>

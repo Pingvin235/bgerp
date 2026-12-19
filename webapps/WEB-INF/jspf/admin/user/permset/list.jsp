@@ -28,12 +28,12 @@
 	</tr>
 	<c:forEach var="permset" items="${frd.list}">
 		<tr>
-			<c:url var="editUrl" value="/admin/user.do">
+			<c:url var="urlEdit" value="/admin/user.do">
 				<c:param name="method" value="permsetGet"/>
 				<c:param name="id" value="${permset.id}"/>
 				<c:param name="returnUrl" value="${form.requestUrl}"/>
 			</c:url>
-			<c:url var="deleteUrl" value="/admin/user.do">
+			<c:url var="urlDelete" value="/admin/user.do">
 				<c:param name="method" value="permsetDelete"/>
 				<c:param name="id" value="${permset.id}"/>
 			</c:url>
@@ -42,10 +42,10 @@
 			<c:set var="uiid" value="${u:uiid()}"/>
 
 			<td nowrap="nowrap" id="${uiid}">
-				<ui:button type="edit" styleClass="btn-small" onclick="$$.ajax.loadContent('${editUrl}', this)"/>
+				<ui:button type="edit" styleClass="btn-small" onclick="$$.ajax.loadContent('${urlEdit}', this)"/>
 				<ui:button type="del" styleClass="btn-small" onclick="
 					$$.ajax
-						.post('${deleteUrl}', {control: this})
+						.post('${urlDelete}', {control: this})
 						.done(() => $$.ajax.loadContent('${form.requestUrl}', this))"/>
 
 				<button type="button" class="btn-white btn-small icon"

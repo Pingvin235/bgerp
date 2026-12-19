@@ -38,10 +38,10 @@
 	<c:forEach var="item" items="${frd.list}">
 		<tr>
 			<td nowrap="nowrap">
-				<c:url var="editUrl" value="${url}">
+				<c:url var="urlEdit" value="${url}">
 					<c:param name="id" value="${item.id}"/>
 				</c:url>
-				<ui:button type="edit" styleClass="btn-small" onclick="$$.ajax.load('${editUrl}', $(this.closest('table')).parent())"/>
+				<ui:button type="edit" styleClass="btn-small" onclick="$$.ajax.load('${urlEdit}', $(this.closest('table')).parent())"/>
 			</td>
 			<td nowrap="nowrap">${tu.format(item.date, 'ymd')}</td>
 			<td>${item.serviceTitle}</td>

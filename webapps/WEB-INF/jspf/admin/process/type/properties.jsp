@@ -1,7 +1,7 @@
 <%@ page contentType="text/html; charset=UTF-8"%>
 <%@ include file="/WEB-INF/jspf/taglibs.jsp"%>
 
-<c:url var="editUrl" value="/admin/process.do">
+<c:url var="urlEdit" value="/admin/process.do">
 	<c:param name="method" value="properties"/>
 	<c:param name="id" value="${processType.id}"/>
 	<c:param name="returnUrl" value="${form.returnUrl}"/>
@@ -161,7 +161,7 @@
 		<span style="float: right;">
 			<button type="button" class="btn-grey mr1" onclick="${saveCommand}"
 				title="${l.l('Save without leaving editor')}">${l.l('Save')}</button>
-			<button type="button" class="btn-grey" onclick="$$.ajax.load('${editUrl}', $('#${formUiid}').parent())">${l.l('Restore')}</button>
+			<button type="button" class="btn-grey" onclick="$$.ajax.load('${urlEdit}', $('#${formUiid}').parent())">${l.l('Restore')}</button>
 		</span>
 	</div>
 </html:form>
