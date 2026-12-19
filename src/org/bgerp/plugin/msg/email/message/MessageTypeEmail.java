@@ -375,7 +375,7 @@ public class MessageTypeEmail extends MessageType {
             transport.connect();
             imapSentFolder.open(Folder.READ_WRITE);
 
-            List<Message> toSendList = messageDAO.getUnsendMessageList(id, 100);
+            List<Message> toSendList = messageDAO.getUnsentMessageList(id, 100);
             for (Message msg : toSendList) {
                 log.info("Sending message ID: {}, subject: {}, to: {}", msg.getId(), msg.getSubject(), msg.getTo());
 

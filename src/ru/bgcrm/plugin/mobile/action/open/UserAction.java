@@ -1,4 +1,4 @@
-package ru.bgcrm.plugin.mobile.struts.action.open;
+package ru.bgcrm.plugin.mobile.action.open;
 
 import java.util.ArrayList;
 import java.util.List;

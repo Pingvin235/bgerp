@@ -10,7 +10,6 @@ import java.util.ArrayList;
 import java.util.List;
 import java.util.Set;
 
-import org.bgerp.app.exception.BGException;
 import org.bgerp.model.Pageable;
 import org.bgerp.util.TimeConvert;
 
@@ -72,74 +71,68 @@ public class StatusChangeDAO extends CommonDAO {
         ps.close();
     }
 
-    public void searchProcessStatus(Pageable<StatusChange> searchResult, int processId, Set<Integer> statusIds) {
-        try {
-            if (searchResult != null) {
-                Page page = searchResult.getPage();
-                List<StatusChange> list = searchResult.getList();
+    public void searchProcessStatus(Pageable<StatusChange> searchResult, int processId, Set<Integer> statusIds) throws SQLException {
 
-                ResultSet rs = null;
-                PreparedStatement ps = null;
+        if (searchResult != null) {
+            Page page = searchResult.getPage();
+            List<StatusChange> list = searchResult.getList();
 
-                StringBuilder query = new StringBuilder();
-                query.append("SELECT SQL_CALC_FOUND_ROWS status_change.* ");
-                query.append("FROM ");
-                query.append(TABLE_PROCESS_STATUS);
-                query.append(" AS status_change ");
-                query.append("WHERE status_change.process_id=? ");
-                if (statusIds != null && statusIds.size() > 0) {
-                    query.append("AND status_change.status_id IN( ");
-                    query.append(Utils.toString(statusIds, "-1", ","));
-                    query.append(") ");
-                }
-                query.append("ORDER BY status_change.dt DESC");
-                query.append(page.getLimitSql());
+            ResultSet rs = null;
+            PreparedStatement ps = null;
 
-                ps = con.prepareStatement(query.toString());
-                ps.setInt(1, processId);
-                rs = ps.executeQuery();
-                while (rs.next()) {
-                    list.add(getProcessStatusFromRs(rs));
-                }
-                page.setRecordCount(ps);
-                ps.close();
+            StringBuilder query = new StringBuilder();
+            query.append("SELECT SQL_CALC_FOUND_ROWS status_change.* ");
+            query.append("FROM ");
+            query.append(TABLE_PROCESS_STATUS);
+            query.append(" AS status_change ");
+            query.append("WHERE status_change.process_id=? ");
+            if (statusIds != null && statusIds.size() > 0) {
+                query.append("AND status_change.status_id IN( ");
+                query.append(Utils.toString(statusIds, "-1", ","));
+                query.append(") ");
             }
-        } catch (SQLException e) {
-            throw new BGException(e);
+            query.append("ORDER BY status_change.dt DESC");
+            query.append(page.getLimitSql());
+
+            ps = con.prepareStatement(query.toString());
+            ps.setInt(1, processId);
+            rs = ps.executeQuery();
+            while (rs.next()) {
+                list.add(getProcessStatusFromRs(rs));
+            }
+            page.setRecordCount(ps);
+            ps.close();
         }
     }
 
-    public List<StatusChange> getProcessStatus(int processId, int statusId) {
+    public List<StatusChange> getProcessStatus(int processId, int statusId) throws SQLException {
         List<StatusChange> list = new ArrayList<>();
 
         if (statusId <= 0) {
             return list;
         }
 
-        try {
-            ResultSet rs = null;
-            PreparedStatement ps = null;
+        ResultSet rs = null;
+        PreparedStatement ps = null;
 
-            StringBuilder query = new StringBuilder();
-            query.append(" SELECT SQL_CALC_FOUND_ROWS status_change.* ");
-            query.append(" FROM ");
-            query.append(TABLE_PROCESS_STATUS);
-            query.append(" AS status_change ");
-            query.append(" WHERE status_change.process_id=? ");
-            query.append(" AND status_change.status_id = ? ");
-            query.append(" ORDER BY status_change.dt DESC");
+        StringBuilder query = new StringBuilder();
+        query.append(" SELECT SQL_CALC_FOUND_ROWS status_change.* ");
+        query.append(" FROM ");
+        query.append(TABLE_PROCESS_STATUS);
+        query.append(" AS status_change ");
+        query.append(" WHERE status_change.process_id=? ");
+        query.append(" AND status_change.status_id = ? ");
+        query.append(" ORDER BY status_change.dt DESC");
 
-            ps = con.prepareStatement(query.toString());
-            ps.setInt(1, processId);
-            ps.setInt(2, statusId);
-            rs = ps.executeQuery();
-            while (rs.next()) {
-                list.add(getProcessStatusFromRs(rs));
-            }
-            ps.close();
-        } catch (SQLException e) {
-            throw new BGException(e);
+        ps = con.prepareStatement(query.toString());
+        ps.setInt(1, processId);
+        ps.setInt(2, statusId);
+        rs = ps.executeQuery();
+        while (rs.next()) {
+            list.add(getProcessStatusFromRs(rs));
         }
+        ps.close();
+
         return list;
     }
 

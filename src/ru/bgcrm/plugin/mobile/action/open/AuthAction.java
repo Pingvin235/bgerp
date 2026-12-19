@@ -1,4 +1,4 @@
-package ru.bgcrm.plugin.mobile.struts.action.open;
+package ru.bgcrm.plugin.mobile.action.open;
 
 import org.apache.struts.action.ActionForward;
 import org.bgerp.app.exception.BGException;
@@ -17,7 +17,7 @@ import ru.bgcrm.util.sql.ConnectionSet;
 @Action(path = "/open/plugin/mobile/auth")
 public class AuthAction extends BaseAction {
     @Override
-    public ActionForward unspecified(DynActionForm form, ConnectionSet conSet) throws BGMessageException {
+    public ActionForward unspecified(DynActionForm form, ConnectionSet conSet) throws Exception {
         form.setResponseType(DynActionForm.RESPONSE_TYPE_JSON);
 
         String login = form.getParam("login", "");
@@ -51,5 +51,4 @@ public class AuthAction extends BaseAction {
 
         return json(conSet, form);
     }
-
 }

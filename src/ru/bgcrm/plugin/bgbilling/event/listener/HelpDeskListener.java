@@ -2,6 +2,7 @@ package ru.bgcrm.plugin.bgbilling.event.listener;
 
 import java.math.BigDecimal;
 import java.sql.Connection;
+import java.sql.SQLException;
 import java.util.Date;
 import java.util.HashSet;
 import java.util.List;
@@ -46,7 +47,7 @@ public class HelpDeskListener {
     }
 
     @SuppressWarnings("unchecked")
-    private void paramChanged(ParamChangedEvent e, ConnectionSet conSet) throws BGMessageException {
+    private void paramChanged(ParamChangedEvent e, ConnectionSet conSet) throws BGMessageException, SQLException {
         // TODO: A preliminary filtering by parameter IDs that may be related to the helpdesk could be done.
         if (!Process.OBJECT_TYPE.equals(e.getParameter().getObjectType())) {
             return;
@@ -163,7 +164,7 @@ public class HelpDeskListener {
         }
     }
 
-    private Pair<MessageTypeHelpDesk, Integer> getTypeAndTopic(Connection con, int processId) {
+    private Pair<MessageTypeHelpDesk, Integer> getTypeAndTopic(Connection con, int processId) throws SQLException {
         ProcessLinkDAO linkDao = new ProcessLinkDAO(con);
 
         List<CommonObjectLink> linkList = linkDao.getObjectLinksWithType(processId, "bgbilling-helpdesk%");

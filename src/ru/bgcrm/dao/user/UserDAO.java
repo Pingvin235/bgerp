@@ -22,7 +22,6 @@ import org.apache.commons.collections4.CollectionUtils;
 import org.apache.commons.lang3.StringUtils;
 import org.bgerp.app.cfg.ConfigMap;
 import org.bgerp.app.cfg.Preferences;
-import org.bgerp.app.exception.BGException;
 import org.bgerp.cache.UserCache;
 import org.bgerp.dao.param.OldParamSearchDAO;
 import org.bgerp.model.Pageable;
@@ -142,7 +141,7 @@ public class UserDAO extends CommonDAO {
      * @param email the email, search is done by exact match and domain match
      */
     public void searchUserListByEmail(Pageable<ParameterSearchedObject<User>> searchResult,
-            List<Integer> emailParamIdList, String email) {
+            List<Integer> emailParamIdList, String email) throws SQLException {
         new OldParamSearchDAO(con).searchObjectListByEmail(TABLE_USER, rs -> getFromRS(rs, "c.", false, false), searchResult,
                 emailParamIdList, email);
     }
@@ -357,26 +356,22 @@ public class UserDAO extends CommonDAO {
         }
     }
 
-    public User getUserByLogin(String name) {
+    public User getUserByLogin(String name) throws SQLException {
         User result = null;
 
-        try {
-            String query = "SELECT * FROM " + TABLE_USER + " WHERE login=? AND status=0";
-            PreparedStatement ps = con.prepareStatement(query);
-            ps.setString(1, name);
+        String query = "SELECT * FROM " + TABLE_USER + " WHERE login=? AND status=0";
+        PreparedStatement ps = con.prepareStatement(query);
+        ps.setString(1, name);
 
-            ResultSet rs = ps.executeQuery();
-            if (rs.next()) {
-                result = getFromRS(rs);
-            }
-
-            if (result != null) {
-                result.setGroupIds(getUserGroupIds(result.getId()));
-            }
-            ps.close();
-        } catch (SQLException e) {
-            throw new BGException(e);
+        ResultSet rs = ps.executeQuery();
+        if (rs.next()) {
+            result = getFromRS(rs);
         }
+
+        if (result != null) {
+            result.setGroupIds(getUserGroupIds(result.getId()));
+        }
+        ps.close();
 
         return result;
     }
@@ -495,30 +490,26 @@ public class UserDAO extends CommonDAO {
         }
     }
 
-    public Map<String, ConfigMap> getPermissions(int userId) {
-        try {
-            PreparedStatement ps = null;
+    public Map<String, ConfigMap> getPermissions(int userId) throws SQLException {
+        PreparedStatement ps = null;
 
-            ps = con.prepareStatement("SELECT * FROM " + TABLE_USER_PERMISSION + " WHERE user_id=?");
-            ps.setInt(1, userId);
+        ps = con.prepareStatement("SELECT * FROM " + TABLE_USER_PERMISSION + " WHERE user_id=?");
+        ps.setInt(1, userId);
 
-            ResultSet rs = ps.executeQuery();
+        ResultSet rs = ps.executeQuery();
 
-            Map<String, ConfigMap> perms = new HashMap<>();
+        Map<String, ConfigMap> perms = new HashMap<>();
 
-            while (rs.next()) {
-                String action = rs.getString("action");
-                String config = rs.getString("config");
+        while (rs.next()) {
+            String action = rs.getString("action");
+            String config = rs.getString("config");
 
-                perms.put(action, new Preferences(config));
-            }
-
-            ps.close();
-
-            return perms;
-        } catch (SQLException e) {
-            throw new BGException();
+            perms.put(action, new Preferences(config));
         }
+
+        ps.close();
+
+        return perms;
     }
 
     /**
@@ -674,25 +665,5 @@ public class UserDAO extends CommonDAO {
 
         ps.executeUpdate();
         ps.close();
-    }
-
-    // deprecated
-
-    @Deprecated
-    public void updateUser(int userId, String title, String login, String pswd, String comment)
-            throws SQLException {
-        log.warndMethod("updateUser(int, String, String, String, String)", "updateUser(User)");
-
-        int index = 1;
-
-        var ps = con.prepareStatement("UPDATE user SET title=?, login=?, comment=? WHERE id=?");
-        ps.setString(index++, title);
-        ps.setString(index++, login);
-        ps.setString(index++, comment);
-        ps.setInt(index++, userId);
-        ps.executeUpdate();
-        ps.close();
-
-        updateUserPassword(userId, pswd);
     }
 }

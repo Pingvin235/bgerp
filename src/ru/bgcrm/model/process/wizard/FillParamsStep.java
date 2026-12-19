@@ -1,6 +1,7 @@
 package ru.bgcrm.model.process.wizard;
 
 import java.sql.Connection;
+import java.sql.SQLException;
 import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.HashSet;
@@ -159,7 +160,7 @@ public class FillParamsStep extends Step {
         }
 
         // returns the object ID
-        private int getObjectId(Connection connection) {
+        private int getObjectId(Connection connection) throws SQLException {
             int objectId = 0;
 
             if ("linkedCustomer".equals(step.getType())) {
@@ -181,7 +182,7 @@ public class FillParamsStep extends Step {
          * @param connection the DB connection
          * @return the customer ID, or {@code 0} if not found
          */
-        private int getLinkedCustomerId(Connection connection) {
+        private int getLinkedCustomerId(Connection connection) throws SQLException {
             int customerId = 0;
             ProcessLinkDAO processLinkDAO = new ProcessLinkDAO(connection);
             List<CommonObjectLink> processCustomerlinkList = processLinkDAO.getObjectLinksWithType(data.getProcess().getId(), Customer.OBJECT_TYPE);

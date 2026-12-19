@@ -13,18 +13,13 @@ import java.sql.Timestamp;
 import java.util.ArrayList;
 import java.util.Collection;
 import java.util.Collections;
-import java.util.Date;
 import java.util.HashMap;
 import java.util.HashSet;
 import java.util.List;
 import java.util.Map;
 import java.util.Set;
 
-import org.apache.commons.collections4.CollectionUtils;
-import org.bgerp.app.exception.BGException;
 import org.bgerp.dao.FileDataDAO;
-import org.bgerp.dao.message.MessageSearchDAO;
-import org.bgerp.model.Pageable;
 import org.bgerp.model.file.FileData;
 import org.bgerp.model.msg.Message;
 import org.bgerp.model.msg.config.TagConfig;
@@ -35,11 +30,9 @@ import org.bgerp.util.sql.PreparedQuery;
 
 import ru.bgcrm.dao.CommonDAO;
 import ru.bgcrm.dao.process.ProcessDAO;
-import ru.bgcrm.model.Page;
 import ru.bgcrm.model.process.Process;
 import ru.bgcrm.model.user.User;
 import ru.bgcrm.struts.form.DynActionForm;
-import ru.bgcrm.util.TimeUtils;
 import ru.bgcrm.util.Utils;
 import ru.bgcrm.util.sql.SQLUtils;
 
@@ -70,8 +63,8 @@ public class MessageDAO extends CommonDAO {
     public Message getMessageById(int id) throws SQLException {
         Message result = null;
 
-        String query = "SELECT m.*, p.* FROM " + TABLE_MESSAGE + " AS m " + "LEFT JOIN " + TABLE_PROCESS
-                + " AS p ON m.process_id=p.id " + "WHERE m.id=?";
+        String query = "SELECT m.*, p.* FROM " + TABLE_MESSAGE + " AS m " + "LEFT JOIN " + TABLE_PROCESS + " AS p ON m.process_id=p.id "
+                + "WHERE m.id=?";
         PreparedStatement ps = con.prepareStatement(query);
         ps.setInt(1, id);
 
@@ -152,7 +145,6 @@ public class MessageDAO extends CommonDAO {
         if (message.getId() > 0) {
             ps.setInt(index++, message.getId());
         }
-
         ps.executeUpdate();
 
         if (message.getId() <= 0) {
@@ -342,144 +334,23 @@ public class MessageDAO extends CommonDAO {
         }
     }
 
-    public List<Message> getUnsendMessageList(int type, int maxCount) {
+    public List<Message> getUnsentMessageList(int type, int maxCount) throws SQLException {
         List<Message> result = new ArrayList<>();
 
-        try {
-            String query = "SELECT * FROM " + TABLE_MESSAGE + "WHERE type_id=? AND direction=? AND to_dt IS NULL "
-                    + "LIMIT ?";
+        String query = "SELECT * FROM " + TABLE_MESSAGE + "WHERE type_id=? AND direction=? AND to_dt IS NULL " + "LIMIT ?";
 
-            PreparedStatement ps = con.prepareStatement(query.toString());
-            ps.setInt(1, type);
-            ps.setInt(2, Message.DIRECTION_OUTGOING);
-            ps.setInt(3, maxCount);
+        PreparedStatement ps = con.prepareStatement(query.toString());
+        ps.setInt(1, type);
+        ps.setInt(2, Message.DIRECTION_OUTGOING);
+        ps.setInt(3, maxCount);
 
-            ResultSet rs = ps.executeQuery();
-            while (rs.next()) {
-                result.add(getMessageFromRs(rs));
-            }
-            ps.close();
-        } catch (SQLException ex) {
-            throw new BGException(ex);
+        ResultSet rs = ps.executeQuery();
+        while (rs.next()) {
+            result.add(getMessageFromRs(rs));
         }
+        ps.close();
 
         return result;
-    }
-
-    /** Use {@link MessageSearchDAO} */
-    @Deprecated
-    public void searchMessageList(Pageable<Message> searchResult, Integer processId, Integer typeId,
-            Integer direction, Boolean processed, Boolean withAttach, Date dateFrom, Date dateTo, String from)
-            {
-        searchMessageList(searchResult, processId, typeId, direction, processed, withAttach,
-                dateFrom, dateTo, from, true);
-    }
-
-    /** Use {@link MessageSearchDAO} */
-    @Deprecated
-    public void searchMessageList(Pageable<Message> searchResult, Integer processId, Integer typeId,
-            Integer direction, Boolean processed, Boolean withAttach, Date dateFrom, Date dateTo, String from,
-            boolean reverseOrder) {
-        searchMessageList(searchResult, processId, typeId, direction, processed, withAttach,
-                dateFrom, dateTo, from, true, null);
-    }
-
-    /** Use {@link MessageSearchDAO} */
-    @Deprecated
-    public void searchMessageList(Pageable<Message> searchResult, Integer processId, Integer typeId,
-            Integer direction, Boolean processed, Boolean withAttach, Date dateFrom, Date dateTo, String from,
-            boolean reverseOrder, Set<Integer> tagIds) {
-        searchMessageList(searchResult, processId != null ? Collections.singleton(processId) : null, typeId != null ? Collections.singleton(typeId) : null,
-                direction, processed, withAttach, dateFrom, dateTo, from, true, tagIds);
-    }
-
-    /** Use {@link MessageSearchDAO} */
-    @Deprecated
-    public void searchMessageList(Pageable<Message> searchResult, Collection<Integer> processIds, Integer typeId,
-            Integer direction, Boolean processed, Boolean withAttach, Date dateFrom, Date dateTo, String from,
-            boolean reverseOrder, Set<Integer> tagIds) {
-        searchMessageList(searchResult, processIds, typeId != null ? Collections.singleton(typeId) : null, direction, processed, withAttach,
-                dateFrom, dateTo, from, true, tagIds);
-    }
-
-    /** Use {@link MessageSearchDAO} */
-    @Deprecated
-    public void searchMessageList(Pageable<Message> searchResult, Collection<Integer> processIds, Set<Integer> typeIds,
-            Integer direction, Boolean processed, Boolean withAttach, Date dateFrom, Date dateTo, String from,
-            boolean reverseOrder, Set<Integer> tagIds) {
-        try {
-            Page page = searchResult.getPage();
-
-            PreparedQuery ps = new PreparedQuery(con);
-            ps.addQuery(SQL_SELECT_COUNT_ROWS + " m.*, p.* FROM " + TABLE_MESSAGE + " AS m "
-                    + "LEFT JOIN " + TABLE_PROCESS + " AS p ON m.process_id=p.id ");
-            if (CollectionUtils.isNotEmpty(tagIds))
-                ps.addQuery(SQL_INNER_JOIN + TABLE_MESSAGE_TAG + " AS mt ON m.id=mt.message_id AND mt.tag_id IN (" + Utils.toString(tagIds) + ")");
-            ps.addQuery("WHERE 1>0 ");
-            if (processIds != null) {
-                ps.addQuery(" AND m.process_id IN (");
-                ps.addQuery(Utils.toString(processIds));
-                ps.addQuery(")");
-            }
-            if (CollectionUtils.isNotEmpty(typeIds)) {
-                ps.addQuery(" AND m.type_id IN (");
-                ps.addQuery(Utils.toString(typeIds));
-                ps.addQuery(")");
-            }
-            if (direction != null) {
-                ps.addQuery(" AND m.direction=?");
-                ps.addInt(direction);
-            }
-            if (processed != null) {
-                if (processed) {
-                    ps.addQuery(" AND processed");
-                } else {
-                    ps.addQuery(" AND NOT(processed)");
-                }
-            }
-            if (withAttach != null) {
-                if (withAttach) {
-                    ps.addQuery(" AND attach_data");
-                } else {
-                    ps.addQuery(" AND NOT(attach_data)");
-                }
-            }
-
-            if (dateFrom != null) {
-                ps.addQuery(" AND ?< m.from_dt");
-                ps.addDate(dateFrom);
-
-            }
-            if (dateTo != null) {
-                ps.addQuery(" AND m.from_dt <?");
-                ps.addDate(TimeUtils.getNextDay(dateTo));
-
-            }
-            if (Utils.notBlankString(from)) {
-                ps.addQuery(" AND m.from LIKE ?");
-                ps.addString(from);
-            }
-            ps.addQuery(" ORDER BY m.from_dt ");
-            if (reverseOrder) {
-                ps.addQuery(" DESC");
-            }
-            ps.addQuery(page.getLimitSql());
-
-            ResultSet rs = ps.executeQuery();
-            while (rs.next()) {
-                Message message = getMessageFromRs(rs, "m.");
-                searchResult.getList().add(message);
-
-                if (rs.getInt("p.id") > 0) {
-                    message.setProcess(ProcessDAO.getProcessFromRs(rs, "p."));
-                }
-            }
-
-            page.setRecordCount(ps.getPrepared());
-            ps.close();
-        } catch (SQLException ex) {
-            throw new BGException(ex);
-        }
     }
 
     /**

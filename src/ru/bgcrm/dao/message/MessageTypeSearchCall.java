@@ -1,5 +1,6 @@
 package ru.bgcrm.dao.message;
 
+import java.sql.SQLException;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
@@ -35,7 +36,7 @@ public class MessageTypeSearchCall extends MessageTypeSearch {
     }
 
     @Override
-    public void search(DynActionForm form, ConnectionSet conSet, Message message, Set<CommonObjectLink> result) {
+    public void search(DynActionForm form, ConnectionSet conSet, Message message, Set<CommonObjectLink> result) throws SQLException {
         String numberFrom = preprocessNumber(message, phonePreprocessJexl);
 
         log.debug("Search by numberFrom: {}", numberFrom);

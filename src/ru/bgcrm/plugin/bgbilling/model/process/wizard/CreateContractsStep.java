@@ -1,6 +1,7 @@
 package ru.bgcrm.plugin.bgbilling.model.process.wizard;
 
 import java.sql.Connection;
+import java.sql.SQLException;
 import java.util.ArrayList;
 import java.util.HashSet;
 import java.util.List;
@@ -84,7 +85,7 @@ public class CreateContractsStep extends BaseStep {
         }
 
         @Override
-        public boolean isFilled(DynActionForm form, Connection con) {
+        public boolean isFilled(DynActionForm form, Connection con) throws SQLException {
             List<StepData<?>> stepDataList = data.getStepDataList();
 
             // find the first preceding step that fills an address parameter and picks a customer

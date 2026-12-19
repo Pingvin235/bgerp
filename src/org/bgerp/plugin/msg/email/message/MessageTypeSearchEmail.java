@@ -1,5 +1,6 @@
 package org.bgerp.plugin.msg.email.message;
 
+import java.sql.SQLException;
 import java.util.Set;
 
 import org.bgerp.app.cfg.ConfigMap;
@@ -25,7 +26,7 @@ public class MessageTypeSearchEmail extends MessageTypeSearch {
     }
 
     @Override
-    public void search(DynActionForm form, ConnectionSet conSet, Message message, Set<CommonObjectLink> result) {
+    public void search(DynActionForm form, ConnectionSet conSet, Message message, Set<CommonObjectLink> result) throws SQLException {
         String email = message.getFrom();
 
         Pageable<ParameterSearchedObject<Customer>> searchResult = new Pageable<>();

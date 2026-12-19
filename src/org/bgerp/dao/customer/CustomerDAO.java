@@ -2,7 +2,6 @@ package org.bgerp.dao.customer;
 
 import static ru.bgcrm.dao.Tables.TABLE_CUSTOMER;
 import static ru.bgcrm.dao.Tables.TABLE_CUSTOMER_GROUP;
-import static ru.bgcrm.dao.Tables.TABLE_CUSTOMER_LINK;
 
 import java.sql.Connection;
 import java.sql.PreparedStatement;
@@ -15,10 +14,8 @@ import java.util.Collection;
 import java.util.List;
 import java.util.Set;
 
-import org.apache.commons.collections4.CollectionUtils;
 import org.bgerp.action.base.form.Response;
 import org.bgerp.app.cfg.Setup;
-import org.bgerp.app.exception.BGException;
 import org.bgerp.dao.expression.ParamExpressionObject;
 import org.bgerp.dao.param.OldParamSearchDAO;
 import org.bgerp.dao.param.Tables;
@@ -57,7 +54,7 @@ public class CustomerDAO extends CommonDAO {
      * @param searchResult
      * @param title
      */
-    public void searchCustomerList(Pageable<Customer> searchResult, String title) {
+    public void searchCustomerList(Pageable<Customer> searchResult, String title) throws SQLException {
         if (searchResult != null) {
             Page page = searchResult.getPage();
             List<Customer> list = searchResult.getList();
@@ -87,34 +84,30 @@ public class CustomerDAO extends CommonDAO {
         }
     }
 
-    private void extractCustomersWithRef(Page page, List<Customer> list, String referenceTemplate, PreparedQuery ps) {
-        try {
-            final ResultSet rs = ps.executeQuery();
-            while (rs.next()) {
-                Customer customer = getCustomerFromRs(rs, "");
-                list.add(customer);
+    private void extractCustomersWithRef(Page page, List<Customer> list, String referenceTemplate, PreparedQuery ps) throws SQLException {
+        final ResultSet rs = ps.executeQuery();
+        while (rs.next()) {
+            Customer customer = getCustomerFromRs(rs, "");
+            list.add(customer);
 
-                if (Utils.notBlankString(referenceTemplate)) {
-                    String reference = PatternFormatter.processPattern(referenceTemplate, variable -> {
-                        String value = "";
-                        try {
-                            if (variable.startsWith("param:"))
-                                value = rs.getString(variable.replace(':', '_') + "_val");
-                        } catch (Exception e) {
-                            log.error(e.getMessage(), e);
-                        }
-                        return value;
-                    });
-                    customer.setReference(reference);
-                }
+            if (Utils.notBlankString(referenceTemplate)) {
+                String reference = PatternFormatter.processPattern(referenceTemplate, variable -> {
+                    String value = "";
+                    try {
+                        if (variable.startsWith("param:"))
+                            value = rs.getString(variable.replace(':', '_') + "_val");
+                    } catch (Exception e) {
+                        log.error(e.getMessage(), e);
+                    }
+                    return value;
+                });
+                customer.setReference(reference);
             }
-            if (page != null) {
-                page.setRecordCount(ps.getPrepared());
-            }
-            ps.close();
-        } catch (SQLException ex) {
-            throw new BGException(ex);
         }
+        if (page != null) {
+            page.setRecordCount(ps.getPrepared());
+        }
+        ps.close();
     }
 
     private String addCustomerReferenceQuery(final StringBuilder selectPart, final StringBuilder joinPart) {
@@ -137,7 +130,8 @@ public class CustomerDAO extends CommonDAO {
      * @param emailParamIdList
      * @param email email, search is done by exact match and domain match
      */
-    public void searchCustomerListByEmail(Pageable<ParameterSearchedObject<Customer>> searchResult, List<Integer> emailParamIdList, String email) {
+    public void searchCustomerListByEmail(Pageable<ParameterSearchedObject<Customer>> searchResult, List<Integer> emailParamIdList, String email)
+            throws SQLException {
         new OldParamSearchDAO(con).searchObjectListByEmail(TABLE_CUSTOMER, rs -> getCustomerFromRs(rs, "c."), searchResult, emailParamIdList, email);
     }
 
@@ -200,8 +194,8 @@ public class CustomerDAO extends CommonDAO {
      * @param houseRoom
      * @throws SQLException
      */
-    public void searchCustomerListByAddress(Pageable<ParameterSearchedObject<Customer>> searchResult, List<Integer> addressParamIdList,
-            int streetId, String house, String houseFlat, String houseRoom) throws SQLException {
+    public void searchCustomerListByAddress(Pageable<ParameterSearchedObject<Customer>> searchResult, List<Integer> addressParamIdList, int streetId,
+            String house, String houseFlat, String houseRoom) throws SQLException {
         if (searchResult != null) {
             Page page = searchResult.getPage();
             List<ParameterSearchedObject<Customer>> list = searchResult.getList();
@@ -274,8 +268,8 @@ public class CustomerDAO extends CommonDAO {
      * @param houseFlat flat
      * @param houseRoom room
      */
-    public void searchCustomerListByAddress(Pageable<ParameterSearchedObject<Customer>> searchResult, List<Integer> addressParamIdList,
-            int houseId, String houseFlat, String houseRoom) {
+    public void searchCustomerListByAddress(Pageable<ParameterSearchedObject<Customer>> searchResult, List<Integer> addressParamIdList, int houseId,
+            String houseFlat, String houseRoom) throws SQLException {
         if (searchResult != null) {
             Page page = searchResult.getPage();
             List<ParameterSearchedObject<Customer>> list = searchResult.getList();
@@ -318,8 +312,6 @@ public class CustomerDAO extends CommonDAO {
                 }
 
                 page.setRecordCount(ps.getPrepared());
-            } catch (SQLException ex) {
-                throw new BGException(ex);
             }
         }
     }
@@ -331,7 +323,7 @@ public class CustomerDAO extends CommonDAO {
      * @param phoneNumbers
      */
     public void searchCustomerListByPhone(Pageable<Customer> searchResult, Collection<Integer> phoneParamIdList, String... phoneNumbers)
-            {
+            throws SQLException {
         if (searchResult != null) {
             Page page = searchResult.getPage();
             List<Customer> list = searchResult.getList();
@@ -387,21 +379,17 @@ public class CustomerDAO extends CommonDAO {
      * @param customerId
      * @return the customer
      */
-    public Customer getCustomerById(int customerId) {
+    public Customer getCustomerById(int customerId) throws SQLException {
         Customer customer = null;
 
-        try {
-            String sql = "SELECT * FROM customer WHERE id=?";
-            PreparedStatement ps = con.prepareStatement(sql);
-            ps.setInt(1, customerId);
-            ResultSet rs = ps.executeQuery();
-            if (rs.next()) {
-                customer = getCustomerFromRs(rs, "");
-            }
-            ps.close();
-        } catch (SQLException e) {
-            throw new BGException(e);
+        String sql = "SELECT * FROM customer WHERE id=?";
+        PreparedStatement ps = con.prepareStatement(sql);
+        ps.setInt(1, customerId);
+        ResultSet rs = ps.executeQuery();
+        if (rs.next()) {
+            customer = getCustomerFromRs(rs, "");
         }
+        ps.close();
 
         return customer;
     }
@@ -473,43 +461,39 @@ public class CustomerDAO extends CommonDAO {
         Customer oldCustomer = getCustomerById(customer.getId());
         oldCustomer.setGroupIds(this.getGroupIds(customer.getId()));
 
-        try {
-            // assume -1 means a personal pattern
-            String titlePattern = customer.getTitlePattern();
-            // no pattern
-            if (customer.getTitlePatternId() == 0) {
-                customer.setTitlePattern(titlePattern = "");
+        // assume -1 means a personal pattern
+        String titlePattern = customer.getTitlePattern();
+        // no pattern
+        if (customer.getTitlePatternId() == 0) {
+            customer.setTitlePattern(titlePattern = "");
+        }
+        // pattern from the directory
+        else if (customer.getTitlePatternId() > 0) {
+            Pattern pattern = patternDAO.getPattern(customer.getTitlePatternId());
+            if (pattern != null) {
+                titlePattern = pattern.getPattern();
             }
-            // pattern from the directory
-            else if (customer.getTitlePatternId() > 0) {
-                Pattern pattern = patternDAO.getPattern(customer.getTitlePatternId());
-                if (pattern != null) {
-                    titlePattern = pattern.getPattern();
-                }
-            }
+        }
 
-            // generating the title from the pattern
-            if (Utils.notBlankString(titlePattern) && (changedParamId < 0 || titlePattern.contains(String.valueOf(changedParamId)))) {
-                customer.setTitle(PatternDAO.format(new ParamExpressionObject(con, customer.getId()), titlePattern));
-            }
+        // generating the title from the pattern
+        if (Utils.notBlankString(titlePattern) && (changedParamId < 0 || titlePattern.contains(String.valueOf(changedParamId)))) {
+            customer.setTitle(PatternDAO.format(new ParamExpressionObject(con, customer.getId()), titlePattern));
+        }
 
-            if (oldCustomer != null) {
-                logCustomerChange(customer, oldCustomer);
-            }
+        if (oldCustomer != null) {
+            logCustomerChange(customer, oldCustomer);
+        }
 
-            updateCustomer(customer);
+        updateCustomer(customer);
 
-            boolean changed = !titleBefore.equals(customer.getTitle());
-            if (changed && response != null) {
-                response.addEvent(new CustomerTitleChangedEvent(customer.getId(), customer.getTitle()));
-            }
+        boolean changed = !titleBefore.equals(customer.getTitle());
+        if (changed && response != null) {
+            response.addEvent(new CustomerTitleChangedEvent(customer.getId(), customer.getTitle()));
+        }
 
-            if (changed) {
-                // updating the customer's title in process links
-                new ProcessLinkDAO(con).updateLinkTitles(customer.getId(), Customer.OBJECT_TYPE + "%", customer.getTitle());
-            }
-        } catch (SQLException e) {
-            throw new BGException(e);
+        if (changed) {
+            // updating the customer's title in process links
+            new ProcessLinkDAO(con).updateLinkTitles(customer.getId(), Customer.OBJECT_TYPE + "%", customer.getTitle());
         }
     }
 
@@ -519,24 +503,20 @@ public class CustomerDAO extends CommonDAO {
      * @param count count of the first titles
      * @return the titles
      */
-    public List<String> getCustomerTitles(String title, int count) {
+    public List<String> getCustomerTitles(String title, int count) throws SQLException {
         List<String> result = new ArrayList<>();
 
-        try {
-            String query = " SELECT title FROM " + TABLE_CUSTOMER + " WHERE title LIKE ? " + " GROUP BY title ORDER BY title LIMIT ?";
+        String query = " SELECT title FROM " + TABLE_CUSTOMER + " WHERE title LIKE ? " + " GROUP BY title ORDER BY title LIMIT ?";
 
-            PreparedStatement ps = con.prepareStatement(query);
-            ps.setString(1, title);
-            ps.setInt(2, count);
+        PreparedStatement ps = con.prepareStatement(query);
+        ps.setString(1, title);
+        ps.setInt(2, count);
 
-            ResultSet rs = ps.executeQuery();
-            while (rs.next()) {
-                result.add(rs.getString(1));
-            }
-            ps.close();
-        } catch (SQLException e) {
-            throw new BGException(e);
+        ResultSet rs = ps.executeQuery();
+        while (rs.next()) {
+            result.add(rs.getString(1));
         }
+        ps.close();
 
         return result;
     }
@@ -574,169 +554,5 @@ public class CustomerDAO extends CommonDAO {
         if (history) {
             new CustomerLogDAO(con).insertEntityLog(customer.getId(), userId, customer.toLog(con, oldCustomer));
         }
-    }
-
-    // deprecated
-
-    @Deprecated
-    public void searchCustomerList(Pageable<Customer> searchResult, Set<Integer> groupIds) {
-        log.warndMethod("searchCustomerList");
-
-        Page page = searchResult.getPage();
-        List<Customer> list = searchResult.getList();
-
-        StringBuilder selectPart = new StringBuilder();
-        StringBuilder joinPart = new StringBuilder();
-
-        String referenceTemplate = addCustomerReferenceQuery(selectPart, joinPart);
-
-        if (CollectionUtils.isNotEmpty(groupIds)) {
-            joinPart.append(" INNER JOIN " + TABLE_CUSTOMER_GROUP + " AS customer_group ON customer.id=customer_group.customer_id "
-                    + "AND customer_group.group_id IN (" + Utils.toString(groupIds) + ") ");
-
-            PreparedQuery ps = new PreparedQuery(con);
-
-            StringBuilder query = new StringBuilder();
-            query.append(SQL_SELECT_COUNT_ROWS + " DISTINCT ");
-            query.append(selectPart);
-            query.append("customer.* FROM " + TABLE_CUSTOMER + " AS customer");
-            query.append(joinPart);
-            query.append(" ORDER BY title");
-            query.append(page.getLimitSql());
-
-            ps.addQuery(query.toString());
-
-            extractCustomersWithRef(page, list, referenceTemplate, ps);
-        }
-
-        PreparedQuery ps = new PreparedQuery(con);
-
-        StringBuilder query = new StringBuilder();
-        query.append(SQL_SELECT_COUNT_ROWS + " DISTINCT ");
-        query.append(selectPart);
-        query.append("customer.* FROM " + TABLE_CUSTOMER + " AS customer");
-        query.append(joinPart);
-        query.append(" ORDER BY title");
-        query.append(page.getLimitSql());
-
-        log.debug(query.toString());
-
-        ps.addQuery(query.toString());
-
-        extractCustomersWithRef(page, list, referenceTemplate, ps);
-    }
-
-    @Deprecated
-    public Customer extractCustomerWithRef(int customerId) {
-        log.warndMethod("extractCustomerWithRef");
-
-        try {
-            int index = 1;
-            StringBuilder query = new StringBuilder();
-            StringBuilder selectPart = new StringBuilder();
-            StringBuilder joinPart = new StringBuilder();
-
-            String referenceTemplate = addCustomerReferenceQuery(selectPart, joinPart);
-
-            query.append(SQL_SELECT);
-            query.append(selectPart);
-            query.append(" customer.* ");
-            query.append(SQL_FROM);
-            query.append(TABLE_CUSTOMER);
-            query.append(" AS customer");
-            query.append(joinPart);
-            query.append(" WHERE customer.id = ? ");
-
-            PreparedStatement ps = con.prepareStatement(query.toString());
-            ps.setInt(index++, customerId);
-
-            final ResultSet rs = ps.executeQuery();
-
-            while (rs.next()) {
-                if (Utils.notBlankString(referenceTemplate)) {
-                    Customer customer = getCustomerFromRs(rs, "");
-
-                    String reference = PatternFormatter.processPattern(referenceTemplate, variable -> {
-                        String value = "";
-                        try {
-                            if (variable.startsWith("param:")) {
-                                value = rs.getString(variable.replace(':', '_') + "_val");
-                            }
-                        } catch (Exception e) {
-                            log.error(e.getMessage(), e);
-                        }
-                        return value;
-                    });
-
-                    ps.close();
-                    customer.setReference(reference);
-                    return customer;
-                }
-            }
-            ps.close();
-            return null;
-        } catch (SQLException e) {
-            throw new BGException(e);
-        }
-    }
-
-    @Deprecated
-    public void searchCustomerByLinkedObjectTitle(Pageable<Customer> searchResult, String linkedObjectTypeLike, String linkedObjectTitle) {
-        log.warndMethod("searchCustomerByLinkedObjectTitle");
-
-        if (searchResult != null) {
-            Page page = searchResult.getPage();
-            List<Customer> list = searchResult.getList();
-
-            StringBuilder selectPart = new StringBuilder();
-            StringBuilder joinPart = new StringBuilder();
-            StringBuilder query = new StringBuilder();
-
-            selectPart.append(SQL_SELECT);
-            selectPart.append(" DISTINCT ");
-
-            joinPart.append(SQL_INNER_JOIN);
-            joinPart.append(TABLE_CUSTOMER_LINK);
-            joinPart.append(" AS link ON link.customer_id = customer.id ");
-            joinPart.append("AND link.object_title LIKE ? ");
-            joinPart.append("AND link.object_type LIKE ? ");
-
-            String referenceTemplate = addCustomerReferenceQuery(selectPart, joinPart);
-
-            query.append(selectPart);
-            query.append(" customer.* ");
-            query.append(SQL_FROM);
-            query.append(TABLE_CUSTOMER);
-            query.append(joinPart);
-
-            query.append(" ORDER BY customer.title ");
-            query.append(page.getLimitSql());
-
-            PreparedQuery ps = new PreparedQuery(con);
-            ps.addQuery(query.toString());
-            ps.addString(linkedObjectTitle);
-            ps.addString(linkedObjectTypeLike);
-            extractCustomersWithRef(page, list, referenceTemplate, ps);
-            ps.close();
-        }
-    }
-
-    @Deprecated
-    public Customer getCustomerByTitle(String customerTitle) throws SQLException {
-        log.warndMethod("getCustomerByTitle");
-
-        Customer customer = null;
-
-        int index = 1;
-
-        PreparedStatement ps = con.prepareStatement("SELECT * FROM customer WHERE UPPER(title)=?");
-        ps.setString(index++, customerTitle.toUpperCase());
-        ResultSet rs = ps.executeQuery();
-        while (rs.next()) {
-            customer = getCustomerFromRs(rs, "");
-        }
-        ps.close();
-
-        return customer;
     }
 }

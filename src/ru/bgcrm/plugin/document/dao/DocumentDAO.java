@@ -10,7 +10,6 @@ import java.sql.ResultSet;
 import java.sql.SQLException;
 import java.util.List;
 
-import org.bgerp.app.exception.BGException;
 import org.bgerp.dao.FileDataDAO;
 import org.bgerp.model.Pageable;
 import org.bgerp.model.file.FileData;
@@ -31,26 +30,23 @@ public class DocumentDAO extends CommonDAO {
      * @param objectId the object ID
      * @param data the file data
      * @param title the document title
+     * @throws Exception
      */
-    public void add(String objectType, int objectId, byte[] data, String title) {
-        try {
-            FileData fileData = new FileData();
-            fileData.setTitle(title);
+    public void add(String objectType, int objectId, byte[] data, String title) throws Exception {
+        FileData fileData = new FileData();
+        fileData.setTitle(title);
 
-            FileOutputStream fos = new FileDataDAO(con).add(fileData);
-            fos.write(data);
-            fos.close();
+        FileOutputStream fos = new FileDataDAO(con).add(fileData);
+        fos.write(data);
+        fos.close();
 
-            Document doc = new Document();
-            doc.setFileDataId(fileData.getId());
-            doc.setFileData(fileData);
-            doc.setObjectId(objectId);
-            doc.setObjectType(objectType);
+        Document doc = new Document();
+        doc.setFileDataId(fileData.getId());
+        doc.setFileData(fileData);
+        doc.setObjectId(objectId);
+        doc.setObjectType(objectType);
 
-            add(doc);
-        } catch (Exception ex) {
-            throw new BGException(ex);
-        }
+        add(doc);
     }
 
     /**
@@ -91,25 +87,20 @@ public class DocumentDAO extends CommonDAO {
      * @param id the document ID
      * @return the document, or {@code null} if not found
      */
-    public Document getDocumentById(int id) {
+    public Document getDocumentById(int id) throws SQLException {
         Document result = null;
 
         String query = SQL_SELECT + " doc.*, fd.*  " + SQL_FROM + TABLE_DOCUMENT + " AS doc " + SQL_INNER_JOIN
                 + TABLE_FILE_DATA + " AS fd ON doc.file_data_id=fd.id " + SQL_WHERE + " doc.id=?";
+        PreparedStatement ps = con.prepareStatement(query);
+        ps.setInt(1, id);
 
-        try {
-            PreparedStatement ps = con.prepareStatement(query);
-            ps.setInt(1, id);
-
-            ResultSet rs = ps.executeQuery();
-            if (rs.next()) {
-                result = getFromRS(rs, "doc.");
-                result.setFileData(FileDataDAO.getFromRs(rs, "fd."));
-            }
-            ps.close();
-        } catch (SQLException e) {
-            throw new BGException(e);
+        ResultSet rs = ps.executeQuery();
+        if (rs.next()) {
+            result = getFromRS(rs, "doc.");
+            result.setFileData(FileDataDAO.getFromRs(rs, "fd."));
         }
+        ps.close();
 
         return result;
     }
@@ -120,27 +111,22 @@ public class DocumentDAO extends CommonDAO {
      * @param objectType the object type
      * @param objectId the object ID
      */
-    public void searchObjectDocuments(Pageable<Document> result, String objectType, int objectId)
-            {
+    public void searchObjectDocuments(Pageable<Document> result, String objectType, int objectId) throws SQLException {
         List<Document> list = result.getList();
 
-        try {
-            PreparedStatement ps = con.prepareStatement(SQL_SELECT + "d.*, f.*" + SQL_FROM + TABLE_DOCUMENT + "AS d"
-                    + SQL_INNER_JOIN + TABLE_FILE_DATA + "AS f ON d.file_data_id=f.id" + SQL_WHERE
-                    + "d.object_type=? AND d.object_id=?" + SQL_ORDER_BY + "d.id");
-            ps.setString(1, objectType);
-            ps.setInt(2, objectId);
+        PreparedStatement ps = con.prepareStatement(SQL_SELECT + "d.*, f.*" + SQL_FROM + TABLE_DOCUMENT + "AS d"
+                + SQL_INNER_JOIN + TABLE_FILE_DATA + "AS f ON d.file_data_id=f.id" + SQL_WHERE
+                + "d.object_type=? AND d.object_id=?" + SQL_ORDER_BY + "d.id");
+        ps.setString(1, objectType);
+        ps.setInt(2, objectId);
 
-            ResultSet rs = ps.executeQuery();
-            while (rs.next()) {
-                Document doc = getFromRS(rs, "d.");
-                doc.setFileData(FileDataDAO.getFromRs(rs, "f."));
-                list.add(doc);
-            }
-            ps.close();
-        } catch (SQLException e) {
-            throw new BGException(e);
+        ResultSet rs = ps.executeQuery();
+        while (rs.next()) {
+            Document doc = getFromRS(rs, "d.");
+            doc.setFileData(FileDataDAO.getFromRs(rs, "f."));
+            list.add(doc);
         }
+        ps.close();
     }
 
     public OutputStream createDocumentFile(Document doc, String title) throws Exception {

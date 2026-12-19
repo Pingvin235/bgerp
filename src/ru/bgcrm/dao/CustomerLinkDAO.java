@@ -9,7 +9,6 @@ import java.sql.ResultSet;
 import java.sql.SQLException;
 import java.util.List;
 
-import org.bgerp.app.exception.BGException;
 import org.bgerp.dao.customer.CustomerDAO;
 import org.bgerp.model.Pageable;
 
@@ -40,28 +39,24 @@ public class CustomerLinkDAO extends CommonLinkDAO {
         return Customer.OBJECT_TYPE;
     }
 
-    public void searchCustomerByLink(Pageable<Customer> searchResult, CommonObjectLink link) {
+    public void searchCustomerByLink(Pageable<Customer> searchResult, CommonObjectLink link) throws SQLException {
         Page page = searchResult.getPage();
         List<Customer> list = searchResult.getList();
 
-        try {
-            String query = "SELECT * FROM " + TABLE_CUSTOMER_LINK + " AS link " + "INNER JOIN " + TABLE_CUSTOMER + " AS c ON link.customer_id=c.id "
-                    + "WHERE link.object_id=? AND link.object_type=? " + page.getLimitSql();
+        String query = "SELECT * FROM " + TABLE_CUSTOMER_LINK + " AS link " + "INNER JOIN " + TABLE_CUSTOMER + " AS c ON link.customer_id=c.id "
+                + "WHERE link.object_id=? AND link.object_type=? " + page.getLimitSql();
 
-            PreparedStatement ps = con.prepareStatement(query);
-            ps.setInt(1, link.getLinkObjectId());
-            ps.setString(2, link.getLinkObjectType());
+        PreparedStatement ps = con.prepareStatement(query);
+        ps.setInt(1, link.getLinkObjectId());
+        ps.setString(2, link.getLinkObjectType());
 
-            ResultSet rs = ps.executeQuery();
-            while (rs.next()) {
-                list.add(CustomerDAO.getCustomerFromRs(rs, ""));
-            }
-            if (page != null) {
-                page.setRecordCount(ps);
-            }
-            ps.close();
-        } catch (SQLException e) {
-            throw new BGException(e);
+        ResultSet rs = ps.executeQuery();
+        while (rs.next()) {
+            list.add(CustomerDAO.getCustomerFromRs(rs, ""));
         }
+        if (page != null) {
+            page.setRecordCount(ps);
+        }
+        ps.close();
     }
 }

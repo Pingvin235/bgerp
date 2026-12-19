@@ -1,6 +1,7 @@
 package ru.bgcrm.plugin.bgbilling.model.process.wizard;
 
 import java.sql.Connection;
+import java.sql.SQLException;
 import java.util.ArrayList;
 import java.util.HashSet;
 import java.util.List;
@@ -65,7 +66,7 @@ public class FillContractParamsStep extends BaseStep {
         }
 
         @Override
-        public boolean isFilled(DynActionForm form, Connection con) {
+        public boolean isFilled(DynActionForm form, Connection con) throws SQLException {
             CommonObjectLink contractLink = Utils.getFirst(new ProcessLinkDAO(con).getObjectLinksWithType(data.getProcess().getId(), Contract.OBJECT_TYPE + "%"));
             if (contractLink == null)
                 return false;

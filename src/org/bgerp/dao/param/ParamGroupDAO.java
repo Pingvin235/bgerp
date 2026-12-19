@@ -9,8 +9,6 @@ import java.util.HashSet;
 import java.util.List;
 import java.util.Set;
 
-import org.bgerp.app.exception.BGException;
-
 import ru.bgcrm.dao.CommonDAO;
 import ru.bgcrm.model.param.ParameterGroup;
 
@@ -84,7 +82,6 @@ public class ParamGroupDAO extends CommonDAO {
     }
 
     public void updateParameterGroup(ParameterGroup parameterGroup) throws SQLException {
-
         int index = 1;
         String query = null;
         PreparedStatement ps = null;
@@ -123,22 +120,19 @@ public class ParamGroupDAO extends CommonDAO {
         }
     }
 
-    public void deleteParameterGroup(int id) {
-        try {
-            String query = "DELETE FROM param_group_title WHERE id=?";
-            PreparedStatement ps = con.prepareStatement(query);
-            ps.setInt(1, id);
-            ps.executeUpdate();
-            ps.close();
+    public void deleteParameterGroup(int id) throws SQLException {
+        String query = "DELETE FROM param_group_title WHERE id=?";
+        PreparedStatement ps = con.prepareStatement(query);
+        ps.setInt(1, id);
+        ps.executeUpdate();
+        ps.close();
 
-            query = "DELETE FROM param_group WHERE group_id=?";
-            ps = con.prepareStatement(query);
-            ps.setInt(1, id);
-            ps.executeUpdate();
-            ps.close();
-        } catch (SQLException e) {
-            throw new BGException(e);
-        }
+        query = "DELETE FROM param_group WHERE group_id=?";
+        ps = con.prepareStatement(query);
+        ps.setInt(1, id);
+        ps.executeUpdate();
+        ps.close();
+
     }
 
     private void setParameterGroupData(ResultSet rs, ParameterGroup parameterGroup) throws SQLException {

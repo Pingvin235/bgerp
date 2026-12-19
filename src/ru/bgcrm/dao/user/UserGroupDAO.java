@@ -59,43 +59,35 @@ public class UserGroupDAO extends CommonDAO {
         }
     }
 
-    public List<Group> getGroupList() {
+    public List<Group> getGroupList() throws SQLException {
         List<Group> result = new ArrayList<>();
 
-        try {
-            String query = "SELECT * FROM " + TABLE_USER_GROUP_TITLE + " ORDER BY title";
-            PreparedStatement ps = con.prepareStatement(query);
+        String query = "SELECT * FROM " + TABLE_USER_GROUP_TITLE + " ORDER BY title";
+        PreparedStatement ps = con.prepareStatement(query);
 
-            ResultSet rs = ps.executeQuery();
-            while (rs.next()) {
-                result.add(getFromRs(rs, false));
-            }
-            ps.close();
-        } catch (SQLException ex) {
-            throw new BGException(ex);
+        ResultSet rs = ps.executeQuery();
+        while (rs.next()) {
+            result.add(getFromRs(rs, false));
         }
+        ps.close();
 
         return result;
     }
 
-    public Group getGroupById(int id) {
+    public Group getGroupById(int id) throws SQLException {
         Group result = null;
 
-        try {
-            String query = "SELECT * FROM " + TABLE_USER_GROUP_TITLE + " WHERE id=?";
-            PreparedStatement ps = con.prepareStatement(query);
-            ps.setInt(1, id);
+        String query = "SELECT * FROM " + TABLE_USER_GROUP_TITLE + " WHERE id=?";
+        PreparedStatement ps = con.prepareStatement(query);
+        ps.setInt(1, id);
 
-            ResultSet rs = ps.executeQuery();
-            if (rs.next()) {
-                result = getFromRs(rs, false);
-                result.setQueueIds(getGroupQueueIds(id));
-                result.setPermsetIds(getGroupPermsetIds(id));
-            }
-            ps.close();
-        } catch (SQLException ex) {
-            throw new BGException(ex);
+        ResultSet rs = ps.executeQuery();
+        if (rs.next()) {
+            result = getFromRs(rs, false);
+            result.setQueueIds(getGroupQueueIds(id));
+            result.setPermsetIds(getGroupPermsetIds(id));
         }
+        ps.close();
 
         return result;
     }

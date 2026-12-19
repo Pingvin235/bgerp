@@ -1,5 +1,6 @@
 package org.bgerp.plugin.msg.feedback.action.open;
 
+import java.sql.SQLException;
 import java.util.Date;
 
 import org.apache.struts.action.ActionForward;
@@ -109,7 +110,7 @@ public class MessageAction extends BaseAction {
         return json(conSet, form);
     }
 
-    private void linkCustomers(ConnectionSet conSet, String email, int processId) {
+    private void linkCustomers(ConnectionSet conSet, String email, int processId) throws SQLException {
         var searchResult = new Pageable<ParameterSearchedObject<Customer>>();
         new CustomerDAO(conSet.getSlaveConnection()).searchCustomerListByEmail(searchResult, null, email);
         if (!searchResult.getList().isEmpty()) {

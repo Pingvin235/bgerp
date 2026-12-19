@@ -46,7 +46,7 @@ public class SearchDAO extends CommonDAO {
             try {
                 return CustomerDAO.getCustomerFromRs(rs, "o.");
             } catch (SQLException e) {
-                throw new RuntimeException(e);
+                throw new BGException(e);
             }
         });
     }
@@ -62,7 +62,7 @@ public class SearchDAO extends CommonDAO {
             try {
                 return ProcessDAO.getProcessFromRs(rs, "o.");
             } catch (SQLException e) {
-                throw new RuntimeException(e);
+                throw new BGException(e);
             }
         });
     }
@@ -128,25 +128,22 @@ public class SearchDAO extends CommonDAO {
      * @param objectType the object type
      * @param objectId the object ID
      */
-    public void delete(String objectType, int objectId) {
+    public void delete(String objectType, int objectId) throws SQLException {
         log.debug("Deleted record, objectType: {}; objectId: {}", objectType, objectId);
-        try {
-            String query = SQL_DELETE_FROM + TABLE + SQL_WHERE + "object_type=? AND object_id=?";
-            PreparedStatement ps = con.prepareStatement(query);
-            ps.setString(1, objectType);
-            ps.setInt(2, objectId);
-            ps.executeUpdate();
-            ps.close();
-        } catch (SQLException e) {
-            throw new BGException(e);
-        }
+
+        String query = SQL_DELETE_FROM + TABLE + SQL_WHERE + "object_type=? AND object_id=?";
+        PreparedStatement ps = con.prepareStatement(query);
+        ps.setString(1, objectType);
+        ps.setInt(2, objectId);
+        ps.executeUpdate();
+        ps.close();
     }
 
     /**
      * Deletes the record about the object
      * @param item the search item
      */
-    public void delete(SearchItem item) {
+    public void delete(SearchItem item) throws SQLException {
         delete(item.getObjectType(), item.getObjectId());
     }
 
@@ -155,29 +152,27 @@ public class SearchDAO extends CommonDAO {
      * @param secondsOld the object's last change was more than this many seconds ago
      * @param maxCount the maximum count
      */
-    public List<SearchItem> getScheduledUpdates(int secondsOld, int maxCount) {
+    public List<SearchItem> getScheduledUpdates(int secondsOld, int maxCount) throws SQLException {
         List<SearchItem> result = new ArrayList<>();
-        try {
-            String query =
-                    SQL_SELECT_COUNT_ROWS + "object_type, object_id" + SQL_FROM + TABLE + SQL_WHERE +
-                    "scheduled_dt<=DATE_SUB(NOW(), INTERVAL ? SECOND)" +
-                    SQL_ORDER_BY + "scheduled_dt" +
-                    SQL_LIMIT + "?";
-            PreparedStatement ps = con.prepareStatement(query);
-            ps.setInt(1, secondsOld);
-            ps.setInt(2, maxCount);
 
-            ResultSet rs = ps.executeQuery();
-            while (rs.next()) {
-                SearchItem item = new SearchItem();
-                item.setObjectType(rs.getString(1));
-                item.setObjectId(rs.getInt(2));
-                result.add(item);
-            }
-            ps.close();
-        } catch (SQLException e) {
-            throw new BGException(e);
+        String query =
+                SQL_SELECT_COUNT_ROWS + "object_type, object_id" + SQL_FROM + TABLE + SQL_WHERE +
+                "scheduled_dt<=DATE_SUB(NOW(), INTERVAL ? SECOND)" +
+                SQL_ORDER_BY + "scheduled_dt" +
+                SQL_LIMIT + "?";
+        PreparedStatement ps = con.prepareStatement(query);
+        ps.setInt(1, secondsOld);
+        ps.setInt(2, maxCount);
+
+        ResultSet rs = ps.executeQuery();
+        while (rs.next()) {
+            SearchItem item = new SearchItem();
+            item.setObjectType(rs.getString(1));
+            item.setObjectId(rs.getInt(2));
+            result.add(item);
         }
+        ps.close();
+
         return result;
     }
 
@@ -185,18 +180,15 @@ public class SearchDAO extends CommonDAO {
      * Updates the searchable text of the record
      * @param item the search item
      */
-    public void update(SearchItem item) {
-        try {
-            String query = SQL_UPDATE + TABLE + SQL_SET + "data=?, scheduled_dt=NULL" + SQL_WHERE + "object_type=? AND object_id=?";
-            PreparedStatement ps = con.prepareStatement(query);
-            ps.setString(1, item.getText());
-            ps.setString(2, item.getObjectType());
-            ps.setInt(3, item.getObjectId());
-            ps.executeUpdate();
-            ps.close();
-        } catch (SQLException e) {
-            throw new BGException(e);
-        }
+    public void update(SearchItem item) throws SQLException {
+        String query = SQL_UPDATE + TABLE + SQL_SET + "data=?, scheduled_dt=NULL" + SQL_WHERE + "object_type=? AND object_id=?";
+        PreparedStatement ps = con.prepareStatement(query);
+        ps.setString(1, item.getText());
+        ps.setString(2, item.getObjectType());
+        ps.setInt(3, item.getObjectId());
+        ps.executeUpdate();
+        ps.close();
+
     }
 
     /**
@@ -215,5 +207,4 @@ public class SearchDAO extends CommonDAO {
         ps.executeUpdate();
         ps.close();
     }
-
 }

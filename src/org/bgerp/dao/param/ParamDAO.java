@@ -13,7 +13,6 @@ import java.util.List;
 import java.util.Map;
 import java.util.Set;
 
-import org.bgerp.app.exception.BGException;
 import org.bgerp.model.Pageable;
 import org.bgerp.model.base.IdTitle;
 import org.bgerp.model.base.tree.IdStringTitleTreeItem;
@@ -253,22 +252,19 @@ public class ParamDAO extends CommonDAO {
         return nodes;
     }
 
-    public void deleteParameter(int id) {
-        try {
-            String query = "DELETE FROM " + Tables.TABLE_PARAM_PREF + " WHERE id=?";
-            PreparedStatement ps = con.prepareStatement(query);
-            ps.setInt(1, id);
-            ps.executeUpdate();
-            ps.close();
+    public void deleteParameter(int id) throws SQLException {
+        String query = "DELETE FROM " + Tables.TABLE_PARAM_PREF + " WHERE id=?";
+        PreparedStatement ps = con.prepareStatement(query);
+        ps.setInt(1, id);
+        ps.executeUpdate();
+        ps.close();
 
-            query = "DELETE FROM " + Tables.TABLE_PARAM_LIST_VALUE + " WHERE param_id=?";
-            ps = con.prepareStatement(query);
-            ps.setInt(1, id);
-            ps.executeUpdate();
-            ps.close();
-        } catch (SQLException e) {
-            throw new BGException(e);
-        }
+        query = "DELETE FROM " + Tables.TABLE_PARAM_LIST_VALUE + " WHERE param_id=?";
+        ps = con.prepareStatement(query);
+        ps.setInt(1, id);
+        ps.executeUpdate();
+        ps.close();
+
     }
 
     public Map<String, List<Parameter>> getParameterMapByObjectType() throws SQLException {
@@ -494,13 +490,5 @@ public class ParamDAO extends CommonDAO {
         parameter.setComment(rs.getString("comment"));
 
         return parameter;
-    }
-
-    // deprecated
-    @Deprecated
-    public void getParameterList(Pageable<Parameter> searchResult, String objectType, String filter, int paramGroupId, Set<Integer> parameterIdList)
-            throws SQLException {
-        log.warndMethod("getParameterList", "searchParameter");
-        searchParameter(searchResult, objectType, filter, paramGroupId, parameterIdList);
     }
 }

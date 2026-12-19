@@ -1,6 +1,7 @@
 package ru.bgcrm.plugin.bgbilling.dao;
 
 import java.sql.Connection;
+import java.sql.SQLException;
 
 import org.bgerp.model.Pageable;
 
@@ -16,7 +17,7 @@ public class ContractCustomerDAO extends CommonDAO {
         super(con);
     }
 
-    public Customer getContractCustomer(Contract contract) {
+    public Customer getContractCustomer(Contract contract) throws SQLException {
         CommonObjectLink link = new CommonObjectLink();
         link.setLinkObjectType(Contract.OBJECT_TYPE + ":" + contract.getBillingId());
         link.setLinkObjectId(contract.getId());

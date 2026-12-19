@@ -9,17 +9,11 @@ import java.util.List;
 import java.util.Set;
 
 import org.apache.commons.lang3.StringUtils;
-import org.bgerp.app.exception.BGException;
-import org.bgerp.cache.ParameterCache;
 import org.bgerp.model.Pageable;
-import org.bgerp.model.param.Parameter;
-import org.bgerp.util.Log;
 import org.bgerp.util.sql.PreparedQuery;
 
 import ru.bgcrm.dao.CommonDAO;
 import ru.bgcrm.model.Page;
-import ru.bgcrm.model.param.ParameterPhoneValue;
-import ru.bgcrm.model.param.ParameterPhoneValueItem;
 import ru.bgcrm.model.param.ParameterSearchedObject;
 import ru.bgcrm.util.Utils;
 
@@ -30,150 +24,12 @@ import ru.bgcrm.util.Utils;
  */
 @Deprecated
 public class OldParamSearchDAO extends CommonDAO {
-    private static Log log = Log.getLog();
-
     public OldParamSearchDAO(Connection con) {
         super(con);
     }
 
     public static interface Extractor<T> {
         public T extract(ResultSet rs) throws SQLException;
-    }
-
-    /**
-     * Adds INNER JOIN filters by parameters, currently only list-type value format is supported
-     * {@code param:<code>:value in 1,2,3}
-     * @param objectId
-     * @return the filter SQL
-     */
-    public static String getParamJoinFilters(String expression, String objectId) throws SQLException {
-        StringBuilder result = new StringBuilder();
-
-        String[] tokens = expression.split("\\s+");
-        if (tokens.length != 3) {
-            log.error("Incorrect filter expression: " + expression);
-            return "";
-        }
-
-        String paramMacro = tokens[0];
-        String function = tokens[1];
-        Set<Integer> values = Utils.toIntegerSet(tokens[2]);
-
-        // currently the only allowed function
-        if (!function.equals("in")) {
-            log.error("Incorrect function: " + function + " in expression: " + expression);
-            return "";
-        }
-
-        tokens = paramMacro.split(":");
-        if (!paramMacro.startsWith("param:") || tokens.length != 3) {
-            log.error("Incorrect param macro: " + paramMacro + " in expression: " + expression);
-            return "";
-        }
-
-        String paramId = tokens[1];
-
-        Parameter param = ParameterCache.getParameter(Utils.parseInt(paramId));
-        if (param == null) {
-            log.error("Param not found: " + paramId + " or not address in expression: " + expression);
-            return "";
-        }
-
-        if ("in".equals(function)) {
-            if (Parameter.TYPE_LIST.equals(param.getType())) {
-                String tableName = "param_" + param.getId() + "_val";
-
-                result.append(SQL_INNER_JOIN);
-                result.append(Tables.TABLE_PARAM_LIST);
-                result.append("AS " + tableName);
-                result.append(" ON " + tableName + ".id=" + objectId + " AND " + tableName + ".param_id="
-                        + param.getId() + " AND " + tableName + ".value IN (" + Utils.toString(values) + ") ");
-            }
-        }
-
-        return result.toString();
-    }
-
-    /**
-     * Searches objects by values of a linked phone parameter
-     * @param parameterId - parameter ID
-     * @param parameterPhoneValue - set of phones to search
-     * @return the object IDs
-     * @throws SQLException
-     */
-    public Set<Integer> searchObjectByParameterPhone(int parameterId, ParameterPhoneValue parameterPhoneValue) throws SQLException {
-        Set<Integer> result = new HashSet<>();
-
-        StringBuilder query = new StringBuilder();
-        query.append(SQL_SELECT);
-        query.append("item.id AS object_id");
-        query.append(SQL_FROM);
-        query.append(Tables.TABLE_PARAM_PHONE_ITEM);
-        query.append(" AS item ");
-        query.append(SQL_WHERE);
-        query.append("item.param_id = ? ");
-        query.append("AND (");
-
-        List<ParameterPhoneValueItem> phoneItems = parameterPhoneValue.getItemList();
-
-        for (int index = 0; index < phoneItems.size(); index++) {
-            if (index > 0) {
-                query.append(" OR");
-            }
-
-            query.append(" item.phone LIKE '%" + phoneItems.get(index).getPhone() + "'");
-        }
-
-        query.append(" )");
-
-        PreparedStatement ps = con.prepareStatement(query.toString());
-        ps.setInt(1, parameterId);
-
-        ResultSet rs = ps.executeQuery();
-
-        while (rs.next()) {
-            result.add(rs.getInt("object_id"));
-        }
-
-        ps.close();
-
-        return result;
-    }
-
-    /**
-     * Searches objects by a text parameter's value
-     * @param parameterId param ID
-     * @param parameterTextValue exact value
-     * @return list with object codes
-     * @throws SQLException
-     */
-    public Set<Integer> searchObjectByParameterText(int parameterId, String parameterTextValue) throws SQLException {
-        Set<Integer> result = new HashSet<>();
-
-        StringBuilder query = new StringBuilder();
-        query.append(SQL_SELECT);
-        query.append("text.id AS object_id ");
-        query.append(SQL_FROM);
-        query.append(Tables.TABLE_PARAM_TEXT);
-        query.append(" AS text ");
-        query.append(SQL_WHERE);
-        query.append("text.param_id = ? ");
-        query.append("AND text.value = ? ");
-
-        PreparedStatement ps = con.prepareStatement(query.toString());
-
-        ps.setInt(1, parameterId);
-        ps.setString(2, parameterTextValue);
-
-        ResultSet rs = ps.executeQuery();
-
-        while (rs.next()) {
-            result.add(rs.getInt("object_id"));
-        }
-
-        ps.close();
-
-        return result;
     }
 
     /**
@@ -208,7 +64,7 @@ public class OldParamSearchDAO extends CommonDAO {
     }
 
     public <T> void searchObjectListByEmail(String tableName, Extractor<T> extractor,
-            Pageable<ParameterSearchedObject<T>> searchResult, List<Integer> emailParamIdList, String email) {
+            Pageable<ParameterSearchedObject<T>> searchResult, List<Integer> emailParamIdList, String email) throws SQLException {
         if (searchResult != null) {
             Page page = searchResult.getPage();
             List<ParameterSearchedObject<T>> list = searchResult.getList();
@@ -234,23 +90,21 @@ public class OldParamSearchDAO extends CommonDAO {
             query.append("c.title");
             query.append(page.getLimitSql());
 
-            try {
-                String domainName = StringUtils.substringAfter(email, "@");
 
-                PreparedStatement ps = con.prepareStatement(query.toString());
-                ps.setString(1, email);
-                ps.setString(2, domainName);
+            String domainName = StringUtils.substringAfter(email, "@");
 
-                ResultSet rs = ps.executeQuery();
-                while (rs.next()) {
-                    list.add(new ParameterSearchedObject<>(extractor.extract(rs), rs.getInt(1), rs.getString(2)));
-                }
+            PreparedStatement ps = con.prepareStatement(query.toString());
+            ps.setString(1, email);
+            ps.setString(2, domainName);
 
-                page.setRecordCount(ps);
-                ps.close();
-            } catch (SQLException ex) {
-                throw new BGException(ex);
+            ResultSet rs = ps.executeQuery();
+            while (rs.next()) {
+                list.add(new ParameterSearchedObject<>(extractor.extract(rs), rs.getInt(1), rs.getString(2)));
             }
+
+            page.setRecordCount(ps);
+            ps.close();
+
         }
     }
 }

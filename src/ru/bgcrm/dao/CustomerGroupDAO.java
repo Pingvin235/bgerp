@@ -1,6 +1,6 @@
 package ru.bgcrm.dao;
 
-import static ru.bgcrm.dao.Tables.*;
+import static ru.bgcrm.dao.Tables.TABLE_CUSTOMER_GROUP_TITLE;
 
 import java.sql.Connection;
 import java.sql.PreparedStatement;
@@ -9,7 +9,6 @@ import java.sql.SQLException;
 import java.util.ArrayList;
 import java.util.List;
 
-import org.bgerp.app.exception.BGException;
 import org.bgerp.model.Pageable;
 
 import ru.bgcrm.model.customer.CustomerGroup;
@@ -23,72 +22,60 @@ public class CustomerGroupDAO extends CommonDAO {
         super(con);
     }
 
-    public void searchGroup(Pageable<CustomerGroup> searchResult) {
+    public void searchGroup(Pageable<CustomerGroup> searchResult) throws SQLException {
         searchResult.getList().addAll(getGroupList());
     }
 
-    public List<CustomerGroup> getGroupList() {
+    public List<CustomerGroup> getGroupList() throws SQLException {
         List<CustomerGroup> result = new ArrayList<>();
 
-        try {
-            String query = "SELECT * FROM " + TABLE_CUSTOMER_GROUP_TITLE + " ORDER BY title";
-            PreparedStatement ps = con.prepareStatement(query);
+        String query = "SELECT * FROM " + TABLE_CUSTOMER_GROUP_TITLE + " ORDER BY title";
+        PreparedStatement ps = con.prepareStatement(query);
 
-            ResultSet rs = ps.executeQuery();
-            while (rs.next()) {
-                result.add(getFromRs(rs));
-            }
-            ps.close();
-        } catch (SQLException ex) {
-            throw new BGException(ex);
+        ResultSet rs = ps.executeQuery();
+        while (rs.next()) {
+            result.add(getFromRs(rs));
         }
+        ps.close();
 
         return result;
     }
 
-    public CustomerGroup getGroupById(int id) {
+    public CustomerGroup getGroupById(int id) throws SQLException {
         CustomerGroup result = null;
 
-        try {
-            String query = "SELECT * FROM " + TABLE_CUSTOMER_GROUP_TITLE + " WHERE id=?";
-            PreparedStatement ps = con.prepareStatement(query);
-            ps.setInt(1, id);
+        String query = "SELECT * FROM " + TABLE_CUSTOMER_GROUP_TITLE + " WHERE id=?";
+        PreparedStatement ps = con.prepareStatement(query);
+        ps.setInt(1, id);
 
-            ResultSet rs = ps.executeQuery();
-            if (rs.next()) {
-                result = getFromRs(rs);
-            }
-            ps.close();
-        } catch (SQLException ex) {
-            throw new BGException(ex);
+        ResultSet rs = ps.executeQuery();
+        if (rs.next()) {
+            result = getFromRs(rs);
         }
+        ps.close();
 
         return result;
     }
 
-    public void updateGroup(CustomerGroup group) {
-        try {
-            PreparedStatement ps = null;
+    public void updateGroup(CustomerGroup group) throws SQLException {
+        PreparedStatement ps = null;
 
-            if (group.getId() <= 0) {
-                ps = con.prepareStatement("INSERT INTO " + TABLE_CUSTOMER_GROUP_TITLE + " (title, comment) VALUES (?,?)",
-                        PreparedStatement.RETURN_GENERATED_KEYS);
-            } else {
-                ps = con.prepareStatement("UPDATE " + TABLE_CUSTOMER_GROUP_TITLE + " SET title=?, comment=? WHERE id=?");
-                ps.setInt(3, group.getId());
-            }
-
-            ps.setString(1, group.getTitle());
-            ps.setString(2, group.getComment());
-            ps.executeUpdate();
-
-            if (group.getId() <= 0) {
-                group.setId(SQLUtils.lastInsertId(ps));
-            }
-            ps.close();
-        } catch (SQLException e) {
-            throw new BGException(e);
+        if (group.getId() <= 0) {
+            ps = con.prepareStatement("INSERT INTO " + TABLE_CUSTOMER_GROUP_TITLE + " (title, comment) VALUES (?,?)",
+                    PreparedStatement.RETURN_GENERATED_KEYS);
+        } else {
+            ps = con.prepareStatement("UPDATE " + TABLE_CUSTOMER_GROUP_TITLE + " SET title=?, comment=? WHERE id=?");
+            ps.setInt(3, group.getId());
         }
+
+        ps.setString(1, group.getTitle());
+        ps.setString(2, group.getComment());
+        ps.executeUpdate();
+
+        if (group.getId() <= 0) {
+            group.setId(SQLUtils.lastInsertId(ps));
+        }
+        ps.close();
     }
 
     public void deleteGroup(int id) throws SQLException {

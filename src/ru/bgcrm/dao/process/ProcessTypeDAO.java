@@ -1,6 +1,5 @@
 package ru.bgcrm.dao.process;
 
-import static ru.bgcrm.dao.process.Tables.TABLE_PROCESS_STATUS_TITLE;
 import static ru.bgcrm.dao.process.Tables.TABLE_PROCESS_TYPE;
 
 import java.sql.Connection;
@@ -13,8 +12,6 @@ import java.util.List;
 import java.util.Map;
 import java.util.Set;
 
-import org.bgerp.app.exception.BGException;
-import org.bgerp.cache.ProcessTypeCache;
 import org.bgerp.dao.ModifiedHelper;
 import org.bgerp.model.Pageable;
 import org.bgerp.util.sql.PreparedQuery;
@@ -22,7 +19,6 @@ import org.bgerp.util.sql.PreparedQuery;
 import ru.bgcrm.dao.CommonDAO;
 import ru.bgcrm.model.Page;
 import ru.bgcrm.model.process.ProcessType;
-import ru.bgcrm.model.process.Status;
 import ru.bgcrm.model.process.TypeProperties;
 import ru.bgcrm.util.Utils;
 
@@ -164,7 +160,7 @@ public class ProcessTypeDAO extends CommonDAO {
         return result;
     }
 
-    private void setParentTypeProperties(ProcessType type, Map<Integer, ProcessType> typeMap, int parentId) {
+    private void setParentTypeProperties(ProcessType type, Map<Integer, ProcessType> typeMap, int parentId) throws SQLException {
         ProcessType parent = typeMap.get(parentId);
         if (parent != null) {
             if (parent.isUseParentProperties()) {
@@ -172,49 +168,6 @@ public class ProcessTypeDAO extends CommonDAO {
             } else {
                 type.setProperties(parent.getProperties());
             }
-        }
-    }
-
-    /** Use {@link ProcessTypeCache} */
-    @Deprecated
-    public List<Status> getSortedProcessTypeStatusList(ProcessType type, List<Integer> sortingId) {
-        List<Status> result = new ArrayList<>();
-
-        List<Status> statusList = getProcessTypeStatusList(type);
-
-        for (Integer id : sortingId) {
-            for (Status status : statusList) {
-                if (status.getId() == id) {
-                    result.add(status);
-                }
-            }
-        }
-
-        return result;
-    }
-
-    /** Use {@link ProcessTypeCache} */
-    @Deprecated
-    public List<Status> getProcessTypeStatusList(ProcessType type) {
-        try {
-            List<Status> result = new ArrayList<>();
-
-            ResultSet rs = null;
-            PreparedStatement ps = null;
-            String query = null;
-
-            query = "SELECT status.* FROM " + TABLE_PROCESS_STATUS_TITLE + " AS status " + "WHERE status.id IN ( "
-                    + Utils.toString(type.getProperties().getStatusIds(), "-1", ",") + ") " + "ORDER BY pos";
-            ps = con.prepareStatement(query);
-            rs = ps.executeQuery();
-            while (rs.next()) {
-                result.add(StatusDAO.getStatusFromRs(rs));
-            }
-            ps.close();
-
-            return result;
-        } catch (SQLException e) {
-            throw new BGException(e);
         }
     }
 
@@ -260,29 +213,27 @@ public class ProcessTypeDAO extends CommonDAO {
      * Updates process type properties
      * @param type the process type
      */
-    public void updateTypeProperties(ProcessType type) {
-        try {
-            StringBuilder query = new StringBuilder();
-            query.append(SQL_UPDATE);
-            query.append(TABLE_PROCESS_TYPE);
-            query.append(SQL_SET);
-            query.append("data=?, config=?, " + ModifiedHelper.COLUMNS);
-            query.append(SQL_WHERE);
-            query.append("id=?");
+    public void updateTypeProperties(ProcessType type) throws SQLException {
 
-            TypeProperties properties = type.getProperties();
+        StringBuilder query = new StringBuilder();
+        query.append(SQL_UPDATE);
+        query.append(TABLE_PROCESS_TYPE);
+        query.append(SQL_SET);
+        query.append("data=?, config=?, " + ModifiedHelper.COLUMNS);
+        query.append(SQL_WHERE);
+        query.append("id=?");
 
-            PreparedStatement ps = con.prepareStatement(query.toString());
-            ps.setString(1, properties.serializeToData());
-            ps.setString(2, properties.getConfig());
-            ModifiedHelper.setLastModFields(ps, 3, 4, type.getProperties());
-            ps.setInt(5, type.getId());
-            ps.executeUpdate();
+        TypeProperties properties = type.getProperties();
 
-            ps.close();
-        } catch (SQLException e) {
-            throw new BGException(e);
-        }
+        PreparedStatement ps = con.prepareStatement(query.toString());
+        ps.setString(1, properties.serializeToData());
+        ps.setString(2, properties.getConfig());
+        ModifiedHelper.setLastModFields(ps, 3, 4, type.getProperties());
+        ps.setInt(5, type.getId());
+        ps.executeUpdate();
+
+        ps.close();
+
     }
 
     /**
@@ -333,7 +284,6 @@ public class ProcessTypeDAO extends CommonDAO {
         return result;
     }
 
-
     private ProcessType getTypeFromRs(ResultSet rs, boolean loadFull) throws SQLException {
         ProcessType type = new ProcessType();
 
@@ -348,32 +298,28 @@ public class ProcessTypeDAO extends CommonDAO {
         return type;
     }
 
-    private void setChildCount(int chilsId, int countCorrect) {
-        try {
-            ResultSet rs = null;
-            PreparedStatement ps = null;
+    private void setChildCount(int chilsId, int countCorrect) throws SQLException {
+        ResultSet rs = null;
+        PreparedStatement ps = null;
 
-            ps = con.prepareStatement("select count(*), t1.parent_id from " + TABLE_PROCESS_TYPE + " as t1 join " + TABLE_PROCESS_TYPE
-                    + " as t2 where t2.id = ? AND t1.parent_id = t2.parent_id");
-            ps.setInt(1, chilsId);
-            rs = ps.executeQuery();
-            int count = 0;
-            int parentId = 0;
-            if (rs.next()) {
-                count = rs.getInt(1);
-                parentId = rs.getInt(2);
-            }
-            ps.close();
-            count += countCorrect;
-            PreparedStatement psUpdate = con.prepareStatement("UPDATE " + TABLE_PROCESS_TYPE + " SET child_count=? WHERE id=? ");
-            int index = 1;
-            psUpdate.setInt(index++, count);
-            psUpdate.setInt(index++, parentId);
-            psUpdate.executeUpdate();
-            ps.close();
-        } catch (SQLException e) {
-            throw new BGException(e);
+        ps = con.prepareStatement("select count(*), t1.parent_id from " + TABLE_PROCESS_TYPE + " as t1 join " + TABLE_PROCESS_TYPE
+                + " as t2 where t2.id = ? AND t1.parent_id = t2.parent_id");
+        ps.setInt(1, chilsId);
+        rs = ps.executeQuery();
+        int count = 0;
+        int parentId = 0;
+        if (rs.next()) {
+            count = rs.getInt(1);
+            parentId = rs.getInt(2);
         }
+        ps.close();
+        count += countCorrect;
+        PreparedStatement psUpdate = con.prepareStatement("UPDATE " + TABLE_PROCESS_TYPE + " SET child_count=? WHERE id=? ");
+        int index = 1;
+        psUpdate.setInt(index++, count);
+        psUpdate.setInt(index++, parentId);
+        psUpdate.executeUpdate();
+        ps.close();
     }
 
     /**

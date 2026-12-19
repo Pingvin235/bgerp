@@ -1,5 +1,6 @@
 package ru.bgcrm.dao.message;
 
+import java.sql.SQLException;
 import java.util.Set;
 
 import org.bgerp.app.cfg.ConfigMap;
@@ -25,7 +26,7 @@ public class MessageTypeSearchCustomerByTitle extends MessageTypeSearch {
     }
 
     @Override
-    public void search(DynActionForm form, ConnectionSet conSet, Message message, Set<CommonObjectLink> result) {
+    public void search(DynActionForm form, ConnectionSet conSet, Message message, Set<CommonObjectLink> result) throws SQLException {
         Pageable<Customer> searchResult = new Pageable<>();
         new CustomerDAO(conSet.getConnection()).searchCustomerList(searchResult, "%" + form.getParam("customerTitle") + "%");
 

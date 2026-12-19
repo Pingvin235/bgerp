@@ -5,8 +5,6 @@ import java.sql.PreparedStatement;
 import java.sql.ResultSet;
 import java.sql.SQLException;
 
-import org.bgerp.app.exception.BGException;
-
 import ru.bgcrm.dao.CommonDAO;
 import ru.bgcrm.plugin.mobile.model.Account;
 
@@ -18,43 +16,37 @@ public class MobileDAO extends CommonDAO {
         super(con);
     }
 
-    public void registerAccount(Account account) {
-        try {
-            String query = SQL_DELETE_FROM + TABLE_ACCOUNT + " WHERE object_type=? AND object_id=?";
-            PreparedStatement ps = con.prepareStatement(query);
-            ps.setString(1, account.getObjectType());
-            ps.setInt(2, account.getObjectId());
-            ps.executeUpdate();
-            ps.close();
+    public void registerAccount(Account account) throws SQLException {
+        String query = SQL_DELETE_FROM + TABLE_ACCOUNT + " WHERE object_type=? AND object_id=?";
+        PreparedStatement ps = con.prepareStatement(query);
+        ps.setString(1, account.getObjectType());
+        ps.setInt(2, account.getObjectId());
+        ps.executeUpdate();
+        ps.close();
 
-            query = SQL_INSERT_IGNORE_INTO + TABLE_ACCOUNT + "(object_type, object_id, mkey) "
-                    + "VALUES (?,?,?)";
-            ps = con.prepareStatement(query);
-            ps.setString(1, account.getObjectType());
-            ps.setInt(2, account.getObjectId());
-            ps.setString(3, account.getKey());
-            ps.executeUpdate();
-            ps.close();
-        } catch (SQLException e) {
-            throw new BGException(e);
-        }
+        query = SQL_INSERT_IGNORE_INTO + TABLE_ACCOUNT + "(object_type, object_id, mkey) "
+                + "VALUES (?,?,?)";
+        ps = con.prepareStatement(query);
+        ps.setString(1, account.getObjectType());
+        ps.setInt(2, account.getObjectId());
+        ps.setString(3, account.getKey());
+        ps.executeUpdate();
+        ps.close();
     }
 
-    public Account findAccount(String key, String objectType) {
+    public Account findAccount(String key, String objectType) throws SQLException {
         Account result = null;
-        try {
-            String query = SQL_SELECT_ALL_FROM + TABLE_ACCOUNT + SQL_WHERE + " mkey=? AND object_type=?";
-            PreparedStatement ps = con.prepareStatement(query);
-            ps.setString(1, key);
-            ps.setString(2, objectType);
-            ResultSet rs = ps.executeQuery();
-            if (rs.next()) {
-                result = getAccountFromRs(rs);
-            }
-            ps.close();
-        } catch (SQLException ex) {
-            throw new BGException(ex);
+
+        String query = SQL_SELECT_ALL_FROM + TABLE_ACCOUNT + SQL_WHERE + " mkey=? AND object_type=?";
+        PreparedStatement ps = con.prepareStatement(query);
+        ps.setString(1, key);
+        ps.setString(2, objectType);
+        ResultSet rs = ps.executeQuery();
+        if (rs.next()) {
+            result = getAccountFromRs(rs);
         }
+        ps.close();
+
         return result;
     }
 
@@ -81,5 +73,4 @@ public class MobileDAO extends CommonDAO {
         result.setObjectType(rs.getString("object_type"));
         return result;
     }
-
 }

@@ -48,7 +48,7 @@ public class ContractAction extends BaseAction {
         return contract(form, conSet);
     }
 
-    public ActionForward customerContractList(DynActionForm form, Connection con) {
+    public ActionForward customerContractList(DynActionForm form, Connection con) throws Exception {
         int customerId = form.getParamInt("customerId", 0);
 
         form.setResponseData("list",

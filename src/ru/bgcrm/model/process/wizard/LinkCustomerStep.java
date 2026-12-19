@@ -46,7 +46,7 @@ public class LinkCustomerStep extends Step {
         }
 
         @Override
-        public boolean isFilled(DynActionForm form, Connection con) {
+        public boolean isFilled(DynActionForm form, Connection con) throws Exception {
             //TODO: Consider a single query with a join.
             List<CommonObjectLink> linkList = new ProcessLinkDAO(con).getObjectLinksWithType(data.getProcess().getId(), Customer.OBJECT_TYPE);
             if (linkList.size() > 0) {

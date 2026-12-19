@@ -1,5 +1,6 @@
 package ru.bgcrm.dao.message;
 
+import java.sql.SQLException;
 import java.util.Set;
 
 import org.bgerp.app.cfg.ConfigMap;
@@ -14,7 +15,7 @@ public abstract class MessageTypeSearch implements GetJsp {
     private final String title;
 
     public MessageTypeSearch(ConfigMap config) {
-        this.title = config.get("title", "Безымянный тип");
+        this.title = config.get("title", "???");
     }
 
     public String getTitle() {
@@ -26,5 +27,5 @@ public abstract class MessageTypeSearch implements GetJsp {
         return null;
     }
 
-    public abstract void search(DynActionForm form, ConnectionSet conSet, Message message, Set<CommonObjectLink> result);
+    public abstract void search(DynActionForm form, ConnectionSet conSet, Message message, Set<CommonObjectLink> result) throws SQLException;
 }
