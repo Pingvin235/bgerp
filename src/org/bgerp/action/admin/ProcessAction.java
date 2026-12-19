@@ -289,7 +289,7 @@ public class ProcessAction extends BaseAction {
 
             // when filling in the popup authorization form after a redirect, the form arrives without POST parameters
             if (properties.getConfig() == null) {
-                throw new BGException("Попытка сохранения пустой конфигурации.");
+                throw new BGException("Attempt to save empty configuration");
             }
 
             modified(con, properties, form);

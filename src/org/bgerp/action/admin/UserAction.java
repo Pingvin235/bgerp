@@ -351,7 +351,7 @@ public class UserAction extends org.bgerp.action.base.BaseAction {
             }
 
             if (!contains) {
-                throw new BGException("Просмотр групп этого пользователя запрещен!");
+                throw new BGException("Viewing this user's groups is prohibited");
             }
         }
 
@@ -443,7 +443,7 @@ public class UserAction extends org.bgerp.action.base.BaseAction {
     public void closeGroup(DynActionForm form, Connection con, int userId, int groupId, Date date, Date dateFrom,
             Date dateTo) throws Exception {
         if (date == null) {
-            throw new BGException("Дата не должна быть пустой!");
+            throw new BGException("Date must not be empty");
         }
 
         ConfigMap perm = form.getPermission();
@@ -453,7 +453,7 @@ public class UserAction extends org.bgerp.action.base.BaseAction {
             Set<Integer> allowOnlyGroupsSet = Utils.toIntegerSet(allowOnlyGroups);
 
             if (!allowOnlyGroupsSet.contains(groupId)) {
-                throw new BGException("Закрытие периода для этой группы пользователя запрещено!");
+                throw new BGException("Closing the period for this user's group is prohibited");
             }
         }
 

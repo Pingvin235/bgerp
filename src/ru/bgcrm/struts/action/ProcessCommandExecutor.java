@@ -43,12 +43,12 @@ public class ProcessCommandExecutor {
                 command = StringUtils.substringAfter(command, ":");
                 int typeId = Utils.parseInt(StringUtils.substringBefore(command, ":"));
                 if (typeId <= 0) {
-                    throw new BGException("Не указан тип привязанного процесса в команде " + command);
+                    throw new BGException("Linked process type is not specified in command: " + command);
                 }
 
                 process = Utils.getFirst(new ProcessLinkDAO(con).getLinkedProcessList(process.getId(), null, false, Collections.singleton(typeId)));
                 if (process == null) {
-                    throw new BGException("Не найден привязанный процесс: " + command);
+                    throw new BGException("Linked process not found: " + command);
                 }
 
                 command = StringUtils.substringAfter(command, ":");
@@ -137,7 +137,7 @@ public class ProcessCommandExecutor {
             } else if (command.startsWith("createProcessLink")) {
                 int createTypeId = Utils.parseInt(StringUtils.substringAfter(command, ":"));
                 if (createTypeId <= 0) {
-                    throw new BGException("Не определён тип для создания");
+                    throw new BGException("Creation type is not defined");
                 }
 
                 ProcessLinkAction.linkProcessCreate(con, form, process, -1, null, createTypeId, "", -1);

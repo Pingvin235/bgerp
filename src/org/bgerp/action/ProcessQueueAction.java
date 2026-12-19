@@ -337,7 +337,7 @@ public class ProcessQueueAction extends ProcessAction {
 
             List<String> commands = Utils.toList(action.getCommands(), ";");
             if (commands.size() == 0) {
-                throw new BGException("Пустой список команд");
+                throw new BGException("Empty command list");
             }
 
             ProcessCommandExecutor.processDoCommands(conSet.getConnection(), form, process, null, commands);

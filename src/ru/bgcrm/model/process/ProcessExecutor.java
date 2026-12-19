@@ -171,7 +171,7 @@ public class ProcessExecutor {
                 }
 
                 if (processGroupIds.size() != 1) {
-                    throw new BGException("Исполнитель состоит либо состоял, в нескольких группах процесса, определить его группу невозможно.");
+                    throw new BGException("The executor belongs to several process groups, so his group cannot be determined");
                 }
 
                 resultSet.add(new ProcessExecutor(parsedList.get(0), Utils.getFirst(processGroupIds), 0));
