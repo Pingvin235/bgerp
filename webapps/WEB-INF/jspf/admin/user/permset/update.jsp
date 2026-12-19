@@ -72,7 +72,7 @@
 <shell:state text="${l.l('Editor')}" help="kernel/setup.html#user-permission-set"/>
 
 <script>
-	$$.ui.codeMirror('${taUiid}');
+	$$.config.codeMirror('${taUiid}');
 </script>
 
 <%@ include file="/WEB-INF/jspf/layout_process.jsp"%>

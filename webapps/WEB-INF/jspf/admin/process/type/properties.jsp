@@ -172,7 +172,7 @@
 	$("div#roleTabsAllowed${formUiid}").tabs();
 
 	$(function () {
-		$$.ui.codeMirror('${taUiid}');
+		$$.config.codeMirror('${taUiid}');
 	})
 </script>
 

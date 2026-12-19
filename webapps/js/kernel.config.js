@@ -1,6 +1,42 @@
 // "use strict";
 
 $$.config = new function () {
+	/**
+	 * Code mirror highlight for textarea
+	 * @param {String} id textarea CSS ID
+	 * @param {String} mode optional mode, if not defined when used 'bgerp'
+	 */
+	const codeMirror = (id, mode) => {
+		const ta = document.getElementById(id);
+		if (!ta.checkVisibility()) {
+			return;
+		}
+
+		const $ta = $(ta);
+
+		const taHeight = $ta.height();
+
+		const editor = CodeMirror.fromTextArea(ta, {
+			mode: mode ? mode : "bgerp",
+			lineNumbers: true,
+			styleActiveLine: true,
+			matchBrackets: true
+		});
+
+		editor.setSize(null, taHeight);
+
+		const originalConfig = editor.getValue();
+		editor.on('change', () => {
+			$ta.next('.CodeMirror').toggleClass('CodeMirror-changed', editor.getValue() !== originalConfig);
+			$ta.val(editor.getValue());
+		});
+
+		return editor;
+	}
+
+	// public functions
+	this.codeMirror = codeMirror;
+
 	// $$.config.version
 	this.version = new function () {
 		const CLASS_HIDDEN = "config-version-hidden";

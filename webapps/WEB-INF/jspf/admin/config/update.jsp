@@ -75,5 +75,5 @@
 <shell:state text="${l.l('Editor')}" help="kernel/setup.html#config"/>
 
 <script>
-	$$.ui.codeMirror('${taUiid}');
+	$$.config.codeMirror('${taUiid}');
 </script>

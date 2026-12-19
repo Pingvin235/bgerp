@@ -364,39 +364,6 @@ $$.ui = new function () {
 	}
 
 	/**
-	 * Code mirror highlight for textarea
-	 * @param {*} id textarea CSS ID
-	 * @param {*} mode optional mode, if not defined when used 'bgerp'
-	 */
-	const codeMirror = (id, mode) => {
-		const ta = document.getElementById(id);
-		if (!ta.checkVisibility()) {
-			return;
-		}
-
-		const $ta = $(ta);
-
-		const taHeight = $ta.height();
-
-		const editor = CodeMirror.fromTextArea(ta, {
-			mode: mode ? mode : "bgerp",
-			lineNumbers: true,
-			styleActiveLine: true,
-			matchBrackets: true
-		});
-
-		editor.setSize(null, taHeight);
-
-		const originalConfig = editor.getValue();
-		editor.on('change', () => {
-			$ta.next('.CodeMirror').toggleClass('CodeMirror-changed', editor.getValue() !== originalConfig);
-			$ta.val(editor.getValue());
-		});
-
-		return editor;
-	}
-
-	/**
 	 * Table rows highlighter. Preserving and restoring original row background color
 	 * Can highlight multiple rows together
 	 * @param {*} $table table selector

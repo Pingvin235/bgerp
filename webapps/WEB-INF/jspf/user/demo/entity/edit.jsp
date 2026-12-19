@@ -24,7 +24,7 @@
 			<textarea name="config" id="${taUiid}" rows="20" class="w100p">${entity.config}</textarea>
 		</div>
 		<script>
-			$$.ui.codeMirror('${taUiid}');
+			$$.config.codeMirror('${taUiid}');
 		</script>
 	</div>
 

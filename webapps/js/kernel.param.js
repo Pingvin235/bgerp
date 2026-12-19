@@ -36,7 +36,7 @@ $$.param = new function () {
 			if (nextSibling && nextSibling.classList && nextSibling.classList.contains('CodeMirror'))
 				nextSibling.remove();
 
-			$$.ui.codeMirror(heightToId);
+			$$.config.codeMirror(heightToId);
 		}, 0);
 	}
 

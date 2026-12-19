@@ -74,7 +74,7 @@
 
 <script>
 	$(function () {
-		$$.ui.codeMirror('${taUiid}');
+		$$.config.codeMirror('${taUiid}');
 	})
 </script>
 

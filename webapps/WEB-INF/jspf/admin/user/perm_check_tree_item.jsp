@@ -21,7 +21,7 @@
 
 				<input id="${configParamId}" name="permConfig" type="hidden" value="${node.action}#${permConf.getDataString()}"/>
 
-				<span id="${linkId}" onclick="$('#${configDialogId}').dialog(); $$.ui.codeMirror('${textareaId}');" style="cursor:pointer;">[${permConf.getDataString().trim()}]</span>
+				<span id="${linkId}" onclick="$('#${configDialogId}').dialog(); $$.config.codeMirror('${textareaId}');" style="cursor:pointer;">[${permConf.getDataString().trim()}]</span>
 
 				<div id="${configDialogId}" title="${node.title}" style="display:none; overflow:auto;">
 					<div class="pb1">${node.description}</div>
