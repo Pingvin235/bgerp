@@ -68,8 +68,9 @@
 
 	<item title="Process">
 		<item title="Queue" action="/user/process/queue:queue, /user/process/queue:queueGet, /user/process/queue:queueShow,
-			org.bgerp.action.usermob.ProcessAction:queue, org.bgerp.action.usermob.ProcessAction:queueShow,
-			ru.bgcrm.struts.action.ProcessQueueAction:queue, ru.bgcrm.struts.action.ProcessQueueAction:queueGet, ru.bgcrm.struts.action.ProcessQueueAction:queueShow">
+				/usermob/process:queue, /usermob/process:queueShow,
+				ru.bgcrm.struts.action.ProcessQueueAction:queue, ru.bgcrm.struts.action.ProcessQueueAction:queueGet, ru.bgcrm.struts.action.ProcessQueueAction:queueShow,
+				org.bgerp.action.usermob.ProcessAction:queue, org.bgerp.action.usermob.ProcessAction:queueShow">
 			<item title="Create Process" action="/user/process/queue:typeTree, ru.bgcrm.struts.action.ProcessQueueAction:typeTree">
 				<b>onlyPermittedTypes</b> - 1 — only process types whose allowed groups include the current user; 0 — no restrictions
 			</item>
@@ -79,8 +80,12 @@
 			<item allowAll="1" action="/user/process/queue:queueSavedFilterSet, ru.bgcrm.struts.action.ProcessQueueAction:queueSavedFilterSet"/>
 			<item allowAll="1" action="/user/process/queue:queueSavedPanelSet, ru.bgcrm.struts.action.ProcessQueueAction:queueSavedPanelSet"/>
 		</item>
-		<item title="Create" action="/user/process:processCreate, /user/process:processCreateGroups, ru.bgcrm.struts.action.ProcessAction:processCreate, ru.bgcrm.struts.action.ProcessAction:processCreateGroups, org.bgerp.action.usermob.ProcessAction:processCreate"/>
-		<item title="Process" action="/user/process:null, ru.bgcrm.struts.action.ProcessAction:null, org.bgerp.action.usermob.ProcessAction:null, ru.bgcrm.struts.action.ProcessAction:process">
+		<item title="Process" action="/user/process:null, /usermob/process:null,
+				ru.bgcrm.struts.action.ProcessAction:null, ru.bgcrm.struts.action.ProcessAction:process, org.bgerp.action.usermob.ProcessAction:null">
+
+			<item title="Create" action="/user/process:processCreate, /usermob/process:processCreate, /user/process:processCreateGroups,
+				ru.bgcrm.struts.action.ProcessAction:processCreate, org.bgerp.action.usermob.ProcessAction:processCreate, ru.bgcrm.struts.action.ProcessAction:processCreateGroups"/>
+
 			<item title="Clone" action="/user/process:processClone, ru.bgcrm.struts.action.ProcessAction:processClone"/>
 			<item title="Delete" action="/user/process:processDelete, ru.bgcrm.struts.action.ProcessAction:processDelete"/>
 			<item title="Merge" action="/user/process:processMerge, /user/process:processMergeEdit, ru.bgcrm.struts.action.ProcessAction:processMerge, ru.bgcrm.struts.action.ProcessAction:processMergeEdit"/>
