@@ -23,23 +23,23 @@ import ru.bgcrm.plugin.bgbilling.proto.model.UnsupportedBillingVersion;
 import ru.bgcrm.util.Utils;
 
 public class CashCheckDAO extends BillingDAO {
+    public static final String MODULE_ID = "ru.bitel.bgbilling.plugins.cashcheck";
+
     public CashCheckDAO(User user, String billingId) {
         super(user, billingId);
     }
 
-    public static final String CASHCHECK_MODULE_ID = "ru.bitel.bgbilling.plugins.cashcheck";
-
     public Pair<String, String> printCheck(int registratorId, int paymentId, String summa, String pswd) throws BGMessageException {
         if (dbInfo.versionCompare("6.1") >= 0) {
             if (Utils.notBlankString(pswd) && registratorId > 0) {
-                RequestJsonRpc req = new RequestJsonRpc(CASHCHECK_MODULE_ID, "CashcheckService", "bindPrinter");
+                RequestJsonRpc req = new RequestJsonRpc(MODULE_ID, "CashcheckService", "bindPrinter");
                 req.setParam("registratorId", registratorId);
                 req.setParam("password", pswd);
 
                 transferData.postData(req, user);
             }
 
-            RequestJsonRpc req = new RequestJsonRpc(CASHCHECK_MODULE_ID, "CashcheckService", "printCheck");
+            RequestJsonRpc req = new RequestJsonRpc(MODULE_ID, "CashcheckService", "printCheck");
             req.setParam("paymentIds", Collections.singleton(paymentId));
             req.setParam("summa", summa);
 
@@ -52,7 +52,7 @@ public class CashCheckDAO extends BillingDAO {
                     Request request;
                     if (Utils.notBlankString(pswd) && registratorId > 0) {
                         request = new Request();
-                        request.setModule(CASHCHECK_MODULE_ID);
+                        request.setModule(MODULE_ID);
                         request.setAction("BindPrinter");
                         request.setAttribute("registrator", registratorId);
                         request.setAttribute("password", pswd);
@@ -60,7 +60,7 @@ public class CashCheckDAO extends BillingDAO {
                     }
 
                     request = new Request();
-                    request.setModule(CASHCHECK_MODULE_ID);
+                    request.setModule(MODULE_ID);
                     request.setAction("PrintCheck");
                     request.setAttribute("id", paymentId);
                     request.setAttribute("summa", summa);
@@ -96,7 +96,7 @@ public class CashCheckDAO extends BillingDAO {
         int selectedRegistratorId = 0;
 
         if (dbInfo.versionCompare("6.1") >= 0) {
-            RequestJsonRpc req = new RequestJsonRpc(CASHCHECK_MODULE_ID, "CashcheckService", "registratorList");
+            RequestJsonRpc req = new RequestJsonRpc(MODULE_ID, "CashcheckService", "registratorList");
 
             JsonNode result = transferData.postDataReturn(req, user);
 
@@ -111,7 +111,7 @@ public class CashCheckDAO extends BillingDAO {
             }
         } else if (dbInfo.versionCompare("5.1") <= 0) {
             Request request = new Request();
-            request.setModule(CASHCHECK_MODULE_ID);
+            request.setModule(MODULE_ID);
             request.setAction("RegistratorList");
 
             Document doc = transferData.postData(request, user);
@@ -147,7 +147,7 @@ public class CashCheckDAO extends BillingDAO {
 
     public IdTitle getCurrentPrinter() {
         if (dbInfo.versionCompare("6.1") >= 0) {
-            RequestJsonRpc req = new RequestJsonRpc(CASHCHECK_MODULE_ID, "CashcheckService", "getCurrentPrinter");
+            RequestJsonRpc req = new RequestJsonRpc(MODULE_ID, "CashcheckService", "getCurrentPrinter");
 
             JsonNode result = transferData.postDataReturn(req, user);
 
