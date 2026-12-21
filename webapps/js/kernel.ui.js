@@ -433,7 +433,6 @@ $$.ui = new function () {
 	this.layout = layout;
 	this.tabsLoaded = tabsLoaded;
 	this.inputFocus = inputFocus;
-	this.codeMirror = codeMirror;
 	this.tableRowHl = tableRowHl;
 	this.ifaceStateTabUpdate = ifaceStateTabUpdate;
 }
