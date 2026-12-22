@@ -12,9 +12,9 @@
 	</tr>
 	<c:forEach var="detailBalance" items="${frd.list}">
 		<tr>
-			<td nowrap="nowrap">${detailBalance.date}</td>
-			<td nowrap="nowrap">${detailBalance.summa}</td>
-			<td nowrap="nowrap">${detailBalance.type}</td>
+			<td class="nowrap">${detailBalance.date}</td>
+			<td class="nowrap">${detailBalance.summa}</td>
+			<td class="nowrap">${detailBalance.type}</td>
 			<td>${detailBalance.comment}</td>
 		</tr>
 	</c:forEach>

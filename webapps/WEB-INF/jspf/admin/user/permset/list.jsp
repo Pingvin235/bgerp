@@ -41,7 +41,7 @@
 
 			<c:set var="uiid" value="${u:uiid()}"/>
 
-			<td nowrap="nowrap" id="${uiid}">
+			<td class="nowrap" id="${uiid}">
 				<ui:button type="edit" styleClass="btn-small" onclick="$$.ajax.loadContent('${urlEdit}', this)"/>
 				<ui:button type="del" styleClass="btn-small" onclick="
 					$$.ajax

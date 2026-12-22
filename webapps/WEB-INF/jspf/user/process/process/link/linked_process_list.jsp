@@ -98,7 +98,7 @@
 						<td>${tu.format(process.createTime, 'ymdhms')}</td>
 						<td>${process.statusTitle}</td>
 						<td>${tu.format(process.closeTime, 'ymdhms')}</td>
-						<td nowrap="nowrap">
+						<td class="nowrap">
 							<c:set var="linkedObjectType" value="${item.second}" scope="request" />
 							<c:choose>
 								<c:when test="${linkedObjectType.startsWith('customer')}">

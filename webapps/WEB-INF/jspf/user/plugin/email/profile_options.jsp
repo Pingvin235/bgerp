@@ -2,7 +2,7 @@
 <%@ include file="/WEB-INF/jspf/taglibs.jsp"%>
 
 <tr>
-	<td nowrap="nowrap">
+	<td class="nowrap">
 		${l.l('TagBox input email in messages')}
 	</td>
 	<td>

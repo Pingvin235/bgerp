@@ -35,7 +35,7 @@
 			<td>${item.devStateTitle}</td>
 			<td>${item.id}</td>
 
-			<td nowrap="nowrap">
+			<td class="nowrap">
 				<c:url var="urlServiceMenu" value="${url}">
 					<c:param name="method" value="serviceMenu"/>
 					<c:param name="id" value="${item.id}"/>

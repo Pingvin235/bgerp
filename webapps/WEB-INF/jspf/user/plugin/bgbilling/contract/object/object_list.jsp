@@ -31,7 +31,7 @@ contract objects are seem to be no longer supported, thus no adding functionalit
 	</tr>
 	<c:forEach var="object" items="${frd.objectList}">
 		<tr>
-			<td nowrap="nowrap">
+			<td class="nowrap">
 				<c:url var="url" value="${urlEdit}">
 					<c:param name="objectId" value="${object.getId()}"/>
 					<c:param name="objectType" value="${object.getType()}"/>
@@ -44,9 +44,9 @@ contract objects are seem to be no longer supported, thus no adding functionalit
 				<ui:button type="del" styleClass="btn-small" onclick="$$.ajax.post('${url}').done(() => $$.ajax.load('${form.requestUrl}', ${currentElement}))"/>
 			</td>
 			<td>${object.getId()}</td>
-			<td nowrap="nowrap">${object.getPeriod()}</td>
+			<td class="nowrap">${object.getPeriod()}</td>
 			<td width="100%">${object.getTitle()}</td>
-			<td nowrap="nowrap">${object.getType()}</td>
+			<td class="nowrap">${object.getType()}</td>
 		</tr>
 	</c:forEach>
 </table>

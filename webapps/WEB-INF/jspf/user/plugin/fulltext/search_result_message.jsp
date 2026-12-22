@@ -21,7 +21,7 @@
 			<td>
 				${messageType.title}
 			</td>
-			<td nowrap="nowrap">${tu.format(message.fromTime, 'ymdhm')}</td>
+			<td class="nowrap">${tu.format(message.fromTime, 'ymdhm')}</td>
 			<td>
 				<c:if test="${not empty process}">
 					<ui:process-link process="${process}"/>

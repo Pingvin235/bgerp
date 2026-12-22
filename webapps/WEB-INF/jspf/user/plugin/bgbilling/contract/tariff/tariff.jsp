@@ -6,7 +6,7 @@
 
 <table width="100%">
 	<tr>
-		<td class="text-right" nowrap="nowrap">Установленные тарифы:</td>
+		<td class="text-right" class="nowrap">Установленные тарифы:</td>
 		<td width="100%"><b>${frd.tariffs}</b></td>
 	</tr>
 	<tr>

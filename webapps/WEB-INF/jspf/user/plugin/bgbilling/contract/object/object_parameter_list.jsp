@@ -24,7 +24,7 @@
 		<c:if test="${form.param.showEmptyParameters or not empty parameter.getValue()}">
 			<tr>
 				<td align="center">${parameter.parameterId}</td>
-				<td nowrap="nowrap">${parameter.title}</td>
+				<td class="nowrap">${parameter.title}</td>
 				<td>
 					<c:set var="value" value="${empty parameter.getValue() ? 'не указан' : parameter.getValue()}"/>
 					${value}

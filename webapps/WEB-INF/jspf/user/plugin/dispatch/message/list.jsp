@@ -26,9 +26,9 @@
 		<td width="30">ID</td>
 		<td  width="50%">${l.l('Title')}</td>
 		<td width="50%">${l.l('Dispatches')}</td>
-		<td nowrap="nowrap">${l.l('Created')}</td>
+		<td class="nowrap">${l.l('Created')}</td>
 		<td>${l.l('Готово')}</td>
-		<td nowrap="nowrap">${l.l('Время отправки')}</td>
+		<td class="nowrap">${l.l('Время отправки')}</td>
 	</tr>
 	<c:forEach var="item" items="${frd.list}">
 		<tr>
@@ -40,16 +40,16 @@
 				<c:param name="id" value="${item.id}"/>
 			</c:url>
 
-			<td nowrap="nowrap">
+			<td class="nowrap">
 				<ui:button type="edit" styleClass="btn-small" onclick="$$.ajax.loadContent('${urlEdit}')"/>
 				<ui:button type="del" styleClass="btn-small" onclick="$$.ajax.post('${urlDel}').done(() => { ${showCode} })"/>
 			</td>
 			<td>${item.id}</td>
 			<td>${item.title}</td>
 			<td>${u.getObjectTitles( dispatchList, item.dispatchIds )}</td>
-			<td nowrap="nowrap">${tu.format(item.createTime, 'ymdhms')}</td>
+			<td class="nowrap">${tu.format(item.createTime, 'ymdhms')}</td>
 			<td style="background-color: ${item.ready ? 'lightgreen' : ''};">${item.ready ? 'Yes' : 'No'}</td>
-			<td nowrap="nowrap">${tu.format(item.sentTime, 'ymdhms')}</td>
+			<td class="nowrap">${tu.format(item.sentTime, 'ymdhms')}</td>
 		</tr>
 	</c:forEach>
 </table>

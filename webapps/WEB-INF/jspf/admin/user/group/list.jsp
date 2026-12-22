@@ -75,7 +75,7 @@
 				<c:param name="method" value="groupDelete"/>
 				<c:param name="id" value="${item.id}"/>
 			</c:url>
-			<td nowrap="nowrap">
+			<td class="nowrap">
 				<ui:button type="edit" styleClass="btn-small" onclick="$$.ajax.loadContent('${urlEdit}', this)"/>
 				<ui:button type="del" styleClass="btn-small" onclick="
 					$$.ajax

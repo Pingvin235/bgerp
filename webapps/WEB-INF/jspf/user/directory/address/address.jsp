@@ -26,7 +26,7 @@
 							<c:param name="addressCountryId" value="0"/>
 						</c:url>
 
-						<tr><td nowrap="nowrap">
+						<tr><td class="nowrap">
 							${l.l('Country')}:<br>
 							<html:text property="addressCountryTitle" style="width: 180px;" onkeypress="addressSearchCountry(this, event);"/>&nbsp;
 							<ui:button type="clear" onclick="addressClearCountry(this);"/>
@@ -43,7 +43,7 @@
 							<c:param name="addressCityId" value="0"/>
 						</c:url>
 
-						<tr><td nowrap="nowrap">
+						<tr><td class="nowrap">
 							${l.l('City')}:<br>
 							<html:text property="addressCityTitle" style="width: 180px;" onkeypress="addressSearchCity(this, event);"/>&nbsp;
 							<ui:button type="clear" onclick="addressClearCity(this);"/>
@@ -56,7 +56,7 @@
 							<c:set var="selectTab" value="street"/>
 						</c:if>
 
-						<tr><td nowrap="nowrap" style="padding: 0px;">
+						<tr><td class="nowrap" style="padding: 0px;">
 							<table class="menu"><tr>
 							<c:set var="cl" value="nosel"/><c:if test="${selectTab eq 'street'}"><c:set var="cl" value="sel"/></c:if>
 							<td class="${cl}"><a href="#" onclick="$('#${formUiid} #selectTab').attr('value', 'street'); $('#${formUiid} input[name=addressItemTitle]').attr('value', ''); $$.ajax.loadContent($('#${formUiid}')[0]); return false;">${l.l('STREET')}</a></td>
@@ -79,7 +79,7 @@
 							<c:param name="addressCityTitle" value="${form.param.addressCityTitle}"/>
 						</c:url>
 
-						<tr><td nowrap="nowrap">
+						<tr><td class="nowrap">
 							<html:text property="addressItemTitle" style="width: 180px;" onkeypress="addressSearchItem(this, event);"/>&nbsp;
 							<ui:button type="clear" onclick="addressClearItem(this);"/>
 							<ui:button type="add" onclick="if ('${form.param.addressCityId}' == '') { alert('Выберите город'); } else { $$.ajax.loadContent('${url}'); }"/>
@@ -98,7 +98,7 @@
 								<c:param name="addressItemId" value="${form.param.addressItemId}"/>
 								<c:param name="addressHouseId" value="0"/>
 							</c:url>
-							<tr><td nowrap="nowrap">
+							<tr><td class="nowrap">
 								${l.l('House')}:<br>
 								<html:text property="addressHouse" style="width: 180px;" onkeypress="addressSearchHouse(this, event);"/>&nbsp;
 								<ui:button type="clear" onclick="addressClearHouse(this);"/>

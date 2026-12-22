@@ -5,7 +5,7 @@
 
 <div id="processQueueShow" >
 	<table style="width: 100%;"><tr>
-		<td nowrap="nowrap">
+		<td class="nowrap">
 			<c:choose>
 				<c:when test="${not empty frd.list}">
 					<c:set var="config" value="${ctxUser.pers.getConfig('ru.bgcrm.model.process.queue.config.SavedPanelConfig')}"/>

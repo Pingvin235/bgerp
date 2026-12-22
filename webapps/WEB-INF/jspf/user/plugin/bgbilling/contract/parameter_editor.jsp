@@ -62,13 +62,13 @@
 					<td width="70%">
 						<html:text property="street" value="${streetTitle}" style="width: 100%"/>
 					</td>
-					<td nowrap="nowrap">Дом:</td>
+					<td class="nowrap">Дом:</td>
 					<td width="30%">
 						<html:text property="house" value="${houseTitle}" style="width: 100%"/>
 					</td>
 				</tr>
 				<tr>
-					<td nowrap="nowrap">Кв./оф.</td>
+					<td class="nowrap">Кв./оф.</td>
 					<td><html:text property="flat" value="${address.flat}" style="width: 100%"/></td>
 					<td>Комн.</td>
 					<td><html:text property="room" value="${address.room}" style="width: 100%"/></td>

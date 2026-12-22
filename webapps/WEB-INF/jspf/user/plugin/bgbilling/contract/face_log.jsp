@@ -35,8 +35,8 @@
 	</tr>
 	<c:forEach var="item" items="${frd.list}">
 		<tr>
-			<td nowrap="nowrap">${tu.format(item.time, 'ymdhms')}</td>
-			<td nowrap="nowrap">${item.user}</td>
+			<td class="nowrap">${tu.format(item.time, 'ymdhms')}</td>
+			<td class="nowrap">${item.user}</td>
 			<td>${item.face}</td>
 		</tr>
 	</c:forEach>

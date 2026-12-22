@@ -42,9 +42,9 @@
 	</tr>
 	<c:forEach var="item" items="${frd.list}">
 		<tr>
-			<td nowrap="nowrap" align="center">${item.id}</td>
-			<td nowrap="nowrap" align="center">${tu.format(item.time, 'ymdhms')}</td>
-			<td nowrap="nowrap" align="center">${item.ipAddress}</td>
+			<td class="nowrap" align="center">${item.id}</td>
+			<td class="nowrap" align="center">${tu.format(item.time, 'ymdhms')}</td>
+			<td class="nowrap" align="center">${item.ipAddress}</td>
 			<td>${ctxUserMap[item.userId].title}</td>
 			<td>${item.action}</td>
 			<td>

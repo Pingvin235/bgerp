@@ -89,7 +89,7 @@
 							<td>${item.subject}</td>
 							<%-- TODO: support notes by link to author user --%>
 							<td title="${item.from}">${item.from}</td>
-							<td nowrap="nowrap">
+							<td class="nowrap">
 								${tu.daysDelta(today, item.fromTime) eq 0 ?
 									tu.format(item.fromTime, 'HH:mm') :
 									tu.format(item.fromTime, 'ymdhm')

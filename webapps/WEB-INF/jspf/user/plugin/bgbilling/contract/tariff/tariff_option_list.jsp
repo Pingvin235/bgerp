@@ -16,9 +16,9 @@
 		<tr>
 			<td width="30"></td>
 			<td width="100%">Название</td>
-			<td nowrap="nowrap">Время активации</td>
-			<td nowrap="nowrap">Время окончания</td>
-			<td nowrap="nowrap">Стоимость активации</td>
+			<td class="nowrap">Время активации</td>
+			<td class="nowrap">Время окончания</td>
+			<td class="nowrap">Стоимость активации</td>
 		</tr>
 
 		<c:forEach var="tariffOption" items="${frd.list}">
@@ -29,12 +29,12 @@
 					<c:param name="billingId" value="${form.param.billingId}"/>
 					<c:param name="optionId" value="${tariffOption.getId()}"/>
 				</c:url>
-				<td nowrap="nowrap">
+				<td class="nowrap">
 					<ui:button type="del" styleClass="btn-small" onclick="$$.ajax.post('${urlDel}').done(() => $$.ajax.load('${form.requestUrl}',$('#${uiid}').parent()))"/>
 				</td>
 				<td width="100%" >${tariffOption.optionTitle}</td>
-				<td nowrap="nowrap" align="center">${tu.format(tariffOption.timeFrom, 'ymdhms')}</td>
-				<td nowrap="nowrap" align="center">${tu.format(tariffOption.timeTo, 'ymdhms')}</td>
+				<td class="nowrap" align="center">${tu.format(tariffOption.timeFrom, 'ymdhms')}</td>
+				<td class="nowrap" align="center">${tu.format(tariffOption.timeTo, 'ymdhms')}</td>
 				<td align="center">${tariffOption.getSumma()}</td>
 			</tr>
 		</c:forEach>
@@ -43,17 +43,17 @@
 	<h2>История</h2>
 	<table class="data hl">
 		<tr>
-			<td nowrap="nowrap">Название</td>
-			<td nowrap="nowrap">Время активации</td>
-			<td nowrap="nowrap">Время окончания</td>
-			<td nowrap="nowrap">Стоимость активации</td>
+			<td class="nowrap">Название</td>
+			<td class="nowrap">Время активации</td>
+			<td class="nowrap">Время окончания</td>
+			<td class="nowrap">Стоимость активации</td>
 		</tr>
 
 		<c:forEach var="tariffOption" items="${frd.history}">
 			<tr>
 				<td width="100%">${tariffOption.optionTitle}</td>
-				<td nowrap="nowrap" align="center">${tu.format(tariffOption.timeFrom, 'ymdhms')}</td>
-				<td nowrap="nowrap" align="center">${tu.format(tariffOption.timeTo, 'ymdhms')}</td>
+				<td class="nowrap" align="center">${tu.format(tariffOption.timeFrom, 'ymdhms')}</td>
+				<td class="nowrap" align="center">${tu.format(tariffOption.timeTo, 'ymdhms')}</td>
 				<td>${tariffOption.summa}</td>
 			</tr>
 		</c:forEach>

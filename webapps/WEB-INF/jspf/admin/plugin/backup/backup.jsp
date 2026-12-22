@@ -63,9 +63,9 @@
 					<c:if test="${not empty a}"></a></c:if>
 				</td>
 				<td>${tu.format(tu.convertLongToTimestamp(file.lastModified()), 'ymdhms')}</td>
-				<td nowrap="nowrap">${fu.byteCountToDisplaySize(file.length())}</td>
+				<td class="nowrap">${fu.byteCountToDisplaySize(file.length())}</td>
 				<c:if test="${allowedRestore}">
-					<td nowrap="nowrap">
+					<td class="nowrap">
 						<c:url var="url" value="${form.requestURI}">
 							<c:param name="method" value="restore"/>
 							<c:param name="name">${file.name}</c:param>

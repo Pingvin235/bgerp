@@ -175,7 +175,7 @@ function objectsToLinkTable($uiid, processId, customerLinkRoles, selectedValues,
 		html += '<input type="checkbox" name="check"/>\
 					</form>\
 				</td>\
-				<td nowrap="nowrap">';
+				<td class="nowrap">';
 		if (objectType == 'customer') {
 			html += '<select name="linkedObjectType" onChange="$(this).closest(\'tr\').find(\'form\')[0].linkedObjectType.value = this.options[selectedIndex].value">';
 			$.each(customerLinkRoles, function () {

@@ -32,7 +32,7 @@
 
 						<%-- default option value must be the same as then reading the option!!! --%>
 						<tr>
-							<td nowrap="nowrap">
+							<td class="nowrap">
 								${l.l('Maximum objects in buffer')}
 							</td>
 							<td>
@@ -42,7 +42,7 @@
 						</tr>
 
 						<tr>
-							<td nowrap="nowrap">
+							<td class="nowrap">
 								${l.l('Extend right process card area on scroll down')}
 							</td>
 							<td>
@@ -57,7 +57,7 @@
 						</tr>
 
 						<tr>
-							<td nowrap="nowrap">
+							<td class="nowrap">
 								Input Date
 							</td>
 							<td>

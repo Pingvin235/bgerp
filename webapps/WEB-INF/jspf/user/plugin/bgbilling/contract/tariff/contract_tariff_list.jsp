@@ -18,7 +18,7 @@
 		<td width="30"></td>
 		<td>Позиция</td>
 		<td>Название</td>
-		<td nowrap="nowrap">Период действия</td>
+		<td class="nowrap">Период действия</td>
 		<td width="100%">Комментарий</td>
 	</tr>
 
@@ -33,13 +33,13 @@
 				<c:param name="billingId" value="${form.param.billingId}"/>
 				<c:param name="id" value="${tariff.id}"/>
 			</c:url>
-			<td nowrap="nowrap">
+			<td class="nowrap">
 				<ui:button type="edit" styleClass="btn-small" onclick="$$.ajax.load('${urlE}', $('#${uiid}').parent())"/>
 				<ui:button type="del" styleClass="btn-small" onclick="$$.ajax.post('${urlDel}').done(() => $$.ajax.load('${form.requestUrl}',$('#${uiid}').parent()))"/>
 			</td>
-			<td nowrap="nowrap" align="center">${tariff.position}</td>
-			<td nowrap="nowrap">${tariff.title}</td>
-			<td nowrap="nowrap">${tu.formatPeriod( tariff.dateFrom, tariff.dateTo, 'ymd')}</td>
+			<td class="nowrap" align="center">${tariff.position}</td>
+			<td class="nowrap">${tariff.title}</td>
+			<td class="nowrap">${tu.formatPeriod( tariff.dateFrom, tariff.dateTo, 'ymd')}</td>
 			<td>${tariff.comment}</td>
 		</tr>
 	</c:forEach>

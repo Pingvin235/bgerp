@@ -25,7 +25,7 @@
 	<c:forEach var="item" items="${frd.list}">
 		<tr>
 			<td><button type="button" class="btn-white btn-small" onclick="$(this).parent().parent().next().toggle()">Просмотр</button></td>
-			<td nowrap="nowrap">${item.date}</td>
+			<td class="nowrap">${item.date}</td>
 			<td>${item.title}</td>
 		</tr>
 		<tr style="display:none">

@@ -15,7 +15,7 @@
 				<tr>
 					<td align="center" >${status.index+1}</td>
 					<td width="100%">${subContract.getTitle()}</td>
-					<td align="center" nowrap="nowrap">
+					<td align="center" class="nowrap">
 						<button type="button" class="btn-white btn-small" onclick="$$.bgbilling.contract.open('${form.param.billingId}', '${subContract.getId()}'); return false;">Открыть</button>
 					</td>
 				</tr>

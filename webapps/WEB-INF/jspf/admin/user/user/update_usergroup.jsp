@@ -18,7 +18,7 @@ Incoming variables:
 
 	<table>
 		<tr>
-			<td nowrap="nowrap">${l.l('Period from')}:</td>
+			<td class="nowrap">${l.l('Period from')}:</td>
 			<td class="pl05">
 				<ui:date-time name="fromDate" value="0"/>
 				${l.l('to')}:
@@ -73,7 +73,7 @@ Incoming variables:
 				<c:if test="${item.id eq value.groupId}">
 					<tr>
 						<c:if test="${permDel or permClose}">
-							<td nowrap="nowrap">
+							<td class="nowrap">
 								<c:if test="${permDel}">
 									<ui:button type="del" styleClass="btn-small"
 										onclick="$$.ajax
@@ -88,7 +88,7 @@ Incoming variables:
 								</c:if>
 							</td>
 						</c:if>
-						<td nowrap="nowrap">${tu.format(value.dateFrom, 'ymd')} - ${tu.format(value.dateTo, 'ymd')}</td>
+						<td class="nowrap">${tu.format(value.dateFrom, 'ymd')} - ${tu.format(value.dateTo, 'ymd')}</td>
 						<td>${item.titleWithPath}</td>
 					</tr>
 				</c:if>

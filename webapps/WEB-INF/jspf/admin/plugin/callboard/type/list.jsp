@@ -39,10 +39,10 @@
 			</c:url>
 			<c:url var="deleteAjaxCommandAfter" value="$$.ajax.loadContent('${form.requestUrl}')"/>
 
-			<td nowrap="nowrap"><%@ include file="/WEB-INF/jspf/edit_buttons.jsp"%></td>
+			<td class="nowrap"><%@ include file="/WEB-INF/jspf/edit_buttons.jsp"%></td>
 
 			<td>${item.id}</td>
-			<td nowrap="nowrap">${item.title}</td>
+			<td class="nowrap">${item.title}</td>
 			<td style="background-color: ${item.color};">&nbsp;</td>
 			<td>${item.comment}</td>
 		</tr>

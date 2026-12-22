@@ -13,7 +13,7 @@
 			<c:forEach var="item" items="${frd.list}">
 			<tr>
 				<td><ui:process-link process="${item}"/></td>
-				<td nowrap="nowrap">${tu.format(item.createTime, 'ymdhms')}</td>
+				<td class="nowrap">${tu.format(item.createTime, 'ymdhms')}</td>
 			</tr>
 			</c:forEach>
 		</c:when>
@@ -25,7 +25,7 @@
 			<c:forEach var="item" items="${frd.list}">
 			<tr>
 				<td><ui:process-link process="${item}"/></td>
-				<td nowrap="nowrap">${tu.format(item.closeTime, 'ymdhms')}</td>
+				<td class="nowrap">${tu.format(item.closeTime, 'ymdhms')}</td>
 			</tr>
 			</c:forEach>
 		</c:when>
@@ -39,7 +39,7 @@
 			<tr>
 				<td><ui:process-link process="${item}"/></td>
 				<td>${item.statusTitle}</td>
-				<td nowrap="nowrap">${tu.format(item.statusTime, 'ymdhms')}</td>
+				<td class="nowrap">${tu.format(item.statusTime, 'ymdhms')}</td>
 			</tr>
 			</c:forEach>
 		</c:when>

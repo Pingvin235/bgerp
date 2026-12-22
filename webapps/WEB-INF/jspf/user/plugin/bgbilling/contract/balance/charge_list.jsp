@@ -19,14 +19,14 @@
 		<td></td>
 		<td>Дата</td>
 		<td>Сумма</td>
-		<td nowrap="nowrap">Тип расхода</td>
+		<td class="nowrap">Тип расхода</td>
 		<td width="100%">Комментарий</td>
-		<td nowrap="nowrap">Время изменения</td>
+		<td class="nowrap">Время изменения</td>
 		<td>Пользователь</td>
 	</tr>
 	<c:forEach var="charge" items="${frd.list}">
 		<tr>
-			<td nowrap="nowrap">
+			<td class="nowrap">
 				<c:url var="url" value="${form.requestURI}">
 					<c:param name="method" value="balanceEditor"/>
 					<c:param name="item" value="contractCharge" />
@@ -47,10 +47,10 @@
 			</td>
 			<td>${tu.format(charge.date, 'ymd')}</td>
 			<td>${charge.sum}</td>
-			<td nowrap="nowrap">${charge.type}</td>
+			<td class="nowrap">${charge.type}</td>
 			<td>${charge.comment}</td>
-			<td nowrap="nowrap">${tu.format(charge.lastChangeTime, 'ymdhms')}</td>
-			<td nowrap="nowrap">${charge.user}</td>
+			<td class="nowrap">${tu.format(charge.lastChangeTime, 'ymdhms')}</td>
+			<td class="nowrap">${charge.user}</td>
 		</tr>
 	</c:forEach>
 </table>

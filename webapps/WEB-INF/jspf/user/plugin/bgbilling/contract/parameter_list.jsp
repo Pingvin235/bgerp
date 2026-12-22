@@ -54,7 +54,7 @@
 							</c:when>
 							<c:otherwise>
 								<c:if test="${empty onlyData}"><td align="center">${contractParameter.getParamId()}</td></c:if>
-								<td nowrap="nowrap">${contractParameter.getTitle()}</td>
+								<td class="nowrap">${contractParameter.getTitle()}</td>
 								<td>
 								<c:set var="viewEditDivId" value="${u:uiid()}"/>
 									<div id="${viewEditDivId}">

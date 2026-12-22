@@ -23,7 +23,7 @@
 	</tr>
 	<c:forEach var="item" items="${frd.list}">
 		<tr>
-			<td nowrap="nowrap">
+			<td class="nowrap">
 				<c:url var="urlEdit" value="${url}">
 					<c:param name="id" value="${item.id}"/>
 				</c:url>
@@ -40,7 +40,7 @@
 			</td>
 			<td>${item.serviceTitle}</td>
 			<td>${item.count}</td>
-			<td nowrap="nowrap">${tu.format(item.dateFrom, 'ymd')} - ${tu.format(item.dateTo, 'ymd')}</td>
+			<td class="nowrap">${tu.format(item.dateFrom, 'ymd')} - ${tu.format(item.dateTo, 'ymd')}</td>
 			<td>${item.objectTitle}</td>
 			<td>${item.comment}</td>
 		</tr>

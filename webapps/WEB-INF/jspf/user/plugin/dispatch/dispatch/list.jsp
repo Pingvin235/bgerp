@@ -36,7 +36,7 @@
 				<c:param name="id" value="${item.id}"/>
 			</c:url>
 
-			<td nowrap="nowrap">
+			<td class="nowrap">
 				<ui:button type="edit" styleClass="btn-small" onclick="$$.ajax.load('${urlEdit}', $('#${uiid}').parent())"/>
 				<ui:button type="del" styleClass="btn-small" onclick="$$.ajax.post('${urlDelete}').done(() => { ${showCode} })"/>
 			</td>

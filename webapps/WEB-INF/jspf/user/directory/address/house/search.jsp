@@ -35,9 +35,9 @@
 
 			<%@ include file="../edit_td.jsp"%>
 			<td>${item.id}</td>
-			<td nowrap="nowrap">${item.addressStreet.addressCity.addressCountry.title}</td>
-			<td nowrap="nowrap">${item.addressStreet.addressCity.title}</td>
-			<td nowrap="nowrap">${item.addressStreet.title}</td>
+			<td class="nowrap">${item.addressStreet.addressCity.addressCountry.title}</td>
+			<td class="nowrap">${item.addressStreet.addressCity.title}</td>
+			<td class="nowrap">${item.addressStreet.title}</td>
 			<td><c:if test="${item.house gt 0}">${item.house}</c:if>${item.frac}</td>
 			<td>${item.postIndex}</td>
 			<td>${item.comment}</td>

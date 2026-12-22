@@ -38,11 +38,11 @@
 					<input type="checkbox" name="versionId" value="${item.id}"/>
 				</td>
 			</c:if>
-			<td nowrap="nowrap">${tu.format(item.time, 'ymdhms')}</td>
+			<td class="nowrap">${tu.format(item.time, 'ymdhms')}</td>
 			<td><ui:user-link id="${item.userId}"/></td>
 			<td>${item.config.length()}</td>
 			<c:if test="${allowedGet}">
-				<td nowrap="nowrap">
+				<td class="nowrap">
 					<c:url var="url" value="${urlGet}">
 						<c:param name="id" value="${item.id}"/>
 					</c:url>

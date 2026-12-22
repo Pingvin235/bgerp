@@ -8,9 +8,9 @@
 			<td>Договор</td>
 			<td>Дата</td>
 			<td>Сумма</td>
-			<td nowrap="nowrap">${columnTitle}</td>
+			<td class="nowrap">${columnTitle}</td>
 			<td width="100%">Комментарий</td>
-			<td nowrap="nowrap">Время изменения</td>
+			<td class="nowrap">Время изменения</td>
 			<td>Пользователь</td>
 		</tr>
 		<c:forEach var="item" items="${frd.subList}">
@@ -20,8 +20,8 @@
 				<td>${item.sum}</td>
 				<td>${item.type}</td>
 				<td>${item.comment}</td>
-				<td nowrap="nowrap">${tu.format(item.date, 'ymdhms')}</td>
-				<td nowrap="nowrap">${item.user}</td>
+				<td class="nowrap">${tu.format(item.date, 'ymdhms')}</td>
+				<td class="nowrap">${item.user}</td>
 			</tr>
 		</c:forEach>
 	</table>

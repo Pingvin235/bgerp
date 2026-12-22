@@ -83,7 +83,7 @@
 				<c:param name="parentTypeId" value="${form.param.parentTypeId}"/>
 			</c:url>
 
-			<td nowrap="nowrap">
+			<td class="nowrap">
 				<ui:button type="edit" styleClass="btn-small" onclick="$$.ajax.loadContent('${urlEdit}', this)"/>
 				<ui:button type="del" styleClass="btn-small" onclick="
 					$$.ajax
@@ -123,7 +123,7 @@
 				<c:param name="returnUrl" value="${form.requestUrl}"/>
 				<c:param name="id" value="${item.id}"/>
 			</c:url>
-			<td nowrap="nowrap">
+			<td class="nowrap">
 				<c:choose>
 					<c:when test="${item.useParentProperties}">
 						[${l.l('inherited')}]
@@ -132,7 +132,7 @@
 				</c:choose>
 			</td>
 
-			<td nowrap="nowrap">
+			<td class="nowrap">
 				<c:set var="showId" value="${u:uiid()}"/>
 				<div class="buttons">
 					<c:set var="hideButtonsScript">$(this).closest('.buttons').hide();</c:set>

@@ -39,7 +39,7 @@
 			</c:url>
 			<c:url var="deleteAjaxCommandAfter" value="$$.ajax.loadContent('${form.requestUrl}')"/>
 
-			<td nowrap="nowrap"><%@ include file="/WEB-INF/jspf/edit_buttons.jsp"%></td>
+			<td class="nowrap"><%@ include file="/WEB-INF/jspf/edit_buttons.jsp"%></td>
 
 			<td>${item.id}</td>
 			<c:set var="color"><c:if test="${not empty item.color}">style="background-color:${item.color}"</c:if></c:set>

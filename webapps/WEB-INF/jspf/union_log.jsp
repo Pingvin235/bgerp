@@ -25,8 +25,8 @@
 		</tr>
 		<c:forEach var="logItem" items="${frd.list}">
 			<tr>
-				<td nowrap="nowrap">${logItem.getDateFormatted()}</td>
-				<td nowrap="nowrap">${ctxUserMap[logItem.userId].title}</td>
+				<td class="nowrap">${logItem.getDateFormatted()}</td>
+				<td class="nowrap">${ctxUserMap[logItem.userId].title}</td>
 				<td width="100%">${logItem.text}</td>
 			</tr>
 		</c:forEach>

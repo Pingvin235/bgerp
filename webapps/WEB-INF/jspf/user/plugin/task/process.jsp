@@ -15,7 +15,7 @@
 			<td>${config.getType(item.typeId).title}</td>
 			<td>${tu.format(item.scheduledTime, 'ymdhm')}</td>
 			<td>${tu.format(item.executedTime, 'ymdhms')}</td>
-			<td nowrap="nowrap"></td>
+			<td class="nowrap"></td>
 		</tr>
 	</c:forEach>
 </table>

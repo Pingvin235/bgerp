@@ -11,9 +11,9 @@
 	</tr>
 	<c:forEach var="account" items="${frd.list}">
 		<tr>
-			<td nowrap="nowrap">${account.month}</td>
+			<td class="nowrap">${account.month}</td>
 			<td>${account.title}</td>
-			<td nowrap="nowrap">${account.sum}</td>
+			<td class="nowrap">${account.sum}</td>
 		</tr>
 	</c:forEach>
 </table>
@@ -29,10 +29,10 @@
 		</tr>
 		<c:forEach var="account" items="${subList}">
 			<tr>
-				<td nowrap="nowrap">${account.contract}</td>
-				<td nowrap="nowrap">${account.month}</td>
+				<td class="nowrap">${account.contract}</td>
+				<td class="nowrap">${account.month}</td>
 				<td>${account.title}</td>
-				<td nowrap="nowrap">${account.sum}</td>
+				<td class="nowrap">${account.sum}</td>
 			</tr>
 		</c:forEach>
 	</table>

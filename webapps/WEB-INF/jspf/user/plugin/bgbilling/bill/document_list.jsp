@@ -193,12 +193,12 @@
 				<td>ID</td>
 				<td>Год.Месяц</td>
 				<td>Номер</td>
-				<td nowrap="nowrap">Дата создания</td>
+				<td class="nowrap">Дата создания</td>
 				<td>Статус</td>
 				<td width="100%">Тип</td>
 				<td>Создал</td>
-				<td nowrap="nowrap">Дата оплаты</td>
-				<td nowrap="nowrap">Отметил оплату</td>
+				<td class="nowrap">Дата оплаты</td>
+				<td class="nowrap">Отметил оплату</td>
 				<td>Сумма</td>
 			</tr>
 			<c:forEach var="item" items="${frd.list}">
@@ -214,11 +214,11 @@
 					<td>${item.month}</td>
 					<td>${item.number}</td>
 					<td>${tu.format(item.createDate, 'ymd')}</td>
-					<td nowrap="nowrap">${item.statusTitle}</td>
+					<td class="nowrap">${item.statusTitle}</td>
 					<td>${item.typeTitle}</td>
-					<td nowrap="nowrap">${item.createUser}</td>
+					<td class="nowrap">${item.createUser}</td>
 					<td>${tu.format(item.payDate, 'ymd')}</td>
-					<td nowrap="nowrap">${item.payUser}</td>
+					<td class="nowrap">${item.payUser}</td>
 					<td>${item.summa}</td>
 				</tr>
 			</c:forEach>
@@ -228,9 +228,9 @@
 				<td>ID</td>
 				<td>Год.Месяц</td>
 				<td>Номер</td>
-				<td nowrap="nowrap">Дата создания</td>
+				<td class="nowrap">Дата создания</td>
 				<td width="100%">Тип</td>
-				<td nowrap="nowrap">Показать в ЛК</td>
+				<td class="nowrap">Показать в ЛК</td>
 				<td>Сумма</td>
 			</tr>
 			<c:forEach var="item" items="${frd.list}">

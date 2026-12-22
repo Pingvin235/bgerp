@@ -59,10 +59,10 @@
 
 	<c:forEach var="item" items="${frd.list}">
 		<tr>
-			<td nowrap="nowrap">${tu.format(item.time, 'ymdhms')}</td>
-			<td nowrap="nowrap" >${item.user}</td>
-			<td nowrap="nowrap" >${item.limit}</td>
-			<td nowrap="nowrap" ><c:if test="${item.days gt 0}">${item.days}</c:if></td>
+			<td class="nowrap">${tu.format(item.time, 'ymdhms')}</td>
+			<td class="nowrap" >${item.user}</td>
+			<td class="nowrap" >${item.limit}</td>
+			<td class="nowrap" ><c:if test="${item.days gt 0}">${item.days}</c:if></td>
 			<td>${item.comment}</td>
 		</tr>
 	</c:forEach>
@@ -90,9 +90,9 @@
 				</c:url>
 				<ui:button type="del" styleClass="btn-small" onclick="$$.ajax.post('${url}').done(() => $$.ajax.load('${form.requestUrl}',$('#${uiid}').parent()))"/>
 			</td>
-			<td nowrap="nowrap">${tu.format(item.date, 'ymd')}</td>
-			<td nowrap="nowrap">${item.status}</td>
-			<td nowrap="nowrap">${item.user}</td>
+			<td class="nowrap">${tu.format(item.date, 'ymd')}</td>
+			<td class="nowrap">${item.status}</td>
+			<td class="nowrap">${item.user}</td>
 			<td>${item.limitChange}</td>
 		</tr>
 	</c:forEach>

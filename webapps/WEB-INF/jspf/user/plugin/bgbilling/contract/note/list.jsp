@@ -21,7 +21,7 @@
 	</tr>
 	<c:forEach var="note" items="${frd.list}" varStatus="status">
 		<tr>
-			<td align="center" nowrap="nowrap">
+			<td align="center" class="nowrap">
 				<c:url var="urlEdit" value="${url}">
 					<c:param name="id" value="${note.id}"/>
 				</c:url>
@@ -36,8 +36,8 @@
 				<ui:button type="del" styleClass="btn-small" onclick="$$.ajax.post('${urlDelete}').done(() => $$.ajax.load('${form.requestUrl}', $('#${uiid}').parent()))"/>
 			</td>
 			<td>${note.title}</td>
-			<td nowrap="nowrap">${tu.format(note.dateTime, 'ymdhms')}</td>
-			<td nowrap="nowrap">${note.user}</td>
+			<td class="nowrap">${tu.format(note.dateTime, 'ymdhms')}</td>
+			<td class="nowrap">${note.user}</td>
 		</tr>
 	</c:forEach>
 </table>

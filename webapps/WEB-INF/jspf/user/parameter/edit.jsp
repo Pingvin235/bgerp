@@ -76,7 +76,7 @@
 							<input type="text" name="street" value="${streetTitle}"
 								placeholder="${l.l('Street')}" title="${l.l('Street')}" style="width: 100%"/>
 						</td>
-						<td width="30%" nowrap="nowrap">
+						<td width="30%" class="nowrap">
 							<div style="display: table-cell; width: 100%;">
 								<input type="text" name="house" value="${houseTitle}" onchange="this.form.houseId.value = ''"
 									placeholder="${l.l('House')}" title="${l.l('House')}" style="width: 100%" />

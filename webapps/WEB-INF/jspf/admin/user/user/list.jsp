@@ -73,7 +73,7 @@
 				<c:param name="id" value="${item.id}"/>
 			</c:url>
 
-			<td nowrap="nowrap">
+			<td class="nowrap">
 				<c:if test="${item.status ne STATUS_EXTERNAL}">
 					<ui:button type="edit" styleClass="btn-small" onclick="$$.ajax.loadContent('${urlEdit}', this)"/>
 				</c:if>

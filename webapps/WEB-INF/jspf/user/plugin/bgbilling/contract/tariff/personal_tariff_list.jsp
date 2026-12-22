@@ -14,8 +14,8 @@
 <table class="data mt1 hl" id="${uiid}">
 	<tr>
 		<td width="30"></td>
-		<td nowrap="nowrap">Позиция</td>
-		<td nowrap="nowrap">Период</td>
+		<td class="nowrap">Позиция</td>
+		<td class="nowrap">Период</td>
 		<td width="100%">Название</td>
 	</tr>
 
@@ -30,13 +30,13 @@
 				<c:param name="billingId" value="${form.param.billingId}"/>
 				<c:param name="id" value="${personalTariff.id}"/>
 			</c:url>
-			<td nowrap="nowrap">
+			<td class="nowrap">
 				<ui:button type="edit" styleClass="btn-small" onclick="$$.ajax.load('${urlE}', $('#${uiid}').parent())"/>
 				<ui:button type="del" styleClass="btn-small" onclick="$$.ajax.post('${urlDel}').done(() => $$.ajax.load('${form.requestUrl}',$('#${uiid}').parent()))"/>
 			</td>
 
-			<td align="center" nowrap="nowrap">${personalTariff.pos}</td>
-			<td nowrap="nowrap">${tu.formatPeriod( personalTariff.date1, personalTariff.date2, 'ymd')}</td>
+			<td align="center" class="nowrap">${personalTariff.pos}</td>
+			<td class="nowrap">${tu.formatPeriod( personalTariff.date1, personalTariff.date2, 'ymd')}</td>
 			<td width="100%">${personalTariff.title}</td>
 		</tr>
 	</c:forEach>

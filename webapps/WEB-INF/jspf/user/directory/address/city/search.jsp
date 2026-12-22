@@ -32,7 +32,7 @@
 
 			<%@ include file="../edit_td.jsp"%>
 			<td>${item.id}</td>
-			<td nowrap="nowrap">${item.addressCountry.title}</td>
+			<td class="nowrap">${item.addressCountry.title}</td>
 			<td><a href="#" onclick="$$.ajax.loadContent('${url}', this); return false">${item.title}</a></td>
 		</tr>
 	</c:forEach>

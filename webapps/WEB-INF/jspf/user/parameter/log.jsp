@@ -29,9 +29,9 @@
 		</tr>
 		<c:forEach var="logItem" items="${log}">
 			<tr>
-				<td nowrap="nowrap">${logItem.getDateFormatted()}</td>
-				<td nowrap="nowrap">${ctxUserMap[logItem.userId].title}</td>
-				<td nowrap="nowrap">${ctxParameterMap[logItem.paramId].title}</td>
+				<td class="nowrap">${logItem.getDateFormatted()}</td>
+				<td class="nowrap">${ctxUserMap[logItem.userId].title}</td>
+				<td class="nowrap">${ctxParameterMap[logItem.paramId].title}</td>
 				<td width="100%">${u.escapeXml(logItem.text)}</td>
 			</tr>
 		</c:forEach>

@@ -39,7 +39,7 @@
 		</tr>
 		<c:forEach var="slot" items="${slotList}">
 			<tr>
-				<td nowrap="nowrap">${tu.format(slot.time, 'ymdhm')}</td>
+				<td class="nowrap">${tu.format(slot.time, 'ymdhm')}</td>
 				<c:url var="url" value="${form.requestURI}">
 					<c:param name="method" value="processTimeSet"/>
 					<c:param name="processId" value="${form.param.processId}"/>

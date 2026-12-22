@@ -31,8 +31,8 @@
 
 			<%@ include file="../edit_td.jsp"%>
 			<td>${item.id}</td>
-			<td nowrap="nowrap">${item.addressCity.addressCountry.title}</td>
-			<td nowrap="nowrap">${item.addressCity.title}</td>
+			<td class="nowrap">${item.addressCity.addressCountry.title}</td>
+			<td class="nowrap">${item.addressCity.title}</td>
 
 			<c:choose>
 				<c:when test="${form.param.selectTab eq 'street'}">

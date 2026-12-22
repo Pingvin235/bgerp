@@ -21,9 +21,9 @@
 		<td></td>
 		<td>Дата</td>
 		<td>Сумма</td>
-		<td nowrap="nowrap">Тип платежа</td>
+		<td class="nowrap">Тип платежа</td>
 		<td width="100%">Комментарий</td>
-		<td nowrap="nowrap">Время изменения</td>
+		<td class="nowrap">Время изменения</td>
 		<td>Пользователь</td>
 		<c:if test="${cashcheck}">
 			<td>Действие</td>
@@ -31,7 +31,7 @@
 	</tr>
 	<c:forEach var="payment" items="${frd.list}" varStatus="varStatus">
 		<tr>
-			<td nowrap="nowrap">
+			<td class="nowrap">
 				<c:url var="url" value="${form.requestURI}">
 					<c:param name="method" value="balanceEditor"/>
 					<c:param name="item" value="contractPayment" />
@@ -53,12 +53,12 @@
 			</td>
 			<td>${tu.format(payment.date, 'ymd')}</td>
 			<td>${payment.sum}</td>
-			<td nowrap="nowrap">${payment.type}</td>
+			<td class="nowrap">${payment.type}</td>
 			<td>${payment.comment}</td>
-			<td nowrap="nowrap">${tu.format(payment.lastChangeTime, 'ymdhms')}</td>
-			<td nowrap="nowrap">${payment.user}</td>
+			<td class="nowrap">${tu.format(payment.lastChangeTime, 'ymdhms')}</td>
+			<td class="nowrap">${payment.user}</td>
 			<c:if test="${cashcheck}">
-				<td nowrap="nowrap">
+				<td class="nowrap">
 					<c:set var="printCheckForm" value="${form.param.billingId}-${form.param.contractId}-printCheck-form"/>
 					<button class="btn-white btn-small" type="button" style="width:100%"
 							onclick="$('#${printCheckForm} input[name=paymentId]').val('${payment.id}');
