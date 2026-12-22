@@ -37,8 +37,7 @@ public class NPayDAO extends BillingModuleDAO {
             req.setParam("entityId", -1);
             req.setParam("actualItemsOnly", false);
             req.setParam("actualItemsDate", new Date());
-            return readJsonValue(transferData.postDataReturn(req, user).traverse(),
-                    jsonTypeFactory.constructCollectionType(List.class, NPayService.class));
+            return readJsonValue(transferData.postDataReturn(req, user), List.class, NPayService.class);
         } else {
             Request req = new Request();
             req.setModule("npay");
@@ -86,7 +85,7 @@ public class NPayDAO extends BillingModuleDAO {
         if (dbInfo.versionCompare("8.0") > 0) {
             RequestJsonRpc req = new RequestJsonRpc(MODULES_NPAY, moduleId, "NPayService", "serviceObjectGet");
             req.setParam("id", id);
-            return jsonMapper.convertValue(transferData.postDataReturn(req, user), NPayService.class);
+            return readJsonValue(transferData.postDataReturn(req, user), NPayService.class);
         } else {
             NPayService result = null;
 

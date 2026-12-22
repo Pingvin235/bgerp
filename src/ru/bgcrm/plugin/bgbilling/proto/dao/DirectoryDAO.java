@@ -50,14 +50,12 @@ public class DirectoryDAO extends BillingDAO {
         else if (dbInfo.versionCompare("8.0") > 0) {
             RequestJsonRpc req = new RequestJsonRpc(ContractDAO.KERNEL_CONTRACT_API, "ContractStatusService", "getStatusList");
             req.setParam("onlyManual", onlyManual);
-            result = readJsonValue(transferData.postDataReturn(req, user).traverse(),
-                    jsonTypeFactory.constructCollectionType(List.class, IdTitle.class));
+            result = readJsonValue(transferData.postDataReturn(req, user), List.class, IdTitle.class);
         }
         else  {
             RequestJsonRpc req = new RequestJsonRpc("ru.bitel.bgbilling.kernel.contract.status", "ContractStatusMonitorService", "getStatusList");
             req.setParam("onlyManual", onlyManual);
-            result = readJsonValue(transferData.postDataReturn(req, user).traverse(),
-                    jsonTypeFactory.constructCollectionType(List.class, IdTitle.class));
+            result = readJsonValue(transferData.postDataReturn(req, user), List.class, IdTitle.class);
         }
         return result;
     }
@@ -98,7 +96,7 @@ public class DirectoryDAO extends BillingDAO {
 
             JsonNode result = transferData.postDataReturn(req, user);
             // {"status":"ok","message":"","data":{"return":{"id":0,"title":"Типы","type":1,"editable":true,"parentId":null,"children":[{"id":33,"title":"OptimaPlus","type":0,"editable":true,"parentId":0,"children":null,...
-            contractPaymentTypes = jsonMapper.convertValue(result, IdTitleTreeItem.class);
+            contractPaymentTypes = readJsonValue(result, IdTitleTreeItem.class);
         } else {
             Request request = new Request();
             request.setModule("contract");
@@ -144,7 +142,7 @@ public class DirectoryDAO extends BillingDAO {
 
     public List<IdTitle> paymentTypeList() {
         var req = new RequestJsonRpc(BalanceDAO.CONTRACT_BALANCE_MODULE, "PaymentService", "paymentTypeList");
-        return readJsonValue(transferData.postDataReturn(req, user).traverse(), jsonTypeFactory.constructCollectionType(List.class, IdTitle.class));
+        return readJsonValue(transferData.postDataReturn(req, user), List.class, IdTitle.class);
     }
 
     public IdTitleTreeItem getContractChargeTypes(Set<Integer> allowedTypeIds) {
@@ -161,7 +159,7 @@ public class DirectoryDAO extends BillingDAO {
             JsonNode result = transferData.postDataReturn(req, user);
 
             // {"status":"ok","message":"","data":{"return":{"id":0,"title":"Типы","type":1,"editable":true,"parentId":null,"children":[{"id":33,"title":"OptimaPlus","type":0,"editable":true,"parentId":0,"children":null,...
-            contractChargeTypes = jsonMapper.convertValue(result, IdTitleTreeItem.class);
+            contractChargeTypes = readJsonValue(result, IdTitleTreeItem.class);
         } else {
             Request request = new Request();
             request.setModule("contract");
@@ -206,14 +204,14 @@ public class DirectoryDAO extends BillingDAO {
 
     public List<IdTitle> chargeTypeList() {
         var req = new RequestJsonRpc(BalanceDAO.CONTRACT_BALANCE_MODULE, "ChargeService", "chargeTypeList");
-        return readJsonValue(transferData.postDataReturn(req, user).traverse(), jsonTypeFactory.constructCollectionType(List.class, IdTitle.class));
+        return readJsonValue(transferData.postDataReturn(req, user), List.class, IdTitle.class);
     }
 
     public List<IdTitle> getServiceTypeList(int moduleId) {
         if (dbInfo.versionCompare("8.0") > 0) {
             RequestJsonRpc req = new RequestJsonRpc("ru.bitel.bgbilling.kernel.module", "ModuleService", "moduleServiceList");
             req.setParam("moduleId", moduleId);
-            return readJsonValue(transferData.postDataReturn(req, user).traverse(), jsonTypeFactory.constructCollectionType(List.class, IdTitle.class));
+            return readJsonValue(transferData.postDataReturn(req, user), List.class, IdTitle.class);
         } else {
             List<IdTitle> list = new ArrayList<>();
 
@@ -260,7 +258,7 @@ public class DirectoryDAO extends BillingDAO {
     public List<UserInfo> getUserList() {
         RequestJsonRpc req = new RequestJsonRpc("ru.bitel.bgbilling.kernel.bgsecure", "UserService", "listUsers");
         JsonNode res = transferData.postDataReturn(req, user);
-        return readJsonValue(res.traverse(), jsonTypeFactory.constructCollectionType(List.class, UserInfo.class));
+        return readJsonValue(res, List.class, UserInfo.class);
     }
 
     /**
@@ -269,7 +267,7 @@ public class DirectoryDAO extends BillingDAO {
     public List<UserInfo> getUserInfoList() {
         RequestJsonRpc req = new RequestJsonRpc("ru.bitel.bgbilling.kernel.bgsecure", "UserService", "userInfoList");
         JsonNode res = transferData.postDataReturn(req, user);
-        List<UserInfo> result = readJsonValue(res.traverse(), jsonTypeFactory.constructCollectionType(List.class, UserInfo.class));
+        List<UserInfo> result = readJsonValue(res, List.class, UserInfo.class);
         // the "customer" user has a conflicting ID=-1 with the "Пользователь" user
         return result.stream().filter(user -> !"customer".equals(user.getName())).toList();
     }

@@ -48,7 +48,7 @@ public class ContractStatusDAO extends BillingDAO {
             RequestJsonRpc req = new RequestJsonRpc(KERNEL_CONTRACT_API, "ContractStatusService", "contractStatusList");
             req.setParam("contractId", contractId);
             JsonNode ret = transferData.postDataReturn(req, user);
-            List<ContractStatus> result = readJsonValue(ret.traverse(), jsonTypeFactory.constructCollectionType(List.class, ContractStatus.class));
+            List<ContractStatus> result = readJsonValue(ret, List.class, ContractStatus.class);
             result.forEach(item -> item.setStatus(statusTitleMap.getOrDefault(Utils.parseInt(item.getStatus()), "??? " + item.getStatus())));
             // reverse sort by IDs
             result.sort((item1, item2) -> item2.getId() - item1.getId());
@@ -84,7 +84,7 @@ public class ContractStatusDAO extends BillingDAO {
             req.setParam("objectId", 0);
             req.setParam("page", new Page());
             JsonNode ret = transferData.postDataReturn(req, user);
-            List<ContractStatusLogItem> result = readJsonValue(ret.findValue("list").traverse(), jsonTypeFactory.constructCollectionType(List.class, ContractStatusLogItem.class));
+            List<ContractStatusLogItem> result = readJsonValue(ret.findValue("list"), List.class, ContractStatusLogItem.class);
             UserInfoDirectory directory = dbInfo.directory(UserInfoDirectory.class);
             result.forEach(item -> item.setUser(directory.get(user, item.getUserId()).getName()));
             // reverse sort by IDs
@@ -122,13 +122,13 @@ public class ContractStatusDAO extends BillingDAO {
             req.setParam("taskStatus", "ACTIVE");
             JsonNode ret = transferData.postDataReturn(req, user);
 
-            result = readJsonValue(ret.traverse(), jsonTypeFactory.constructCollectionType(List.class, ContractStatusFutureTask.class));
+            result = readJsonValue(ret, List.class, ContractStatusFutureTask.class);
 
             UserInfoDirectory directory = dbInfo.directory(UserInfoDirectory.class);
             result.forEach(item -> {
                 item.setUser(directory.get(user, item.getCreateUserId()).getName());
                 try {
-                    JsonNode data = jsonMapper.readTree(item.getData());
+                    JsonNode data = readJsonValue(item.getData());
                     item.setDateFrom(TimeUtils.parse(data.get("dateFrom").asText(), TimeUtils.PATTERN_DDMMYYYY));
                     item.setDateTo(TimeUtils.parse(data.get("dateTo").asText(), TimeUtils.PATTERN_DDMMYYYY));
                     item.setStatus(statusTitleMap.getOrDefault(data.get("status").asInt(), "??? " + data.get("status").asText()));

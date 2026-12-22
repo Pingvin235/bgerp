@@ -101,7 +101,7 @@ public class CashCheckDAO extends BillingDAO {
             JsonNode result = transferData.postDataReturn(req, user);
 
             selectedRegistratorId = result.path("registratorId").intValue();
-            List<IdTitle> list = readJsonValue(result.path("list").traverse(), jsonTypeFactory.constructCollectionType(List.class, IdTitle.class));
+            List<IdTitle> list = readJsonValue(result.path("list"), List.class, IdTitle.class);
             for (IdTitle registrator : list) {
                 if (registrator.getId() == selectedRegistratorId) {
                     registratorList.add(0, registrator);

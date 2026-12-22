@@ -31,7 +31,7 @@ public class ContractNoteDAO extends ContractDAO {
             req.setParam("customer", false);
 
             JsonNode res = transferData.postDataReturn(req, user);
-            List<ContractNote> result = readJsonValue(res.traverse(), jsonTypeFactory.constructCollectionType(List.class, ContractNote.class));
+            List<ContractNote> result = readJsonValue(res, List.class, ContractNote.class);
 
             if (!result.isEmpty()) {
                 UserInfoDirectory directory = dbInfo.directory(UserInfoDirectory.class);
@@ -73,12 +73,12 @@ public class ContractNoteDAO extends ContractDAO {
             req.setParam("contractId", contractId);
             req.setParam("id", id);
             JsonNode res = transferData.postDataReturn(req, user);
-            return jsonMapper.convertValue(res, ContractNote.class);
+            return readJsonValue(res, ContractNote.class);
         } else if (dbInfo.versionCompare("8.0") > 0) {
             RequestJsonRpc req = new RequestJsonRpc(KERNEL_CONTRACT_API, "ContractNoteService", "getContractNote");
             req.setParam("contractNoteId", id);
             JsonNode res = transferData.postDataReturn(req, user);
-            return jsonMapper.convertValue(res, ContractNote.class);
+            return readJsonValue(res, ContractNote.class);
         } else {
             ContractNote result = null;
 

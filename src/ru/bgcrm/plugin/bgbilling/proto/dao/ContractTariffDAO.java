@@ -109,8 +109,7 @@ public class ContractTariffDAO extends ru.bgcrm.plugin.bgbilling.dao.BillingDAO 
             req.setParam(dbInfo.versionCompare("9.2410") >= 0 ? "entityModuleId" : "entityMid", 0);
             req.setParam("entityId", 0);
 
-            List<ContractTariff> result = readJsonValue(transferData.postDataReturn(req, user).traverse(),
-                    jsonTypeFactory.constructCollectionType(List.class, ContractTariff.class));
+            List<ContractTariff> result = readJsonValue(transferData.postDataReturn(req, user), List.class, ContractTariff.class);
             setTariffPlanTitles(result);
             return result;
         } else {
@@ -151,7 +150,7 @@ public class ContractTariffDAO extends ru.bgcrm.plugin.bgbilling.dao.BillingDAO 
                 try {
                     RequestJsonRpc req = new RequestJsonRpc(TARIFF_SERVICE_MODULE_ID, "TariffService", "tariffPlanGet");
                     req.setParam("id", tariffPlanId);
-                    IdTitle plan = jsonMapper.convertValue(transferData.postDataReturn(req, user), IdTitle.class);
+                    IdTitle plan = readJsonValue(transferData.postDataReturn(req, user), IdTitle.class);
                     return plan != null && plan.getTitle() != null ? plan.getTitle() : "??? [" + tariffPlanId + "]";
                 } catch (BGException e) {
                     log.error(e);
@@ -435,8 +434,7 @@ public class ContractTariffDAO extends ru.bgcrm.plugin.bgbilling.dao.BillingDAO 
             req.setParamContractId(contractId);
             req.setParam("date", new Date());
 
-            list = readJsonValue(transferData.postDataReturn(req, user).traverse(),
-                    jsonTypeFactory.constructCollectionType(List.class, ContractTariffOption.class));
+            list = readJsonValue(transferData.postDataReturn(req, user), List.class, ContractTariffOption.class);
         } else {
             Request request = new Request();
             request.setModule(TARIFF_OPTION_MODULE_ID);
@@ -473,8 +471,7 @@ public class ContractTariffDAO extends ru.bgcrm.plugin.bgbilling.dao.BillingDAO 
             req.setParamContractId(contractId);
             req.setParam("web", false);
 
-            list = readJsonValue(transferData.postDataReturn(req, user).traverse(),
-                    jsonTypeFactory.constructCollectionType(List.class, ContractTariffOption.class));
+            list = readJsonValue(transferData.postDataReturn(req, user), List.class, ContractTariffOption.class);
         }else {
             Request request = new Request();
             request.setModule(TARIFF_OPTION_MODULE_ID);
@@ -534,8 +531,7 @@ public class ContractTariffDAO extends ru.bgcrm.plugin.bgbilling.dao.BillingDAO 
             req.setParam("onlyAvailable", false);
             req.setParam("web", false);
 
-            availableOptionList = readJsonValue(transferData.postDataReturn(req, user).traverse(),
-                    jsonTypeFactory.constructCollectionType(List.class, IdTitle.class));
+            availableOptionList = readJsonValue(transferData.postDataReturn(req, user), List.class, IdTitle.class);
         } else {
             Request request = new Request();
             request.setModule(TARIFF_OPTION_MODULE_ID);
@@ -566,8 +562,7 @@ public class ContractTariffDAO extends ru.bgcrm.plugin.bgbilling.dao.BillingDAO 
             req.setParamContractId(contractId);
             req.setParam("optionId", optionId);
 
-            activateModeList = readJsonValue(transferData.postDataReturn(req, user).traverse(),
-                    jsonTypeFactory.constructCollectionType(List.class, IdTitle.class));
+            activateModeList = readJsonValue(transferData.postDataReturn(req, user), List.class, IdTitle.class);
         } else {
             Request request = new Request();
             request.setModule(TARIFF_OPTION_MODULE_ID);
@@ -670,7 +665,7 @@ public class ContractTariffDAO extends ru.bgcrm.plugin.bgbilling.dao.BillingDAO 
                     "personalTariffList");
             req.setParam("contractId", contractId);
             JsonNode ret = transferData.postDataReturn(req, user);
-            return readJsonValue(ret.traverse(), jsonTypeFactory.constructCollectionType(List.class, ContractPersonalTariff.class));
+            return readJsonValue(ret, List.class, ContractPersonalTariff.class);
         } else {
             Request request = new Request();
             request.setModule(CONTRACT_TARIFF_MODULE_ID);
@@ -709,7 +704,7 @@ public class ContractTariffDAO extends ru.bgcrm.plugin.bgbilling.dao.BillingDAO 
                     "personalTariffGet");
             req.setParam("id", id);
             JsonNode ret = transferData.postDataReturn(req, user);
-            return jsonMapper.convertValue(ret, ContractPersonalTariff.class);
+            return readJsonValue(ret, ContractPersonalTariff.class);
         } else {
             Request request = new Request();
             request.setModule(CONTRACT_TARIFF_MODULE_ID);

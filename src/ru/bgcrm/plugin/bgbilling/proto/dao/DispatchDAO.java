@@ -40,8 +40,7 @@ public class DispatchDAO extends BillingDAO {
     public List<Contact> getContactList(int contractId) {
         RequestJsonRpc req = new RequestJsonRpc(DISPATCH_MODULE_ID, "DispatchService", "getContacts");
         req.setParamContractId(contractId);
-        return readJsonValue(transferData.postDataReturn(req, user).traverse(),
-                jsonTypeFactory.constructCollectionType(List.class, Contact.class));
+        return readJsonValue(transferData.postDataReturn(req, user), List.class, Contact.class);
     }
 
     /**

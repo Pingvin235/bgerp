@@ -62,7 +62,7 @@ public class InetDAO extends BillingModuleDAO {
     private void loadChildren(JsonNode node, List<InetService> list) {
         for (JsonNode childNode : node.path("children")) {
             correctStatus(childNode);
-            list.add(jsonMapper.convertValue(childNode, InetService.class));
+            list.add(readJsonValue(childNode, InetService.class));
             loadChildren(childNode, list);
         }
     }
@@ -73,7 +73,7 @@ public class InetDAO extends BillingModuleDAO {
 
         JsonNode response = transferData.postDataReturn(req, user);
         correctStatus(response);
-        return jsonMapper.convertValue(response, InetService.class);
+        return readJsonValue(response, InetService.class);
     }
 
     private void correctStatus(JsonNode childNode) {
@@ -117,15 +117,15 @@ public class InetDAO extends BillingModuleDAO {
     public List<InetServiceType> getServiceTypeList() {
         RequestJsonRpc req = new RequestJsonRpc(inetModule, moduleId, "InetServService", "inetServTypeList");
 
-        return readJsonValue(transferData.postDataReturn(req, user).traverse(), jsonTypeFactory.constructCollectionType(List.class,
-                dbInfo.versionCompare("8.0") > 0 ? InetServiceType8x.class : InetServiceType.class));
+        return readJsonValue(transferData.postDataReturn(req, user), List.class,
+                dbInfo.versionCompare("8.0") > 0 ? InetServiceType8x.class : InetServiceType.class);
     }
 
     public InetDevice getDevice(int deviceId) {
         RequestJsonRpc req = new RequestJsonRpc(inetModule, moduleId, "InetDeviceService", "inetDeviceGet");
         req.setParam("id", deviceId);
 
-        return jsonMapper.convertValue(transferData.postDataReturn(req, user), InetDevice.class);
+        return readJsonValue(transferData.postDataReturn(req, user), InetDevice.class);
     }
 
     public InetDevice getRootDevice(Set<Integer> deviceTypeIds, Set<Integer> deviceGroupIds) {
@@ -147,15 +147,14 @@ public class InetDAO extends BillingModuleDAO {
         }
         req.setParam("loadAncestors", true);
 
-        return jsonMapper.convertValue(transferData.postDataReturn(req, user), InetDevice.class);
+        return readJsonValue(transferData.postDataReturn(req, user), InetDevice.class);
     }
 
     public List<InetDeviceManagerMethod> getDeviceManagerMethodList(int deviceTypeId) {
         RequestJsonRpc req = new RequestJsonRpc(inetModule, moduleId, "InetDeviceService", "deviceManagerMethodList");
         req.setParam("deviceTypeId", deviceTypeId);
 
-        List<InetDeviceManagerMethod> methodList = readJsonValue(transferData.postDataReturn(req, user).traverse(),
-                jsonTypeFactory.constructCollectionType(List.class, InetDeviceManagerMethod.class));
+        List<InetDeviceManagerMethod> methodList = readJsonValue(transferData.postDataReturn(req, user), List.class, InetDeviceManagerMethod.class);
         methodList = methodList.stream().filter(m -> m.getTypes().contains(DeviceManagerMethodType.ACCOUNT)).collect(Collectors.toList());
 
         return methodList;
@@ -171,7 +170,7 @@ public class InetDAO extends BillingModuleDAO {
         req.setParam("connectionId", connectionId);
         req.setParam("timeout", 180000);
 
-        return jsonMapper.convertValue(transferData.postDataReturn(req, user), String.class);
+        return readJsonValue(transferData.postDataReturn(req, user), String.class);
     }
 
     public void getSessionAliveContractList(Pageable<InetSessionLog> result, int contractId) {
@@ -201,11 +200,10 @@ public class InetDAO extends BillingModuleDAO {
 
     private void extractSessions(Pageable<InetSessionLog> result, RequestJsonRpc req) {
         JsonNode ret = transferData.postDataReturn(req, user);
-        List<InetSessionLog> sessionList = readJsonValue(ret.findValue("list").traverse(),
-                jsonTypeFactory.constructCollectionType(List.class, InetSessionLog.class));
+        List<InetSessionLog> sessionList = readJsonValue(ret.findValue("list"), List.class, InetSessionLog.class);
 
         result.getList().addAll(sessionList);
-        result.getPage().setData(jsonMapper.convertValue(ret.findValue("page"), Page.class));
+        result.getPage().setData(readJsonValue(ret.findValue("page"), Page.class));
     }
 
 
@@ -228,8 +226,7 @@ public class InetDAO extends BillingModuleDAO {
         RequestJsonRpc req = new RequestJsonRpc(inetModule, moduleId, "InetServService", "vlanResourceCategoryIds");
         req.setParam("deviceId", deviceId);
 
-        Set<Integer> methodList = readJsonValue(transferData.postDataReturn(req, user).traverse(),
-                jsonTypeFactory.constructCollectionType(Set.class, Integer.class));
+        Set<Integer> methodList = readJsonValue(transferData.postDataReturn(req, user), Set.class, Integer.class);
         return methodList;
     }
 

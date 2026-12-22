@@ -35,8 +35,7 @@ public class VoiceDAO extends BillingModuleDAO {
 
         var dir = dbInfo.directory(VoiceAccountTypeDirectory.class, moduleId);
 
-        List<VoiceAccount> result = readJsonValue(transferData.postDataReturn(req, user).traverse(),
-                jsonTypeFactory.constructCollectionType(List.class, VoiceAccount.class));
+        List<VoiceAccount> result = readJsonValue(transferData.postDataReturn(req, user), List.class, VoiceAccount.class);
         for (var account : result)
             account.setTypeTitle(dir.get(user, account.getTypeId()).getTitle());
 
@@ -47,14 +46,14 @@ public class VoiceDAO extends BillingModuleDAO {
         var req = new RequestJsonRpc(MODULES_VOICE, moduleId, "VoiceAccountService", "voiceAccountGet");
         req.setParam("accountId", id);
 
-        return jsonMapper.convertValue(transferData.postDataReturn(req, user), VoiceAccount.class);
+        return readJsonValue(transferData.postDataReturn(req, user), VoiceAccount.class);
     }
 
     public void updateAccount(VoiceAccount account) {
         var req = new RequestJsonRpc(MODULES_VOICE, moduleId, "VoiceAccountService", "voiceAccountUpdate");
         req.setParam("account", account);
 
-        account.setId(jsonMapper.convertValue(transferData.postDataReturn(req, user), int.class));
+        account.setId(readJsonValue(transferData.postDataReturn(req, user), int.class));
     }
 
     public void generateAccountPassword(int id) {
@@ -73,39 +72,39 @@ public class VoiceDAO extends BillingModuleDAO {
 
     public List<VoiceAccountType> getAccountTypes() {
         var req = new RequestJsonRpc(MODULES_VOICE, moduleId, "VoiceAccountService", "voiceAccountTypeList");
-        return readJsonValue(transferData.postDataReturn(req, user).traverse(), jsonTypeFactory.constructCollectionType(List.class, VoiceAccountType.class));
+        return readJsonValue(transferData.postDataReturn(req, user), List.class, VoiceAccountType.class);
     }
 
     public List<IdTitle> getDeviceTypes() {
         var req = new RequestJsonRpc(MODULES_VOICE, moduleId, "VoiceDeviceService", "deviceTypeTitleList");
-        return readJsonValue(transferData.postDataReturn(req, user).traverse(), jsonTypeFactory.constructCollectionType(List.class, IdTitle.class));
+        return readJsonValue(transferData.postDataReturn(req, user), List.class, IdTitle.class);
     }
 
     public VoiceDevice getDevice(int deviceId) {
         RequestJsonRpc req = new RequestJsonRpc(MODULES_VOICE, moduleId, "VoiceDeviceService", "deviceGet");
         req.setParam("id", deviceId);
 
-        return jsonMapper.convertValue(transferData.postDataReturn(req, user), VoiceDevice.class);
+        return readJsonValue(transferData.postDataReturn(req, user), VoiceDevice.class);
     }
 
     public VoiceDevice getDeviceRoot() {
         RequestJsonRpc req = new RequestJsonRpc(MODULES_VOICE, moduleId, "VoiceDeviceService", "deviceRoot");
         req.setParam("deviceTreeFilter", Map.of("loadDeviceGroupLink", "false"));
 
-        return jsonMapper.convertValue(transferData.postDataReturn(req, user), VoiceDevice.class);
+        return readJsonValue(transferData.postDataReturn(req, user), VoiceDevice.class);
     }
 
     public PhoneCategory getCategoryRoot() {
         RequestJsonRpc req = new RequestJsonRpc(INVENTORY_RESOURCE, moduleId, "PhoneResourceService", "phoneCategoryRoot");
 
-        return jsonMapper.convertValue(transferData.postDataReturn(req, user), PhoneCategory.class);
+        return readJsonValue(transferData.postDataReturn(req, user), PhoneCategory.class);
     }
 
     public List<PhoneResource> getResources(int categoryId) {
         RequestJsonRpc req = new RequestJsonRpc(INVENTORY_RESOURCE, moduleId, "PhoneResourceService", "phoneResourceList");
         req.setParam("phoneCategoryId", categoryId);
 
-        return readJsonValue(transferData.postDataReturn(req, user).traverse(), jsonTypeFactory.constructCollectionType(List.class, PhoneResource.class));
+        return readJsonValue(transferData.postDataReturn(req, user), List.class, PhoneResource.class);
     }
 
     public List<Long> getFreeList(int categoryId, int resourceId) {
@@ -114,6 +113,6 @@ public class VoiceDAO extends BillingModuleDAO {
         req.setParam("resourceIds", Set.of(resourceId));
         req.setParam("count", 100);
 
-        return readJsonValue(transferData.postDataReturn(req, user).traverse(), jsonTypeFactory.constructCollectionType(List.class, Long.class));
+        return readJsonValue(transferData.postDataReturn(req, user), List.class, Long.class);
     }
 }

@@ -41,8 +41,7 @@ public class ResourceDAO extends BillingModuleDAO {
         req.setParam("dateTo", now);
 
         JsonNode ret = transferData.postDataReturn(req, user);
-        List<IpResourceRange> result = readJsonValue(ret.traverse(),
-                jsonTypeFactory.constructCollectionType(List.class, IpResourceRange.class));
+        List<IpResourceRange> result = readJsonValue(ret, List.class, IpResourceRange.class);
 
         // re-encoding of IP addresses
         for (IpResourceRange r : result) {
@@ -60,6 +59,6 @@ public class ResourceDAO extends BillingModuleDAO {
         req.setParam("dateTo", dateTo);
 
         JsonNode response = transferData.postDataReturn(req, user);
-        return jsonMapper.convertValue(response, Integer.class);
+        return readJsonValue(response, Integer.class);
     }
 }

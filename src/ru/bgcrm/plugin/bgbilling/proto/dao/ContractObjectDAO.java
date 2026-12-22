@@ -43,7 +43,7 @@ public class ContractObjectDAO extends BillingDAO {
             RequestJsonRpc req = new RequestJsonRpc("ru.bitel.bgbilling.kernel.contract.object", "ContractObjectService", "contractObjectList");
             req.setParam("contractId", contractId);
             JsonNode ret = transferData.postDataReturn(req, user);
-            objects = readJsonValue(ret.traverse(), jsonTypeFactory.constructCollectionType(List.class, ContractObject.class));
+            objects = readJsonValue(ret, List.class, ContractObject.class);
             Map<Integer, String> types = getContractObjectsTypes();
             objects.forEach(o -> o.setType(types.get(o.getTypeId())));
         } else {
@@ -74,7 +74,7 @@ public class ContractObjectDAO extends BillingDAO {
             req.setParam("contractId", contractId);
             req.setParam("objectId", objectId);
             JsonNode ret = transferData.postDataReturn(req, user);
-            ContractObject contractObject = jsonMapper.convertValue(ret, ContractObject.class);
+            ContractObject contractObject = readJsonValue(ret, ContractObject.class);
             Map<Integer, String> types = getContractObjectsTypes();
             contractObject.setType(types.get(contractObject.getTypeId()));
             return contractObject;
@@ -221,7 +221,7 @@ public class ContractObjectDAO extends BillingDAO {
                 "objectTypeList");
             req.setParam("onlyVisible", false);
             JsonNode ret = transferData.postDataReturn(req, user);
-            List<IdTitle> list = readJsonValue(ret.traverse(), jsonTypeFactory.constructCollectionType(List.class, IdTitle.class));
+            List<IdTitle> list = readJsonValue(ret, List.class, IdTitle.class);
             return list.stream().collect(Collectors.toMap(Id::getId, IdTitle::getTitle));
         }
         return Collections.emptyMap();

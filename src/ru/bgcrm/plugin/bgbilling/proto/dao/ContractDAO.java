@@ -119,10 +119,10 @@ public class ContractDAO extends BillingDAO {
             JsonNode ret = transferData.postDataReturn(req, user);
             JsonNode list = ret.findValue("list");
             if (list != null && list.isArray()) {
-                List<ContractSearchDto> dtoList = readJsonValue(list.traverse(), jsonTypeFactory.constructCollectionType(List.class, ContractSearchDto.class));
+                List<ContractSearchDto> dtoList = readJsonValue(list, List.class, ContractSearchDto.class);
                 result = dtoList.stream().map(ContractSearchDto::toContract).findFirst().orElse(null);
             } else { // format for billing older than 9.2501
-                List<Contract> contractList = readJsonValue(ret.traverse(), jsonTypeFactory.constructCollectionType(List.class, Contract.class));
+                List<Contract> contractList = readJsonValue(ret, List.class, Contract.class);
                 result = contractList.stream().findFirst().orElse(null);
             }
         } else {
@@ -160,15 +160,15 @@ public class ContractDAO extends BillingDAO {
                 JsonNode list = ret.findValue("list");
 
                 if (list != null && list.isArray()) {
-                    List<ContractSearchDto> contractList = readJsonValue(list.traverse(), jsonTypeFactory.constructCollectionType(List.class, ContractSearchDto.class));
+                    List<ContractSearchDto> contractList = readJsonValue(list, List.class, ContractSearchDto.class);
                     searchResult.getList().addAll(contractList.stream()
                             .map(c -> new IdTitle(c.getContractId(), c.getContractTitle() + " [ " + c.getContractComment() + " ]")).collect(Collectors.toList()));
-                    searchResult.getPage().setData(jsonMapper.convertValue(ret.findValue("page"), Page.class));
+                    searchResult.getPage().setData(readJsonValue(ret.findValue("page"), Page.class));
                 } else { // format for billing older than 9.2501
-                    List<Contract> contractList = readJsonValue(ret.traverse(), jsonTypeFactory.constructCollectionType(List.class, Contract.class));
+                    List<Contract> contractList = readJsonValue(ret, List.class, Contract.class);
                     searchResult.getList().addAll(contractList.stream()
                             .map(c -> new IdTitle(c.getId(), c.getTitle() + " [ " + c.getComment() + " ]")).collect(Collectors.toList()));
-                    searchResult.getPage().setData(jsonMapper.convertValue(data.findValue("page"), Page.class));
+                    searchResult.getPage().setData(readJsonValue(data.findValue("page"), Page.class));
                 }
             } else {
                 Page page = searchResult.getPage();
@@ -378,12 +378,12 @@ public class ContractDAO extends BillingDAO {
             final var resultList = result.getList();
 
             if (list != null && list.isArray()) {
-                List<ContractSearchDto> dtoList = readJsonValue(list.traverse(), jsonTypeFactory.constructCollectionType(List.class, ContractSearchDto.class));
+                List<ContractSearchDto> dtoList = readJsonValue(list, List.class, ContractSearchDto.class);
                 resultList.addAll(dtoList.stream().map(ContractSearchDto::toContract).collect(Collectors.toList()));
-                page.setData(jsonMapper.convertValue(ret.findValue("page"), Page.class));
+                page.setData(readJsonValue(ret.findValue("page"), Page.class));
             } else { // format for billing older than 9.2501
-                resultList.addAll(readJsonValue(ret.traverse(), jsonTypeFactory.constructCollectionType(List.class, Contract.class)));
-                page.setData(jsonMapper.convertValue(data.findValue("page"), Page.class));
+                resultList.addAll(readJsonValue(ret, List.class, Contract.class));
+                page.setData(readJsonValue(data.findValue("page"), Page.class));
             }
 
             for (Contract contract : resultList)
@@ -619,7 +619,7 @@ public class ContractDAO extends BillingDAO {
             req.setParam("contractId", contractId);
             req.setParam("calcCount", false);
             JsonNode ret = transferData.postDataReturn(req, user);
-            groups = readJsonValue(ret.traverse(), jsonTypeFactory.constructCollectionType(List.class, ContractGroup.class));
+            groups = readJsonValue(ret, List.class, ContractGroup.class);
         }
         return groups;
     }
@@ -632,7 +632,7 @@ public class ContractDAO extends BillingDAO {
             RequestJsonRpc req = new RequestJsonRpc(KERNEL_CONTRACT_LABEL, "ContractLabelService", "getContractLabelIds");
             req.setParam("contractId", contractId);
             JsonNode ret = transferData.postDataReturn(req, user);
-            selectedIds = readJsonValue(ret.traverse(), jsonTypeFactory.constructCollectionType(Set.class, Integer.class));
+            selectedIds = readJsonValue(ret, Set.class, Integer.class);
             groupList = groups.stream()
                     .map(gr -> new IdTitle(gr.getId(), gr.getTitle()))
                     .collect(Collectors.toList());
@@ -769,10 +769,10 @@ public class ContractDAO extends BillingDAO {
         if (dbInfo.versionCompare("9.2410") >= 0) {
             RequestJsonRpc req = new RequestJsonRpc("ru.bitel.bgbilling.kernel.module", "ModuleService", "contractModules");
             req.setParamContractId(contractId);
-            selectedList = readJsonValue(transferData.postDataReturn(req, user).traverse(), jsonTypeFactory.constructCollectionType(List.class, IdTitle.class));
+            selectedList = readJsonValue(transferData.postDataReturn(req, user), List.class, IdTitle.class);
 
             req = new RequestJsonRpc("ru.bitel.bgbilling.kernel.module", "ModuleService", "moduleList");
-            availableList = readJsonValue(transferData.postDataReturn(req, user).traverse(), jsonTypeFactory.constructCollectionType(List.class, IdTitle.class));
+            availableList = readJsonValue(transferData.postDataReturn(req, user), List.class, IdTitle.class);
 
             Set<Integer> selectedIds = Utils.getObjectIdsSet(selectedList);
             availableList.removeIf(module -> selectedIds.contains(module.getId()));
@@ -830,7 +830,7 @@ public class ContractDAO extends BillingDAO {
                     "ContractLimitService", "contractLimitGet");
             req.setParamContractId(contractId);
 
-            result = jsonMapper.convertValue(transferData.postDataReturn(req, user), BigDecimal.class);
+            result = readJsonValue(transferData.postDataReturn(req, user), BigDecimal.class);
         } else {
             Request request = new Request();
             request.setModule("contract");
@@ -852,10 +852,9 @@ public class ContractDAO extends BillingDAO {
                 req.setParam("page", log.getPage());
 
                 JsonNode ret = transferData.postDataReturn(req, user);
-                List<LimitLogItem> sessionList = readJsonValue(ret.findValue("list").traverse(),
-                        jsonTypeFactory.constructCollectionType(List.class, LimitLogItem.class));
+                List<LimitLogItem> sessionList = readJsonValue(ret.findValue("list"), List.class, LimitLogItem.class);
                 log.getList().addAll(sessionList);
-                log.getPage().setData(jsonMapper.convertValue(ret.findValue("page"), Page.class));
+                log.getPage().setData(readJsonValue(ret.findValue("page"), Page.class));
             } else {
                 getPage(log.getPage(), XMLUtils.selectElement(doc, "/data/table"));
 
@@ -882,8 +881,7 @@ public class ContractDAO extends BillingDAO {
                 }
 
                 JsonNode ret = transferData.postDataReturn(req, user);
-                List<LimitChangeTask> sessionList = readJsonValue(ret.findValue("list").traverse(),
-                        jsonTypeFactory.constructCollectionType(List.class, LimitChangeTask.class));
+                List<LimitChangeTask> sessionList = readJsonValue(ret.findValue("list"), List.class, LimitChangeTask.class);
                 taskList.addAll(sessionList);
             } else{
                 for (Element item : XMLUtils.selectElements(doc, "/data/table_lp/data/row")) {
@@ -999,8 +997,7 @@ public class ContractDAO extends BillingDAO {
             RequestJsonRpc req = new RequestJsonRpc(KERNEL_CONTRACT_API, "ContractService", "contractCardList");
             req.setParamContractId(contractId);
 
-            List<IdStringTitle> list = readJsonValue(transferData.postDataReturn(req, user).traverse(),
-                    jsonTypeFactory.constructCollectionType(List.class, IdStringTitle.class));
+            List<IdStringTitle> list = readJsonValue(transferData.postDataReturn(req, user), List.class, IdStringTitle.class);
             for (var item : list)
                 result.add(new String[] { item.getId(), item.getTitle() });
         } else {
@@ -1079,13 +1076,13 @@ public class ContractDAO extends BillingDAO {
                     "getContractParameterPrefList");
             req.setParam("paramType", parameterTypeId);
             JsonNode ret = transferData.postDataReturn(req, user);
-            paramList = readJsonValue(ret.traverse(), jsonTypeFactory.constructCollectionType(List.class, IdTitle.class));
+            paramList = readJsonValue(ret, List.class, IdTitle.class);
         } else if (dbInfo.versionCompare("7.0") >= 0) {
             RequestJsonRpc req = new RequestJsonRpc("ru.bitel.bgbilling.kernel.contract.param", "ContractParameterService",
                     "getContractParameterPrefList");
             req.setParam("paramType", parameterTypeId);
             JsonNode ret = transferData.postDataReturn(req, user);
-            paramList = readJsonValue(ret.traverse(), jsonTypeFactory.constructCollectionType(List.class, IdTitle.class));
+            paramList = readJsonValue(ret, List.class, IdTitle.class);
         } else {
             Request req = new Request();
             req.setModule("admin");
@@ -1108,10 +1105,10 @@ public class ContractDAO extends BillingDAO {
             RequestJsonRpc req = new RequestJsonRpc(KERNEL_CONTRACT_API, "ContractService", "contractInfoGet");
             req.setParamContractId(contractId);
 
-            JsonNode contractInfo = jsonMapper.readTree(transferData.postDataReturn(req, user).get("json").asText());
+            JsonNode contractInfo = readJsonValue(transferData.postDataReturn(req, user).get("json").asText());
             JsonNode contract = contractInfo.get("contract");
             if (contract != null) {
-                result = jsonMapper.convertValue(contract, ContractInfo.class);
+                result = readJsonValue(contract, ContractInfo.class);
 
                 result.setBillingId(dbInfo.getId());
                 result.setId(contractId);
@@ -1123,13 +1120,13 @@ public class ContractDAO extends BillingDAO {
 
                 JsonNode info = contractInfo.get("info");
                 if (info != null) {
-                    result.setGroupList(readJsonValue(info.get("groups").traverse(), jsonTypeFactory.constructCollectionType(List.class, IdTitle.class)));
-                    result.setTariffList(readJsonValue(info.get("tariff").traverse(), jsonTypeFactory.constructCollectionType(List.class, IdTitle.class)));
-                    result.setScriptList(readJsonValue(info.get("script").traverse(), jsonTypeFactory.constructCollectionType(List.class, IdTitle.class)));
+                    result.setGroupList(readJsonValue(info.get("groups"), List.class, IdTitle.class));
+                    result.setTariffList(readJsonValue(info.get("tariff"), List.class, IdTitle.class));
+                    result.setScriptList(readJsonValue(info.get("script"), List.class, IdTitle.class));
 
                     JsonNode modules = info.get("modules");
                     if (modules != null)
-                        result.setModuleList(readJsonValue(modules.traverse(), jsonTypeFactory.constructCollectionType(List.class, ContractInfo.ModuleInfo.class)));
+                        result.setModuleList(readJsonValue(modules, List.class, ContractInfo.ModuleInfo.class));
 
                     JsonNode balance = info.get("balance");
                     if (balance != null) {

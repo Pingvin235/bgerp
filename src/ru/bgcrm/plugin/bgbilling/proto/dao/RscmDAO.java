@@ -32,11 +32,10 @@ public class RscmDAO extends BillingModuleDAO {
         req.setParam("page", result.getPage());
 
         JsonNode ret = transferData.postDataReturn(req, user);
-        List<RscmService> serviceList = readJsonValue(ret.findValue("list").traverse(),
-                jsonTypeFactory.constructCollectionType(List.class, RscmService.class));
+        List<RscmService> serviceList = readJsonValue(ret.findValue("list"), List.class, RscmService.class);
 
         result.getList().addAll(serviceList);
-        result.getPage().setData(jsonMapper.convertValue(ret.findValue("page"), Page.class));
+        result.getPage().setData(readJsonValue(ret.findValue("page"), Page.class));
     }
 
     public RscmService getService(int contractId, int contractServiceId) {
@@ -45,7 +44,7 @@ public class RscmDAO extends BillingModuleDAO {
         req.setParam("rscmContractServiceId", contractServiceId);
 
         JsonNode ret = transferData.postDataReturn(req, user);
-        return jsonMapper.convertValue(ret, RscmService.class);
+        return readJsonValue(ret, RscmService.class);
     }
 
     public void updateService(RscmService service) {

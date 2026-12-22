@@ -46,7 +46,7 @@ public class ContractObjectParamDAO extends BillingDAO {
             req.setParam("contractId", contractId);
             req.setParam("objectId", objectId);
             JsonNode ret = transferData.postDataReturn(req, user);
-            return readJsonValue(ret.traverse(), jsonTypeFactory.constructCollectionType(List.class, ContractObjectParameter.class));
+            return readJsonValue(ret, List.class, ContractObjectParameter.class);
         } else {
             List<ContractObjectParameter> result = new ArrayList<>();
 
@@ -164,7 +164,7 @@ public class ContractObjectParamDAO extends BillingDAO {
                     "getValuesForListParameter");
             req.setParam("parameterId", paramId);
             JsonNode ret = transferData.postDataReturn(req, user);
-            return readJsonValue(ret.traverse(), jsonTypeFactory.constructCollectionType(List.class, IdTitle.class));
+            return readJsonValue(ret, List.class, IdTitle.class);
 
         } else {
 
@@ -304,7 +304,7 @@ public class ContractObjectParamDAO extends BillingDAO {
                 "getValuesForListParameter");
         req.setParam("parameterId", parameterId);
         JsonNode ret = transferData.postDataReturn(req, user);
-        return readJsonValue(ret.traverse(), jsonTypeFactory.constructCollectionType(List.class, IdTitle.class));
+        return readJsonValue(ret, List.class, IdTitle.class);
 
     }
 }

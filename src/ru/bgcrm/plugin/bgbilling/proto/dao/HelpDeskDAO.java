@@ -48,16 +48,14 @@ public class HelpDeskDAO extends BillingDAO {
             if (topicId > 0)
                 req.setParam("topicId", topicId);
 
-            List<HdTopic> topics = readJsonValue(transferData.postDataReturn(req, user).get("list").traverse(),
-                    jsonTypeFactory.constructCollectionType(List.class, HdTopic.class));
+            List<HdTopic> topics = readJsonValue(transferData.postDataReturn(req, user).get("list"), List.class, HdTopic.class);
             for (var topic : topics) {
                 req = new RequestJsonRpc(MODULE, "HelpdeskService" , "searchTopicMessages");
                 req.setParamContractId(topic.getContractId());
                 req.setParam("topicId", topic.getId());
                 req.setParam("page", page);
 
-                List<HdMessage> messages = readJsonValue(transferData.postDataReturn(req, user).get("list").traverse(),
-                        jsonTypeFactory.constructCollectionType(List.class, HdMessage.class));
+                List<HdMessage> messages = readJsonValue(transferData.postDataReturn(req, user).get("list"), List.class, HdMessage.class);
 
 
                 result.getList().add(new Pair<>(topic, messages));
@@ -117,7 +115,7 @@ public class HelpDeskDAO extends BillingDAO {
             req.setParam("topicId", topicId);
             req.setParam("loadMessages", loadMessages);
 
-            return jsonMapper.convertValue(transferData.postDataReturn(req, user), HdTopic.class);
+            return readJsonValue(transferData.postDataReturn(req, user), HdTopic.class);
         } else {
             HdTopic result = null;
 
@@ -154,8 +152,7 @@ public class HelpDeskDAO extends BillingDAO {
                 var req = new RequestJsonRpc(MODULE, "HelpdeskService", "getMessageFileList");
                 req.setParam("messageId", message.getId());
 
-                List<FileData> files = readJsonValue(transferData.postDataReturn(req, user).traverse(),
-                        jsonTypeFactory.constructCollectionType(List.class, FileData.class));
+                List<FileData> files = readJsonValue(transferData.postDataReturn(req, user), List.class, FileData.class);
                 for (var file : files) {
                     message.addAttach(file);
                 }

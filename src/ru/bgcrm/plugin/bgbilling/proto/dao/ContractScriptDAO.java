@@ -37,7 +37,7 @@ public class ContractScriptDAO extends BillingDAO {
             RequestJsonRpc req = new RequestJsonRpc("ru.bitel.bgbilling.kernel.contract.script", "ContractScriptService", "contractScriptList");
             req.setParamContractId(contractId);
             JsonNode ret = transferData.postDataReturn(req, user);
-            return readJsonValue(ret.traverse(), jsonTypeFactory.constructCollectionType(List.class, ContractScript.class));
+            return readJsonValue(ret, List.class, ContractScript.class);
         } else {
             List<ContractScript> scriptList = new ArrayList<>();
 
@@ -65,7 +65,7 @@ public class ContractScriptDAO extends BillingDAO {
                     "contractScriptGet");
             req.setParam("id", scriptId);
             JsonNode ret = transferData.postDataReturn(req, user);
-            return jsonMapper.convertValue(ret, ContractScript.class);
+            return readJsonValue(ret, ContractScript.class);
         } else {
             Request request = new Request();
             request.setModule(CONTRACT_MODULE_ID);
@@ -105,10 +105,9 @@ public class ContractScriptDAO extends BillingDAO {
 
             JsonNode ret = transferData.postData(req, user);
 
-            List<ContractScriptLogItem> list = readJsonValue(ret.get("return").traverse(),
-                    jsonTypeFactory.constructCollectionType(List.class, ContractScriptLogItem.class));
+            List<ContractScriptLogItem> list = readJsonValue(ret.get("return"), List.class, ContractScriptLogItem.class);
             result.getList().addAll(list);
-            Page page = jsonMapper.convertValue(ret.findValue("pageHolder"), Page.class);
+            Page page = readJsonValue(ret.findValue("pageHolder"), Page.class);
             result.getPage().setData(page);
         } else {
             int pageIndex = result.getPage().getPageIndex();

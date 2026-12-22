@@ -25,14 +25,13 @@ public class InventoryDAO extends BillingModuleDAO {
         RequestJsonRpc req = new RequestJsonRpc(INVENTORY_MODULE_ID,moduleId, DEVICE_INTERFACE_SERVICE, "devicePortList");
         req.setParam("deviceId", invDeviceId);
         req.setParam("subscriber", subscriber);
-        return readJsonValue(transferData.postDataReturn(req, user).traverse(),
-                jsonTypeFactory.constructCollectionType(List.class, InetDeviceInterface.class));
+        return readJsonValue(transferData.postDataReturn(req, user), List.class, InetDeviceInterface.class);
     }
 
     public Optional<InetDeviceInterface> devicePort(int invDeviceId, int  port) {
         RequestJsonRpc req = new RequestJsonRpc(INVENTORY_MODULE_ID,moduleId, DEVICE_INTERFACE_SERVICE, "devicePort");
         req.setParam("deviceId", invDeviceId);
         req.setParam("port", port);
-        return Optional.ofNullable(jsonMapper.convertValue(transferData.postDataReturn(req, user), InetDeviceInterface.class));
+        return Optional.ofNullable(readJsonValue(transferData.postDataReturn(req, user), InetDeviceInterface.class));
     }
 }

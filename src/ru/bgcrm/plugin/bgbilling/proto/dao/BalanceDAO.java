@@ -55,11 +55,10 @@ public class BalanceDAO extends BillingDAO {
                 req.setParam("period", new Period(dateFrom, dateTo));
                 req.setParam("members", 1);
                 JsonNode ret = transferData.postDataReturn(req, user);
-                paymentList.addAll(
-                        readJsonValue(ret.get("list").traverse(), jsonTypeFactory.constructCollectionType(List.class, ContractPayment.class)));
+                paymentList.addAll(readJsonValue(ret.get("list"), List.class, ContractPayment.class));
                 paymentList.forEach(directoryConsumer);
 
-                summa = summa.add(jsonMapper.convertValue(ret.get("sum"), BigDecimal.class));
+                summa = summa.add(readJsonValue(ret.get("sum"), BigDecimal.class));
             }
             if (subPaymentList != null) {
                 RequestJsonRpc req = new RequestJsonRpc(CONTRACT_BALANCE_MODULE, "PaymentService", "paymentList");
@@ -67,11 +66,10 @@ public class BalanceDAO extends BillingDAO {
                 req.setParam("period", new Period(dateFrom, dateTo));
                 req.setParam("members", 3);
                 JsonNode ret = transferData.postDataReturn(req, user);
-                subPaymentList.addAll(
-                        readJsonValue(ret.get("list").traverse(), jsonTypeFactory.constructCollectionType(List.class, ContractPayment.class)));
+                subPaymentList.addAll(readJsonValue(ret.get("list"), List.class, ContractPayment.class));
                 subPaymentList.forEach(directoryConsumer);
 
-                summa = summa.add(jsonMapper.convertValue(ret.get("sum"), BigDecimal.class));
+                summa = summa.add(readJsonValue(ret.get("sum"), BigDecimal.class));
             }
             return summa;
         } else {
@@ -138,10 +136,9 @@ public class BalanceDAO extends BillingDAO {
                 req.setParam("period", new Period(dateFrom, dateTo));
                 req.setParam("members", 1);
                 JsonNode ret = transferData.postDataReturn(req, user);
-                chargeList
-                        .addAll(readJsonValue(ret.get("list").traverse(), jsonTypeFactory.constructCollectionType(List.class, ContractCharge.class)));
+                chargeList.addAll(readJsonValue(ret.get("list"), List.class, ContractCharge.class));
                 chargeList.forEach(directoryConsumer);
-                summa = summa.add(jsonMapper.convertValue(ret.get("sum"), BigDecimal.class));
+                summa = summa.add(readJsonValue(ret.get("sum"), BigDecimal.class));
             }
             if (subChargeList != null) {
                 RequestJsonRpc req = new RequestJsonRpc(CONTRACT_BALANCE_MODULE, "ChargeService", "chargeList");
@@ -150,10 +147,9 @@ public class BalanceDAO extends BillingDAO {
                 req.setParam("period", new Period(dateFrom, dateTo));
                 req.setParam("members", 3);
                 JsonNode ret = transferData.postDataReturn(req, user);
-                subChargeList
-                        .addAll(readJsonValue(ret.get("list").traverse(), jsonTypeFactory.constructCollectionType(List.class, ContractCharge.class)));
+                subChargeList.addAll(readJsonValue(ret.get("list"), List.class, ContractCharge.class));
                 subChargeList.forEach(directoryConsumer);
-                summa = summa.add(jsonMapper.convertValue(ret.get("sum"), BigDecimal.class));
+                summa = summa.add(readJsonValue(ret.get("sum"), BigDecimal.class));
             }
             return summa;
         } else {

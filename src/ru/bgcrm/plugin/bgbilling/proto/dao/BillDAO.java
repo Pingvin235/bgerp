@@ -38,7 +38,7 @@ public class BillDAO extends BillingModuleDAO {
         if (dbInfo.versionCompare("9.2") >= 0) {
             RequestJsonRpc req = new RequestJsonRpc(BILL_MODULE, moduleId, "BillService", "attributeTypeList");
             JsonNode ret = transferData.postDataReturn(req, user);
-            result = readJsonValue(ret.traverse(), jsonTypeFactory.constructCollectionType(List.class, AttributeType.class));
+            result = readJsonValue(ret, List.class, AttributeType.class);
 
         }
         return result;
@@ -50,7 +50,7 @@ public class BillDAO extends BillingModuleDAO {
             RequestJsonRpc req = new RequestJsonRpc(BILL_MODULE, moduleId, "BillService", "attributeList");
             req.setParam("contractId", contractId);
             JsonNode ret = transferData.postDataReturn(req, user);
-            result = readJsonValue(ret.traverse(), jsonTypeFactory.constructCollectionType(List.class, Attribute.class));
+            result = readJsonValue(ret, List.class, Attribute.class);
             Map<String, String> types = getAttributeTypeList().stream().collect(Collectors.toMap(AttributeType::getName, AttributeType::getTitle));
             result = result.stream().map(attr -> {
                 String title = types.get(attr.getTitle());
@@ -95,11 +95,11 @@ public class BillDAO extends BillingModuleDAO {
 
             JsonNode node = ret.get("selectList");
             if (node != null)
-                listSelected = readJsonValue(node.traverse(), jsonTypeFactory.constructCollectionType(List.class, IdTitle.class));
+                listSelected = readJsonValue(node, List.class, IdTitle.class);
 
             node = ret.get("avaliableList");
             if (node != null)
-                listAvailable = readJsonValue(node.traverse(), jsonTypeFactory.constructCollectionType(List.class, IdTitle.class));
+                listAvailable = readJsonValue(node, List.class, IdTitle.class);
         } else {
             listSelected = new ArrayList<>();
             listAvailable = new ArrayList<>();

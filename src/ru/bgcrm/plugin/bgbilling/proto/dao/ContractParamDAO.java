@@ -173,7 +173,7 @@ public class ContractParamDAO extends BillingDAO {
 
             req.setParam("parameterTypeId", paramId);
             JsonNode ret = transferData.postDataReturn(req, user);
-            return readJsonValue(ret.traverse(), jsonTypeFactory.constructCollectionType(List.class, IdTitle.class));
+            return readJsonValue(ret, List.class, IdTitle.class);
 
         } else {
 
@@ -266,7 +266,7 @@ public class ContractParamDAO extends BillingDAO {
 
             ParamEmailValue result = new ParamEmailValue();
 
-            EntityAttrEmail attrEmail = jsonMapper.convertValue(transferData.postDataReturn(req, user), ru.bgcrm.plugin.bgbilling.proto.model.entity.EntityAttrEmail.class);
+            EntityAttrEmail attrEmail = readJsonValue(transferData.postDataReturn(req, user), ru.bgcrm.plugin.bgbilling.proto.model.entity.EntityAttrEmail.class);
             if (attrEmail != null) {
                 List<String> emails = attrEmail.getContactList().stream()
                         .map(i -> i.getAddress()).collect(Collectors.toList());
@@ -371,7 +371,7 @@ public class ContractParamDAO extends BillingDAO {
 
             ParamList result = new ParamList();
 
-            EntityAttrList attrList = jsonMapper.convertValue(transferData.postDataReturn(req, user), EntityAttrList.class);
+            EntityAttrList attrList = readJsonValue(transferData.postDataReturn(req, user), EntityAttrList.class);
             if (attrList != null) {
                 result.setId(attrList.getValue());
                 result.setTitle(attrList.getTitle());

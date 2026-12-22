@@ -35,8 +35,7 @@ import java.util.Map;
   TypeTreeItem childItem = jsonMapper.convertValue(transferData.postDataReturn(req, user), TypeTreeItem.class);
 
  Getting as a List:
-  readJsonValue(transferData.postDataReturn(req, user).traverse(),
-                 jsonTypeFactory.constructCollectionType( List.class, IdTitle.class ) )
+  readJsonValue(transferData.postDataReturn(req, user), List.class, IdTitle.class)
 */
 public class RequestJsonRpc {
     private final String module;

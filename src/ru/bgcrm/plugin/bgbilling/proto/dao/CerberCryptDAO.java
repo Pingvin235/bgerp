@@ -38,8 +38,7 @@ public class CerberCryptDAO extends BillingModuleDAO {
             req.setParam("cid", contractId);
             req.setParam("slavecardsIncluding", includeSlaveCards);
 
-            return readJsonValue(transferData.postDataReturn(req, user).traverse(),
-                    jsonTypeFactory.constructCollectionType(List.class, UserCard.class));
+            return readJsonValue(transferData.postDataReturn(req, user), List.class, UserCard.class);
         }
         // TODO: Remove later along with the generated service classes.
         else {
@@ -87,8 +86,7 @@ public class CerberCryptDAO extends BillingModuleDAO {
             req.setParam("objectId", 0);
             req.setParam("cinema", false);
 
-            return readJsonValue(transferData.postDataReturn(req, user).traverse(),
-                    jsonTypeFactory.constructCollectionType(List.class, CardPacket.class));
+            return readJsonValue(transferData.postDataReturn(req, user), List.class, CardPacket.class);
         } else {
             List<CardPacket> cardPackets = new ArrayList<>();
 

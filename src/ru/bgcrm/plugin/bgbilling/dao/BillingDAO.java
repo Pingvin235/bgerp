@@ -1,5 +1,7 @@
 package ru.bgcrm.plugin.bgbilling.dao;
 
+import java.util.Collection;
+
 import org.bgerp.app.exception.BGException;
 import org.bgerp.model.user.iface.UserAccount;
 import org.bgerp.util.xml.XMLUtils;
@@ -7,7 +9,7 @@ import org.w3c.dom.Document;
 import org.w3c.dom.Element;
 import org.w3c.dom.NodeList;
 
-import com.fasterxml.jackson.core.JsonParser;
+import com.fasterxml.jackson.databind.JsonNode;
 import com.fasterxml.jackson.databind.JavaType;
 import com.fasterxml.jackson.databind.ObjectMapper;
 import com.fasterxml.jackson.databind.type.TypeFactory;
@@ -32,9 +34,9 @@ public class BillingDAO {
     protected TransferData transferData;
 
     /** Converter of JSON response to POJO: {@code TypeTreeItem childItem = jsonMapper.convertValue(transferData.postDataReturn(req, user), TypeTreeItem.class);} */
-    protected ObjectMapper jsonMapper;
+    private ObjectMapper jsonMapper;
     /** Constructor of complex Java types parsed from JSON: {@code jsonTypeFactory.constructCollectionType(List.class, VoiceAccount.class))} */
-    protected TypeFactory jsonTypeFactory;
+    private TypeFactory jsonTypeFactory;
 
     public static String getVersion(User user, String billingId) {
         DBInfo dbInfo = DBInfoManager.getInstance().getDbInfoMap().get(billingId);
@@ -105,16 +107,45 @@ public class BillingDAO {
     }
 
     /**
-     * Silent wrapper around {@link ObjectMapper#readValue(JsonParser, Class)}, converts all exceptions there to unchecked BGException. Usage example: {@code List<VoiceAccount> result = readJsonValue(transferData.postDataReturn(req, user).traverse(),
-                jsonTypeFactory.constructCollectionType(List.class, VoiceAccount.class));}
+     * Converts a JSON node to the specified type, wrapping conversion exceptions in {@link BGException}.
+     * @param <T> the target type
+     * @param value the JSON node
+     * @param valueClass the target class
+     * @return the converted value
+     */
+    protected <T> T readJsonValue(JsonNode value, Class<T> valueClass) {
+        try {
+            return jsonMapper.convertValue(value, valueClass);
+        } catch (Exception e) {
+            throw new BGException(e);
+        }
+    }
+
+    /**
+     * Parses a JSON string into a node, wrapping parsing exceptions in {@link BGException}.
+     * @param value the JSON string
+     * @return the parsed JSON node
+     */
+    protected JsonNode readJsonValue(String value) {
+        try {
+            return jsonMapper.readTree(value);
+        } catch (Exception e) {
+            throw new BGException(e);
+        }
+    }
+
+    /**
+     * Converts a JSON node to a collection, wrapping conversion exceptions in {@link BGException}.
      * @param <T> the parsed type
-     * @param p the parser
-     * @param valueType the parsed type
+     * @param value the JSON node
+     * @param collectionClass the collection class
+     * @param elementClass the collection element class
      * @return the parsed value
      */
-    protected <T> T readJsonValue(JsonParser p, JavaType valueType) {
+    protected <T> T readJsonValue(JsonNode value, @SuppressWarnings("rawtypes") Class<? extends Collection> collectionClass, Class<?> elementClass) {
         try {
-            return jsonMapper.readValue(p, valueType);
+            JavaType valueType = jsonTypeFactory.constructCollectionType(collectionClass, elementClass);
+            return jsonMapper.convertValue(value, valueType);
         } catch (Exception e) {
             throw new BGException(e);
         }
