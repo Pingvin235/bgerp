@@ -102,6 +102,6 @@
 <script>
 	$(function()
 	{
-		$('#${contractTreeId} #treeTable td#limit').text( '${frd.limit}' );
+		$('#${contractTreeId} #treeTable td#limit').text('${frd.limit}');
 	})
 </script>

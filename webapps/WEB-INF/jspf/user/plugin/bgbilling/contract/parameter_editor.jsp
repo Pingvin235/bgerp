@@ -22,13 +22,13 @@
 			<input type="text" style="width:100%;" id="${focusFieldUiid}" class="mb1"
 					name="value" value="${u.escapeXml( form.param.value )}"
 					onkeypress="if ($$.keys.enterPressed(event)) { ${saveCommand} }"
-					onchange="$(this).attr( 'changed', '1')"/>
+					onchange="$(this).attr('changed', '1')"/>
 		</c:when>
 
 		<c:when test="${paramType eq 2}"> <!-- address -->
 			<script>
 				$(function() {
-					addAddressSearch( "#${parametersInfo}" );
+					addAddressSearch("#${parametersInfo}");
 				})
 			</script>
 
@@ -88,7 +88,7 @@
 
 		<c:when test="${paramType eq 3}"> <!-- email + subscriptions -->
 			<c:choose>
-				<c:when test="${dbInfo.getVersion().compareTo( '9.1' ) gt 0 }">
+				<c:when test="${dbInfo.getVersion().compareTo('9.1') gt 0 }">
 					<div class="mb1">
 						<c:set var="addButtonUiid" value="${u:uiid()}"/>
 						<table class="data hl">
@@ -120,7 +120,7 @@
 					<input type="hidden" name="eid" value="${frd.emails.eid}">
 				</c:otherwise>
 			</c:choose>
-			<c:if test="${dbInfo.getVersion().compareTo( '5.2' ) lt 0 }">
+			<c:if test="${dbInfo.getVersion().compareTo('5.2') lt 0 }">
 				Рассылки: <br/>
 				<c:set var="treeValueId" value="${u:uiid()}"/>
 				<ul id="${treeValueId}">

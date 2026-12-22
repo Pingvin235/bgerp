@@ -8,7 +8,7 @@
 <script>
 	$(function () {
 		const resize = function () {
-			$("${selectorTo}").css("height", $("${selectorSample}").height() + "px" );
+			$("${selectorTo}").css("height", $("${selectorSample}").height() + "px");
 		};
 		resize();
 		<c:if test="${not empty track}">

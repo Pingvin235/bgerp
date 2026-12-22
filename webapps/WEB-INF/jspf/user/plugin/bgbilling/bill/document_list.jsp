@@ -75,12 +75,12 @@
 
 							var setPayed = function( date )
 							{
-								var $dlg = $( "<div class=\"in-mt05\">\
+								var $dlg = $("<div class=\"in-mt05\">\
 									<input name=\"summa\" type=\"text\" placeholder=\"Сумма\" style=\"width: 100%;\" value=\"" + bill.summa + "\"/>\
 									<input name=\"comment\" type=\"text\" placeholder=\"Пароль\" style=\"width: 100%;\" value=\"Оплата по счёту " + bill.number + " от " + bill.date +  "\"/>\
 									<button type=\"button\" class=\"btn-grey\" id=\"ok\">OK</button>\
 									<button type=\"button\" class=\"btn-white ml1\" id=\"cancel\">Отмена</button>\
-								</div>" );
+								</div>");
 
 								if( date )
 								{
@@ -97,22 +97,22 @@
 									    }
 									});
 
-									$dlg.find( "button#ok" ).click( function()
+									$dlg.find("button#ok").click( function()
 									{
-										var summa = $dlg.find( "input[name=summa]" ).text();
-										var comment = $dlg.find( "input[name=comment]" ).text();
+										var summa = $dlg.find("input[name=summa]").text();
+										var comment = $dlg.find("input[name=comment]").text();
 										var ids = bill.id;
 
 										var url = '${urlSetPayed}&ids=' + ids + '&summa=' + summa + '&comment' + comment +'&date=' + date;
 										$$.ajax.post(url).done(() => {
-											$dlg.dialog( "close" );
+											$dlg.dialog("close");
 											${sendForm}
 										})
 									});
 
-									$dlg.find( "button#cancel" ).click( function()
+									$dlg.find("button#cancel").click( function()
 									{
-										$dlg.dialog( "close" );
+										$dlg.dialog("close");
 									});
 								}
 								else
@@ -132,7 +132,7 @@
 									of: this
 								});
 
-								var $row = $(this).closest( "tr" );
+								var $row = $(this).closest("tr");
 								bill = {
 									id: $row.find('td:eq(1)').text(),
 									number: $row.find('td:eq(3)').text(),
@@ -142,7 +142,7 @@
 
 								$datepickerHidden = $(this).next("input");
 
-								$(document).one( "click", function()
+								$(document).one("click", function()
 								{
 									$menu.hide();
 								});
@@ -169,10 +169,10 @@
 											},
 											afterShow: function( input, inst )
 											{
-												$(inst.dpDiv).css( 'left', (($(window).width() - $(inst.dpDiv).outerWidth()) / 2) + $(window).scrollLeft() + "px" );
-												$(inst.dpDiv).css( 'top', $('#${uiid}').parent().offset().top );
+												$(inst.dpDiv).css('left', (($(window).width() - $(inst.dpDiv).outerWidth()) / 2) + $(window).scrollLeft() + "px");
+												$(inst.dpDiv).css('top', $('#${uiid}').parent().offset().top);
 											}
-										}).datepicker( 'show' );
+										}).datepicker('show');
 									}
 									else
 									{

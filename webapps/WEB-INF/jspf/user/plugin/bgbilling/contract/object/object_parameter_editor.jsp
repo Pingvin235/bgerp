@@ -25,7 +25,7 @@
 				<c:when test="${parameter.typeId eq 4}"> <!-- address -->
 					<script>
 							$(function() {
-								addAddressSearch( "#${parametersInfo}" );
+								addAddressSearch("#${parametersInfo}");
 							})
 						</script>
 

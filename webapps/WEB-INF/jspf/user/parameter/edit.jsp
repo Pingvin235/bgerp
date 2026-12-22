@@ -11,7 +11,7 @@
 
 <c:if test="${parameter.configMap['encrypt'] eq 'encrypted'}">
 	<c:set var="encrypt" value="1"/>
-	<c:set var="confirmEncryptedParam" value="if( !confirm( 'Вы действительно хотите записать значение \n'+ this.value + '\n в параметр \n'+'${parameter.title}' ) )
+	<c:set var="confirmEncryptedParam" value="if (!confirm('Вы действительно хотите записать значение \n'+ this.value + '\n в параметр \n'+'${parameter.title}') )
 	{ $('#${uiid} input').removeAttr('onblurstop');
 	setTimeout( function(){ $('#${uiid} input').focus(); document.getSelection().removeAllRanges(); }, 0 ); return false; }"/>
 </c:if>
@@ -29,13 +29,13 @@
 
 	<%-- this special changed attribute is handled in some places, such as the wizard, to reload everything;
 		 save buttons are hidden in this case --%>
-	<c:set var="changeAttrs">onchange="$(this).attr( 'changed', '1');"</c:set>
+	<c:set var="changeAttrs">onchange="$(this).attr('changed', '1');"</c:set>
 	<c:set var="onEnter">onkeypress="if ($$.keys.enterPressed(event)) { ${saveCommand} }"</c:set>
 	<c:set var="saveOn" value="${u.maskEmpty(parameter.configMap.saveOn, 'editor')}"/>
 
 	<c:set var="onBlur" value=""/>
 	<c:if test="${saveOn eq 'focusLost'}">
-		<c:set var="onBlur">onBlur="if( $(this).attr('onblurstop') ){ return; }<c:if test="${empty encrypt}">if( $(this).attr( 'changed' ) == '1' )</c:if>{ ${saveCommand}; document.getSelection().removeAllRanges(); } <c:if test="${empty encrypt}">else { ${refreshCommand}  }</c:if>"</c:set>
+		<c:set var="onBlur">onBlur="if ($(this).attr('onblurstop') ){ return; }<c:if test="${empty encrypt}">if ($(this).attr('changed') == '1')</c:if>{ ${saveCommand}; document.getSelection().removeAllRanges(); } <c:if test="${empty encrypt}">else { ${refreshCommand}  }</c:if>"</c:set>
 		<c:set var="hideOkButton" value="1"/>
 	</c:if>
 
@@ -44,7 +44,7 @@
 			<c:when test="${parameter.type eq 'address'}">
 				<script>
 					$(function() {
-						addAddressSearch( "#${editFormId}" );
+						addAddressSearch("#${editFormId}");
 					})
 				</script>
 

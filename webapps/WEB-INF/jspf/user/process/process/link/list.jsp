@@ -5,7 +5,7 @@
 
 <c:set var="linkedObjects" value="['0'"/>
 <c:forEach var="item" items="${frd.list}">
-	<c:set var="linkedObjects">${linkedObjects},'${item.linkObjectType.replace(":", "-" )}-${item.linkObjectId}'</c:set>
+	<c:set var="linkedObjects">${linkedObjects},'${item.linkObjectType.replace(":", "-")}-${item.linkObjectId}'</c:set>
 </c:forEach>
 <c:set var="linkedObjects">${linkedObjects}]</c:set>
 

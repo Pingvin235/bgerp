@@ -28,10 +28,10 @@
 
 						<tr><td nowrap="nowrap">
 							${l.l('Country')}:<br>
-							<html:text property="addressCountryTitle" style="width: 180px;" onkeypress="addressSearchCountry( this, event );"/>&nbsp;
-							<ui:button type="clear" onclick="addressClearCountry( this );"/>
+							<html:text property="addressCountryTitle" style="width: 180px;" onkeypress="addressSearchCountry(this, event);"/>&nbsp;
+							<ui:button type="clear" onclick="addressClearCountry(this);"/>
 							<ui:button type="add" onclick="$$.ajax.loadContent('${url}');"/>
-							<ui:button type="out" onclick="addressSearchCountry( this );"/>
+							<ui:button type="out" onclick="addressSearchCountry(this);"/>
 						</td></tr>
 
 						<c:url var="url" value="/user/directory/address.do">
@@ -45,10 +45,10 @@
 
 						<tr><td nowrap="nowrap">
 							${l.l('City')}:<br>
-							<html:text property="addressCityTitle" style="width: 180px;" onkeypress="addressSearchCity( this, event );"/>&nbsp;
-							<ui:button type="clear" onclick="addressClearCity( this );"/>
-							<ui:button type="add" onclick="if ( '${form.param.addressCountryId}' == '' ) { alert('Выберите страну'); } else { $$.ajax.loadContent('${url}'); }"/>
-							<ui:button type="out" onclick="addressSearchCity( this );"/>
+							<html:text property="addressCityTitle" style="width: 180px;" onkeypress="addressSearchCity(this, event);"/>&nbsp;
+							<ui:button type="clear" onclick="addressClearCity(this);"/>
+							<ui:button type="add" onclick="if ('${form.param.addressCountryId}' == '') { alert('Выберите страну'); } else { $$.ajax.loadContent('${url}'); }"/>
+							<ui:button type="out" onclick="addressSearchCity(this);"/>
 						</td></tr>
 
 						<c:set var="selectTab" value="${form.param.selectTab}"/>
@@ -59,13 +59,13 @@
 						<tr><td nowrap="nowrap" style="padding: 0px;">
 							<table class="menu"><tr>
 							<c:set var="cl" value="nosel"/><c:if test="${selectTab eq 'street'}"><c:set var="cl" value="sel"/></c:if>
-							<td class="${cl}"><a href="#" onclick="$('#${formUiid} #selectTab').attr( 'value', 'street' ); $('#${formUiid} input[name=addressItemTitle]').attr( 'value', '' ); $$.ajax.loadContent($('#${formUiid}')[0]); return false;">${l.l('STREET')}</a></td>
+							<td class="${cl}"><a href="#" onclick="$('#${formUiid} #selectTab').attr('value', 'street'); $('#${formUiid} input[name=addressItemTitle]').attr('value', ''); $$.ajax.loadContent($('#${formUiid}')[0]); return false;">${l.l('STREET')}</a></td>
 
 							<c:set var="cl" value="nosel"/><c:if test="${selectTab eq 'area'}"><c:set var="cl" value="sel"/></c:if>
-							<td class="${cl}"><a href="#" onclick="$('#${formUiid} #selectTab').attr( 'value', 'area' ); $('#${formUiid} input[name=addressItemTitle]').attr( 'value', '' ); $$.ajax.loadContent($('#${formUiid}')[0]); return false;">${l.l('AREA')}</a></td>
+							<td class="${cl}"><a href="#" onclick="$('#${formUiid} #selectTab').attr('value', 'area'); $('#${formUiid} input[name=addressItemTitle]').attr('value', ''); $$.ajax.loadContent($('#${formUiid}')[0]); return false;">${l.l('AREA')}</a></td>
 
 							<c:set var="cl" value="nosel"/><c:if test="${selectTab eq 'quarter'}"><c:set var="cl" value="sel"/></c:if>
-							<td class="${cl}"><a href="#" onclick="$('#${formUiid} #selectTab').attr( 'value', 'quarter' ); $('#${formUiid} input[name=addressItemTitle]').attr( 'value', '' ); $$.ajax.loadContent($('#${formUiid}')[0]); return false;">${l.l('QUARTER')}</a></td>
+							<td class="${cl}"><a href="#" onclick="$('#${formUiid} #selectTab').attr('value', 'quarter'); $('#${formUiid} input[name=addressItemTitle]').attr('value', ''); $$.ajax.loadContent($('#${formUiid}')[0]); return false;">${l.l('QUARTER')}</a></td>
 							<td width="90%" style="border: 0px;">&nbsp;</td></tr></table>
 						</td></tr>
 
@@ -80,10 +80,10 @@
 						</c:url>
 
 						<tr><td nowrap="nowrap">
-							<html:text property="addressItemTitle" style="width: 180px;" onkeypress="addressSearchItem( this, event );"/>&nbsp;
-							<ui:button type="clear" onclick="addressClearItem( this );"/>
-							<ui:button type="add" onclick="if ( '${form.param.addressCityId}' == '' ) { alert('Выберите город'); } else { $$.ajax.loadContent('${url}'); }"/>
-							<ui:button type="out" onclick="addressSearchItem( this );"/>
+							<html:text property="addressItemTitle" style="width: 180px;" onkeypress="addressSearchItem(this, event);"/>&nbsp;
+							<ui:button type="clear" onclick="addressClearItem(this);"/>
+							<ui:button type="add" onclick="if ('${form.param.addressCityId}' == '') { alert('Выберите город'); } else { $$.ajax.loadContent('${url}'); }"/>
+							<ui:button type="out" onclick="addressSearchItem(this);"/>
 						</td></tr>
 
 						<c:if test="${selectTab eq 'street'}">
@@ -100,10 +100,10 @@
 							</c:url>
 							<tr><td nowrap="nowrap">
 								${l.l('House')}:<br>
-								<html:text property="addressHouse" style="width: 180px;" onkeypress="addressSearchHouse( this, event );"/>&nbsp;
-								<ui:button type="clear" onclick="addressClearHouse( this );"/>
-								<ui:button type="add" onclick="if ( '${form.param.addressItemId}' == '' ) { alert('${l.l('Choose a street')}'); } else { $$.ajax.loadContent('${url}'); }"/>
-								<ui:button type="out" onclick="if ( '${form.param.addressItemId}' == '' ) { alert('${l.l('Choose a street')}'); } else { addressSearchHouse( this ); }"/>
+								<html:text property="addressHouse" style="width: 180px;" onkeypress="addressSearchHouse(this, event);"/>&nbsp;
+								<ui:button type="clear" onclick="addressClearHouse(this);"/>
+								<ui:button type="add" onclick="if ('${form.param.addressItemId}' == '') { alert('${l.l('Choose a street')}'); } else { $$.ajax.loadContent('${url}'); }"/>
+								<ui:button type="out" onclick="if ('${form.param.addressItemId}' == '') { alert('${l.l('Choose a street')}'); } else { addressSearchHouse(this); }"/>
 							</td></tr>
 						</c:if>
 					</table>

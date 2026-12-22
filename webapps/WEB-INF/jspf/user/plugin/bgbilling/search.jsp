@@ -3,7 +3,7 @@
 
 <c:choose>
 	<c:when test="${mode eq 'items'}">
-		<c:if test="${empty allowedForms or allowedForms.contains( 'bgbilling-searchContract' ) }">
+		<c:if test="${empty allowedForms or allowedForms.contains('bgbilling-searchContract')}">
 			<li value="bgbilling-searchContract">Договор</li>
 		</c:if>
 	</c:when>

@@ -14,7 +14,7 @@
 			<c:param name="contractId" value="${form.param.contractId}"/>
 			<c:param name="moduleId" value="${form.param.moduleId}"/>
 		</c:url>
-		$tabs.tabs( "add", "${url}", "Реквизиты" );
+		$tabs.tabs("add", "${url}", "Реквизиты");
 
 		<c:url var="url" value="/user/plugin/bgbilling/proto/bill.do">
 			<c:param name="method" value="docTypeList"/>
@@ -22,7 +22,7 @@
 			<c:param name="contractId" value="${form.param.contractId}"/>
 			<c:param name="moduleId" value="${form.param.moduleId}"/>
 		</c:url>
-		$tabs.tabs( "add", "${url}", "Типы документов" );
+		$tabs.tabs("add", "${url}", "Типы документов");
 	})
 </script>
 

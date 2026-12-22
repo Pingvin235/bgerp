@@ -4,7 +4,7 @@
 <div style="padding-left: ${10 * level}px; width: inherit;">
 	<c:choose>
 		<c:when test="${not empty node.children}">
-			<span id="${node.id}_title" onclick="$(this.parentNode).find( '#' + ${node.id} + '_childs' ).toggle();">
+			<span id="${node.id}_title" onclick="$(this.parentNode).find('#' + ${node.id} + '_childs').toggle();">
 				<img border="0" src="/img/folder.gif" alt="Node"/>&nbsp;${node.title}
 			</span>
 			<div id="${node.id}_childs" style="display: none;">

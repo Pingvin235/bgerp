@@ -17,38 +17,28 @@
 
 <script>
 	 $(function() {
-		 var $tariffTabs = $( "#${uiid}" ).tabs( {spinner: '' , refreshButton: true} );
+		 var $tariffTabs = $("#${uiid}").tabs( {spinner: '' , refreshButton: true} );
 
 		 <c:url var="url" value="/user/plugin/bgbilling/proto/contractTariff.do">
 			<c:param name="method" value="contractTariffList"/>
 			<c:param name="billingId" value="${form.param.billingId}"/>
 			<c:param name="contractId" value="${form.param.contractId}"/>
 		</c:url>
-		$tariffTabs.tabs( "add", "${url}", "Глобальные тарифы" );
+		$tariffTabs.tabs("add", "${url}", "Глобальные тарифы");
 
 		<c:url var="url" value="/user/plugin/bgbilling/proto/contractTariff.do">
 			<c:param name="method" value="personalTariffList"/>
 			<c:param name="billingId" value="${form.param.billingId}"/>
 			<c:param name="contractId" value="${form.param.contractId}"/>
 		</c:url>
-		$tariffTabs.tabs( "add", "${url}", "Персональные тарифы" );
+		$tariffTabs.tabs("add", "${url}", "Персональные тарифы");
 
 		<c:url var="url" value="/user/plugin/bgbilling/proto/contractTariff.do">
 			<c:param name="method" value="tariffOptionList"/>
 			<c:param name="billingId" value="${form.param.billingId}"/>
 			<c:param name="contractId" value="${form.param.contractId}"/>
 		</c:url>
-		$tariffTabs.tabs( "add", "${url}", "Тарифные опции" );
-
-		<%--
-		<c:if test="${dbInfo.getVersion().compareTo( '9.2' ) lt 0 }">
-		  <c:url var="url" value="/user/plugin/bgbilling/proto/contractTariff.do">
-		  	<c:param name="method" value="groupTariffList"/>
-		  	<c:param name="billingId" value="${form.param.billingId}"/>
-		  	<c:param name="contractId" value="${form.param.contractId}"/>
-		  </c:url>
-		  $tariffTabs.tabs( "add", "${url}", "Группы тарифов" );
-		 </c:if> --%>
+		$tariffTabs.tabs("add", "${url}", "Тарифные опции");
 	 });
 </script>
 

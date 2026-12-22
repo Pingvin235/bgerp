@@ -13,7 +13,7 @@
 	<html:hidden property="contractId"/>
 
 	<c:set var="reload" value="$$.ajax.load(this.form, $('#${uiid}').parent())"/>
-	<c:set var="onclick">onclick="$(this).toggleClass( 'btn-blue btn-white' ); this.value = $(this).hasClass( 'btn-blue' ) ? 1 : 0; ${reload}"</c:set>
+	<c:set var="onclick">onclick="$(this).toggleClass('btn-blue btn-white'); this.value = $(this).hasClass('btn-blue') ? 1 : 0; ${reload}"</c:set>
 
 	<div style="white-space: nowrap;">
 		<button type="button" class="${form.param.showUsed eq '1' ? 'btn-blue' : 'btn-white'}"
@@ -22,7 +22,7 @@
 		<button type="button" class="${form.param.useFilter eq '1' ? 'btn-blue' : 'btn-white'} ml1"
 			name="useFilter" value="${form.param.useFilter}" ${onclick}>Фильтр по договору</button>
 
-		<c:if test="${ctxPluginManager.pluginMap.bgbilling.dbInfoManager.dbInfoMap[form.param.billingId].versionCompare( '5.2' ) ge 0}">
+		<c:if test="${ctxPluginManager.pluginMap.bgbilling.dbInfoManager.dbInfoMap[form.param.billingId].versionCompare('5.2') ge 0}">
 			<button type="button" class="${form.param.tariffGroupFilter eq '1' ? 'btn-blue' : 'btn-white'} ml1"
 				name="tariffGroupFilter" value="${form.param.tariffGroupFilter}" ${onclick}>Фильтр по группе тарифа</button>
 		</c:if>

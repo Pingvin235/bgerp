@@ -53,7 +53,7 @@
 	$(function () {
 		${typeChangedCode}
 
-		const $tabs = $( "#${tabsUiid}" ).tabs({ refreshButton: true });
+		const $tabs = $("#${tabsUiid}").tabs({ refreshButton: true });
 
 		<c:forEach items="${frd.list}" var="link">
 			<c:set var="billingId" value="${su.substringAfter( link.linkObjectType, ':')}"/>

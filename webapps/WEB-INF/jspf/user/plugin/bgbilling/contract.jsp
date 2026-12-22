@@ -28,7 +28,7 @@
 				<c:param name="billingId" value="${billingId}"/>
 				<c:param name="contractId" value="${contractId}"/>
 			</c:url>
-			$tabs.tabs( "add", "${url}", "Карточки" );
+			$tabs.tabs("add", "${url}", "Карточки");
 
 			<c:url var="url" value="/user/process/link.do">
 				<c:param name="method" value="linkedProcessList"/>
@@ -36,7 +36,7 @@
 				<c:param name="objectTitle" value="${contractTitle}"/>
 				<c:param name="id" value="${contractId}"/>
 			</c:url>
-			$tabs.tabs( "add", "${url}", "Процессы", "style='margin-left: 1em;'" );
+			$tabs.tabs("add", "${url}", "Процессы", "style='margin-left: 1em;'");
 
 			<c:set var="plugin" value="${ctxPluginManager.pluginMap.document}"/>
 			<c:if test="${not empty plugin}">
@@ -46,7 +46,7 @@
 					<c:param name="objectTitle" value="${contractTitle}"/>
 					<c:param name="objectId" value="${contractId}"/>
 				</c:url>
-				$tabs.tabs( 'add', "${url}", "Документы" );
+				$tabs.tabs('add', "${url}", "Документы");
 			</c:if>
 
 			<c:set var="plugin" value="${ctxPluginManager.pluginMap.getolt}"/>
@@ -57,7 +57,7 @@
 					<c:param name="contractId" value="${contractId}"/>
 					<c:param name="contractNumber" value="${contractTitle}"/>
 				</c:url>
-				$tabs.tabs( 'add', "${url}", "GetOLT" );
+				$tabs.tabs('add', "${url}", "GetOLT");
 			</c:if>
 		})
 	</script>

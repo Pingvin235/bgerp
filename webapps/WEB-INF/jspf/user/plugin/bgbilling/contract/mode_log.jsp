@@ -46,6 +46,6 @@
 <script>
 	$(function()
 	{
-		$("#${contractTreeId} #mode").text( ${frd.contractInfo.mode} == 0 ? "Кредит" : "Дебет" );
+		$("#${contractTreeId} #mode").text(${frd.contractInfo.mode} == 0 ? "Кредит" : "Дебет");
 	})
 </script>

@@ -29,7 +29,7 @@ Incoming variables:
 	</c:set>
 
 	<c:if test="${not empty rowExpression}">
-		<c:set var="headExpressionHtml" value="${rowExpression.getHead( 'html', headData )}"/>
+		<c:set var="headExpressionHtml" value="${rowExpression.getHead('html', headData)}"/>
 	</c:if>
 
 	<c:set var="aggregateValues" value="${frd.aggregateValues}"/>
@@ -123,13 +123,13 @@ Incoming variables:
 					</c:when>
 
 					<%-- TODO: This code should properly belong to BGBilling plugin --%>
-					<c:when test="${column.value.startsWith('linkObject:contract' ) or
+					<c:when test="${column.value.startsWith('linkObject:contract') or
 									column.value.startsWith('linkedObject:contract')}">
 						<c:forEach var="contractInfo" items="${col.split(',')}">
 							<c:set var="info" value="${contractInfo.split(':')}"/>
 							<c:choose>
 								<c:when test="${mob}">${info[2]}</c:when>
-								<c:otherwise><a href="#" onclick="$$.bgbilling.contract.open( '${info[0]}', '${info[1]}' ); return false;">${info[2]}</a></c:otherwise>
+								<c:otherwise><a href="#" onclick="$$.bgbilling.contract.open('${info[0]}', '${info[1]}'); return false;">${info[2]}</a></c:otherwise>
 							</c:choose>
 						</c:forEach>
 					</c:when>

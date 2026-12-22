@@ -30,10 +30,10 @@
 					<c:set var="flatFilterId" value="${u:uiid()}"/>
 
 					<script>
-						addCustomCitySearch( '#${cityFilterId}', '#${uiid} > input[name=param${filter.parameter.id}valueCityId]' );
-						addCustomQuarterSearch( '#${quarterFilterId}', '#${uiid} > input[name=param${filter.parameter.id}valueQuarterId]', '${cityIds}' );
-						addCustomStreetSearch( '#${streetFilterId}', '#${uiid} > input[name=param${filter.parameter.id}valueStreetId]' );
-						addCustomHouseSearch( '#${houseFilterId}', '#${uiid} > input[name=param${filter.parameter.id}valueStreetId]', '#${uiid} > input[name=param${filter.parameter.id}valueHouseId]' );
+						addCustomCitySearch('#${cityFilterId}', '#${uiid} > input[name=param${filter.parameter.id}valueCityId]');
+						addCustomQuarterSearch('#${quarterFilterId}', '#${uiid} > input[name=param${filter.parameter.id}valueQuarterId]', '${cityIds}');
+						addCustomStreetSearch('#${streetFilterId}', '#${uiid} > input[name=param${filter.parameter.id}valueStreetId]');
+						addCustomHouseSearch('#${houseFilterId}', '#${uiid} > input[name=param${filter.parameter.id}valueStreetId]', '#${uiid} > input[name=param${filter.parameter.id}valueHouseId]');
 					</script>
 
 					<table>

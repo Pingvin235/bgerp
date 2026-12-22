@@ -101,7 +101,7 @@
 						<td nowrap="nowrap">
 							<c:set var="linkedObjectType" value="${item.second}" scope="request" />
 							<c:choose>
-								<c:when test="${linkedObjectType.startsWith('customer' ) }">
+								<c:when test="${linkedObjectType.startsWith('customer')}">
 									${customerLinkRoleConfig.map[linkedObjectType]}
 								</c:when>
 								<c:otherwise>

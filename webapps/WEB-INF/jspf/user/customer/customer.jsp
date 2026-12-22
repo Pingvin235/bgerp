@@ -46,7 +46,7 @@
 								html += '<li value=\'' + this.id + '\'>' + this.title + '</li>';
 							});
 
-							$('#${mergeCustomersUiid} ul.drop' ).html( html );
+							$('#${mergeCustomersUiid} ul.drop').html( html );
 							$$.ui.combo.single.init( $('#${mergeCustomersUiid}') );
 						</c:set>
 						<button class="btn-white btn-small mr1" onclick="${script}" id="${mergeButtonUiid}">${l.l('Merge')}</button>
@@ -136,7 +136,7 @@
 
 			$contentDiv.data('onShow', function() {
 				const processesTabPos = 1;
-				if ($tabs.tabs("option", "active" ) === processesTabPos) {
+				if ($tabs.tabs("option", "active") === processesTabPos) {
 					$selector.find("ul > li").eq(processesTabPos).data("loaded", false);
 					$tabs.tabs("load", processesTabPos);
 				}

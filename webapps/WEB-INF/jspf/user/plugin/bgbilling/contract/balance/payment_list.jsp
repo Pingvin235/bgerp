@@ -14,7 +14,7 @@
 </c:url>
 
 <ui:button type="add" title="Добавить платёж" onclick="$$.ajax.load('${urlCreate}', $('#${uiid}').parent())"/>
-<c:set var="cashcheck" value="${ctxPluginManager.pluginMap.bgbilling.dbInfoManager.dbInfoMap[form.param.billingId].pluginSet.contains( 'ru.bitel.bgbilling.plugins.cashcheck' ) }"/>
+<c:set var="cashcheck" value="${ctxPluginManager.pluginMap.bgbilling.dbInfoManager.dbInfoMap[form.param.billingId].pluginSet.contains('ru.bitel.bgbilling.plugins.cashcheck')}"/>
 
 <table class="data hl mt1" id="${uiid}">
 	<tr>
@@ -63,7 +63,7 @@
 					<button class="btn-white btn-small" type="button" style="width:100%"
 							onclick="$('#${printCheckForm} input[name=paymentId]').val('${payment.id}');
 									 $('#${printCheckForm} input[name=clientCash]').val('${payment.sum}');
-									 $('#${printCheckForm}' ).dialog( 'open' );">Чек</button>
+									 $('#${printCheckForm}').dialog('open');">Чек</button>
 				</td>
 			</c:if>
 		</tr>

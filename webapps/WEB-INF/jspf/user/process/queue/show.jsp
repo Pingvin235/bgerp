@@ -18,11 +18,11 @@
 		// since the page pager UIID differs each time, override onShow
 		$contentDiv.data('onShow', function () {
 			$("#${uiid} button[name='pageControlRefreshButton']").click();
-			$$.debug( 'processQueue', 'refresh queue', $("#${uiid} button[name='pageControlRefreshButton']") );
+			$$.debug('processQueue', 'refresh queue', $("#${uiid} button[name='pageControlRefreshButton']"));
 			$$.shell.stateFragment(${queue.id});
 		});
 
-		$$.debug( 'processQueue', 'added onShow callback on ', $contentDiv );
+		$$.debug('processQueue', 'added onShow callback on ', $contentDiv);
 	});
 </script>
 

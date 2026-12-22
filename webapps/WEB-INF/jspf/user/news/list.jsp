@@ -61,7 +61,7 @@
 						[ <a title="${l.l('Delete')}" href="#" onclick="if (confirm('Удалить новость?')) $$.ajax.post('${urlDelete}').done(() => { ${showCode} }); return false;">X</a> ]
 
 						<c:if test="${not empty item.groupIds}">
-							<br/>${l.l('Groups')}: ${u.getObjectTitles( ctxUserGroupList, item.groupIds ) }
+							<br/>${l.l('Groups')}: ${u.getObjectTitles(ctxUserGroupList, item.groupIds)}
 						</c:if>
 					</span>
 				</td>

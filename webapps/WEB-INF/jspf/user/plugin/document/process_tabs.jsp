@@ -12,6 +12,6 @@
 			<c:param name="id" value="${process.id}" />
 		</c:url>
 
-	$tabs.tabs( 'add', "${url}", "Документы" );
+	$tabs.tabs('add', "${url}", "Документы");
 	</c:if>
 </c:if>

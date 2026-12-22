@@ -13,7 +13,7 @@
 			<c:param name="contractId" value="${form.param.contractId}"/>
 			<c:param name="moduleId" value="${form.param.moduleId}"/>
 		</c:url>
-		$tabs.tabs( "add", "${url}", "Карточки" );
+		$tabs.tabs("add", "${url}", "Карточки");
 
 		<c:url var="url" value="/user/plugin/bgbilling/proto/cerbercrypt.do">
 			<c:param name="method" value="cardPacketList"/>
@@ -21,7 +21,7 @@
 			<c:param name="contractId" value="${form.param.contractId}"/>
 			<c:param name="moduleId" value="${form.param.moduleId}"/>
 		</c:url>
-		$tabs.tabs( "add", "${url}", "Пакеты" );
+		$tabs.tabs("add", "${url}", "Пакеты");
 	})
 </script>
 

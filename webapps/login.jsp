@@ -33,7 +33,7 @@
 				{}
 				else {
 					alert("${l.l('BGERP will not work correctly in this browser!')}\n" +
-						  "${l.l('Supported browsers: Mozilla Firefox {} and newer, Google Chrome {} and newer, Safari {} and newer.', firefoxVersion, chromeVersion, safariVersion)}" );
+						  "${l.l('Supported browsers: Mozilla Firefox {} and newer, Google Chrome {} and newer, Safari {} and newer.', firefoxVersion, chromeVersion, safariVersion)}");
 				}
 			</c:if>
 		})

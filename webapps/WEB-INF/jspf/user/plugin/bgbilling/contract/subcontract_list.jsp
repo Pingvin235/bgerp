@@ -14,7 +14,7 @@
 			<c:forEach var="subContract" items="${frd.subContractList}" varStatus="status">
 				<tr>
 					<td align="center" >${status.index+1}</td>
-					<td width="100%">${subContract.getTitle() }</td>
+					<td width="100%">${subContract.getTitle()}</td>
 					<td align="center" nowrap="nowrap">
 						<button type="button" class="btn-white btn-small" onclick="$$.bgbilling.contract.open('${form.param.billingId}', '${subContract.getId()}'); return false;">Открыть</button>
 					</td>

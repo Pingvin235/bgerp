@@ -23,7 +23,7 @@
 </div>
 
 <script>
-	 $( "#${form.param.billingId}-${form.param.contractId}-printCheck-form" ).dialog({
+	 $("#${form.param.billingId}-${form.param.contractId}-printCheck-form").dialog({
 		 	disabled:true,
 			autoOpen: false,
 			height: 300,
@@ -48,10 +48,10 @@
 						.post(url)
 						.done((result) => alert("Напечатан чек на сумму "+ result.data.summa + "\n" + "сдача "+ result.data.submit))
 						.fail(() => alert("Внимание чек НЕ напечатан!"))
-					$(this).dialog( "close" );
+					$(this).dialog("close");
 				},
 				"Отмена": function() {
-					$( this ).dialog( "close" );
+					$(this).dialog("close");
 					alert("Внимание чек НЕ напечатан!");
 			}
 		}

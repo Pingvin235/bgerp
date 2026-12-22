@@ -18,23 +18,20 @@
 
 <c:set var="contractTreeId" value="bgbilling-${form.param.billingId}-${form.param.contractId}-tree"/>
 <script>
-	$(function()
-	{
+	$(function () {
 		var groups = "";
 
 		var $groups = $('#${uiid} .drop-list span.title');
-		$groups.each( function( i )
-		{
+		$groups.each(function (i) {
 			var text = $(this).text();
 
-			groups += "<div>" + $.trim( text.substring( 0, text.lastIndexOf( '(' ) ) );
-			if( index !== ($groups.length - 1) )
-			{
+			groups += "<div>" + $.trim(text.substring(0, text.lastIndexOf('(')));
+			if (index !== ($groups.length - 1)) {
 				groups += ", ";
 			}
 			groups += "</div>";
 		});
 
-		$('#${contractTreeId} #treeTable div#groups').html( groups );
+		$('#${contractTreeId} #treeTable div#groups').html(groups);
 	})
 </script>
