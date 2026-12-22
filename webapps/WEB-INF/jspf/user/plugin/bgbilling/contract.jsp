@@ -38,7 +38,7 @@
 			</c:url>
 			$tabs.tabs( "add", "${url}", "Процессы", "style='margin-left: 1em;'" );
 
-			<c:set var="plugin" value="${ctxPluginManager.pluginMap['document']}"/>
+			<c:set var="plugin" value="${ctxPluginManager.pluginMap.document}"/>
 			<c:if test="${not empty plugin}">
 				<c:url var="url" value="plugin/document/document.do">
 					<c:param name="scope" value="bgbilling-contract"/>
@@ -49,7 +49,7 @@
 				$tabs.tabs( 'add', "${url}", "Документы" );
 			</c:if>
 
-			<c:set var="plugin" value="${ctxPluginManager.pluginMap['getolt']}"/>
+			<c:set var="plugin" value="${ctxPluginManager.pluginMap.getolt}"/>
 			<c:if test="${not empty plugin}">
 				<c:url var="url" value="/user/plugin/getolt/getolt.do">
 					<c:param name="method" value="contractOnu"/>
@@ -123,7 +123,7 @@
 						<c:param name="method" value="createCustomerFromContract"/>
 						<c:param name="customerId" value="${customer.id}"/>
 						<c:param name="contractId" value="${contractId}"/>
-						<c:param name="billingId" value="${ctxPluginManager.pluginMap['bgbilling'].dbInfoManager.dbInfoMap[billingId].id}"/>
+						<c:param name="billingId" value="${ctxPluginManager.pluginMap.bgbilling.dbInfoManager.dbInfoMap[billingId].id}"/>
 					</c:url>
 
 					<button type="button" class="btn-grey btn-small" onclick="$$.ajax.post('${url}', {control: this}).done(() => $$.bgbilling.contract.open('${billingId}', ${contractId}))"
@@ -181,7 +181,7 @@
 				}); return false;">${empty value ? '...' : value}</a></b>
 			</u:sc></div>
 			<div>
-				Биллинг: <b>${ctxPluginManager.pluginMap['bgbilling'].dbInfoManager.dbInfoMap[billingId].title}</b>
+				Биллинг: <b>${ctxPluginManager.pluginMap.bgbilling.dbInfoManager.dbInfoMap[billingId].title}</b>
 			</div>
 			<div>
 				<c:url var="urlOpen" value="${url}">

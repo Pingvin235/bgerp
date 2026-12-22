@@ -2,7 +2,7 @@
 <%@ include file="/WEB-INF/jspf/taglibs.jsp"%>
 
 <c:set var="parametersInfo" value= "${form.param.billingId }-${form.param.contractId }-parameters-info"/>
-<c:set var="dbInfo" value="${ctxPluginManager.pluginMap['bgbilling'].dbInfoManager.dbInfoMap[form.param.billingId]}"/>
+<c:set var="dbInfo" value="${ctxPluginManager.pluginMap.bgbilling.dbInfoManager.dbInfoMap[form.param.billingId]}"/>
 
 <form action="/user/plugin/bgbilling/proto/contract.do" onsubmit="return false;" class="editorStopReload">
 	<c:set var="parameter" value="${frd.parameter}"/>

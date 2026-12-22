@@ -4,6 +4,6 @@
 <c:choose>
 	<c:when test="${linkedObjectType.startsWith('contract:')}">
 		<c:set var="billingId" value="${su.substringAfter( linkedObjectType, ':')}"/>
-		Договор:${ctxPluginManager.pluginMap['bgbilling'].dbInfoManager.dbInfoMap[billingId].title}
+		Договор:${ctxPluginManager.pluginMap.bgbilling.dbInfoManager.dbInfoMap[billingId].title}
 	</c:when>
 </c:choose>

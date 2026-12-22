@@ -6,7 +6,7 @@
 		<tr title="ID: ${item.linkObjectId}">
 			<td>${delButton}</td>
 			<c:set var="billingId" value="${su.substringAfter( item.linkObjectType, ':')}" scope="request"/>
-			<td>Договор:${ctxPluginManager.pluginMap['bgbilling'].dbInfoManager.dbInfoMap[billingId].title}</td>
+			<td>Договор:${ctxPluginManager.pluginMap.bgbilling.dbInfoManager.dbInfoMap[billingId].title}</td>
 
 			<c:set var="contractId" value="${item.linkObjectId}" scope="request"/>
 			<td><a href="#" onclick="$$.bgbilling.contract.open( '${billingId}', ${contractId} ); return false;">${item.linkObjectTitle}</a></td>
@@ -42,7 +42,7 @@
 		<tr title="ID: ${item.linkObjectId}">
 			<td>${delButton}</td>
 			<c:set var="billingId" value="${su.substringAfter( item.linkObjectType, ':')}"/>
-			<td>HelpDesk:${ctxPluginManager.pluginMap['bgbilling'].dbInfoManager.dbInfoMap[billingId].title}</td>
+			<td>HelpDesk:${ctxPluginManager.pluginMap.bgbilling.dbInfoManager.dbInfoMap[billingId].title}</td>
 			<td></td>
 		</tr>
 	</c:when>

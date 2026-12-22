@@ -23,7 +23,7 @@
 		</c:if>
 	</html:form>
 
-	<h2>Биллинг: ${ctxPluginManager.pluginMap['bgbilling'].dbInfoManager.dbInfoMap[billingId].title}</h2>
+	<h2>Биллинг: ${ctxPluginManager.pluginMap.bgbilling.dbInfoManager.dbInfoMap[billingId].title}</h2>
 
 	<table class="data hl">
 		<c:choose>

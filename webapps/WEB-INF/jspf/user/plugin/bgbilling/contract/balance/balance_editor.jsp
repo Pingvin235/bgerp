@@ -24,7 +24,7 @@
 		</c:if>
 		<ui:date-time name="date" value="${date}" styleClass="mr1"/>
 
-		<c:set var="dbInfo" value="${ctxPluginManager.pluginMap['bgbilling'].dbInfoManager.dbInfoMap[form.param.billingId]}"/>
+		<c:set var="dbInfo" value="${ctxPluginManager.pluginMap.bgbilling.dbInfoManager.dbInfoMap[form.param.billingId]}"/>
 		<c:if test="${dbInfo.pluginSet.contains('ru.bitel.bgbilling.plugins.cashcheck')}">
 			<c:set var="mode" value="${dbInfo.guiConfigValues.get('cashcheck.user.'.concat(ctxUser.login).concat('.checkbox.mode'))	}"/>
 			<c:if test="${empty mode}">

@@ -1,7 +1,7 @@
 <%@ page contentType="text/html; charset=UTF-8"%>
 <%@ include file="/WEB-INF/jspf/taglibs.jsp"%>
 
-<c:set var="plugin" value="${ctxPluginManager.pluginMap['bgbilling']}"/>
+<c:set var="plugin" value="${ctxPluginManager.pluginMap.bgbilling}"/>
 
 <c:forEach var="billing" items="${plugin.dbInfoManager.dbInfoList}">
 	<c:set var="id" value="bgbilling-${billing.id}"/>

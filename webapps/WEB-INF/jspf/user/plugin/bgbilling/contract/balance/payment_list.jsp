@@ -14,7 +14,7 @@
 </c:url>
 
 <ui:button type="add" title="Добавить платёж" onclick="$$.ajax.load('${urlCreate}', $('#${uiid}').parent())"/>
-<c:set var="cashcheck" value="${ctxPluginManager.pluginMap['bgbilling'].dbInfoManager.dbInfoMap[form.param.billingId].pluginSet.contains( 'ru.bitel.bgbilling.plugins.cashcheck' ) }"/>
+<c:set var="cashcheck" value="${ctxPluginManager.pluginMap.bgbilling.dbInfoManager.dbInfoMap[form.param.billingId].pluginSet.contains( 'ru.bitel.bgbilling.plugins.cashcheck' ) }"/>
 
 <table class="data hl mt1" id="${uiid}">
 	<tr>
