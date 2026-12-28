@@ -60,8 +60,8 @@
 	--%><div style="width: 50%;" class="pl1">
 			<h2>${l.l('Configuration')}</h2>
 			<div style="height: 500px;">
-				<c:set var="taUiid" value="${u:uiid()}"/>
-				<textarea id="${taUiid}" name="permsetConfig" style="width: 100%; height: 100%; resize: none;" wrap="off">${permset.config}</textarea>
+				<c:set var="uiidTa" value="${u:uiid()}"/>
+				<textarea id="${uiidTa}" name="permsetConfig" style="width: 100%; height: 100%; resize: none;" wrap="off">${permset.config}</textarea>
 			</div>
 		</div>
 	</div>
@@ -72,7 +72,7 @@
 <shell:state text="${l.l('Editor')}" help="kernel/setup.html#user-permission-set"/>
 
 <script>
-	$$.config.codeMirror('${taUiid}');
+	$$.config.codeMirror('${uiidTa}');
 </script>
 
 <%@ include file="/WEB-INF/jspf/layout_process.jsp"%>

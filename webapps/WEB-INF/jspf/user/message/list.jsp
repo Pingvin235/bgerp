@@ -3,15 +3,15 @@
 
 <%@ include file="list_call_reg.jsp"%>
 
-<c:set var="editorUiid" value="${u:uiid()}"/>
+<c:set var="uiidEditor" value="${u:uiid()}"/>
 
-<c:set var="formUiid" value="${u:uiid()}"/>
+<c:set var="uiidForm" value="${u:uiid()}"/>
 
-<html:form action="/user/message" styleId="${formUiid}" styleClass="in-mr05 pr05">
+<html:form action="/user/message" styleId="${uiidForm}" styleClass="in-mr05 pr05">
 	<input type="hidden" name="method" value="messageList"/>
 
 	<%-- used also in list_subjects.jsp --%>
-	<c:set var="script">$$.ajax.loadContent($('#${formUiid}'));</c:set>
+	<c:set var="script">$$.ajax.loadContent($('#${uiidForm}'));</c:set>
 
 	<ui:combo-single
 		name="typeId" value="${form.param.typeId}"
@@ -77,7 +77,7 @@
 	<div class="separator"/>
 </div>
 
-<div id="${editorUiid}" class="data-table">
+<div id="${uiidEditor}" class="data-table">
 	<%-- message is opened here --%>
 </div>
 

@@ -13,14 +13,14 @@
 	<c:set var="showTdId" value="${u:uiid()}"/>
 	<c:set var="editTdId" value="${u:uiid()}"/>
 
-	<c:set var="tabsUiid" value="${u:uiid()}"/>
+	<c:set var="uiidTabs" value="${u:uiid()}"/>
 
 	<script>
 		$(function()
 		{
 			$("#${editTdId}").hide();
 
-			const $tabs = $("#${tabsUiid}").tabs( {spinner: '' , refreshButton : true} );
+			const $tabs = $("#${uiidTabs}").tabs( {spinner: '' , refreshButton : true} );
 
 			<%-- параметры и отчёты - ниже в DIV ке --%>
 			<c:url var="url" value="/user/plugin/bgbilling/proto/contract.do">
@@ -81,7 +81,7 @@
 	<div class="in-table-cell nowrap in-pr1 mb05" id="${uiid}">
 		<div>ID: <b><a title="Открыть договор отдельно" href="#" onclick="$$.bgbilling.contract.open('${billingId}', ${contractId}); return false;">${contractId}</a></b></div>
 
-		<c:set var="customerSelectUiid" value="${u:uiid()}"/>
+		<c:set var="uiidCustomerSelect" value="${u:uiid()}"/>
 
 		<div style="width: 100%;" id="${showTdId}">
 			Контрагент:
@@ -99,7 +99,7 @@
 			<ui:button type="edit" styleClass="btn-small mr1"
 					onclick="$('#${showTdId}').hide(); $('#${editTdId}').show();
 							 buildOpenedCustomerList( $('#${editTdId}'), { id : '${customer.id}', title : '${u.escapeXml( customer.title )}' } );
-							 $$.ui.combo.single.init( $('#${customerSelectUiid}') )"
+							 $$.ui.combo.single.init( $('#${uiidCustomerSelect}') )"
 					title="Изменить контрагента"/>
 
 			<c:choose>
@@ -136,7 +136,7 @@
 		</div>
 
 		<div style="width: 100%;" id="${editTdId}">
-			<ui:combo-single id="${customerSelectUiid}" name="customerId" widthTextValue="15em" prefixText="Контрагент:"/>
+			<ui:combo-single id="${uiidCustomerSelect}" name="customerId" widthTextValue="15em" prefixText="Контрагент:"/>
 
 			<c:set var="changeCustomerScript">
 				bgbilling_changeContractCustomer($('#${editTdId}'), $('#${showTdId}').find('span'), '${billingId}', ${contractId}, '${contractTitle}').done(() => {
@@ -194,7 +194,7 @@
 	</div>
 
 	<c:if test="${not empty contract.title}">
-		<div id="${tabsUiid}">
+		<div id="${uiidTabs}">
 			<ul><%--
 			--%><li><a href='#params'>Параметры</a></li><%--
 			--%><li><a href='#reports'>Отчёты</a></li><%--

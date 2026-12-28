@@ -9,9 +9,9 @@ Incoming variables:
 <%-- generation table rows using JEXL --%>
 <c:set var="rowExpression" value="${queue.configMap.getConfig('ru.bgcrm.model.process.config.RowExpressionConfig')}"/>
 
-<c:set var="tableUiid" value="${u:uiid()}"/>
+<c:set var="uiidTable" value="${u:uiid()}"/>
 
-<table class="data" id="${tableUiid}">
+<table class="data" id="${uiidTable}">
 	<jsp:useBean id="headData" class="java.util.HashMap"/>
 
 	<c:set var="checkAll">

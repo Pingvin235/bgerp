@@ -29,14 +29,14 @@
 	</div>
 </form>
 
-<c:set var="tabsUiid" value="${u:uiid()}"/>
-<div id="${tabsUiid}">
+<c:set var="uiidTabs" value="${u:uiid()}"/>
+<div id="${uiidTabs}">
 	<ul></ul>
 </div>
 
 <script>
 	$(function() {
-		const $objectEditorTabs = $("#${tabsUiid}").tabs({refreshButton: true});
+		const $objectEditorTabs = $("#${uiidTabs}").tabs({refreshButton: true});
 
 		<c:url var="url" value="${form.requestURI}">
 			<c:param name="method" value="contractObjectParameterList"/>

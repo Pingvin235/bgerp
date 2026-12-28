@@ -17,13 +17,13 @@
 		<div class="w100p">
 			<h2>Тип</h2>
 
-			<c:set var="typeSelectUiid" value="${u:uiid()}"/>
+			<c:set var="uiidTypeSelect" value="${u:uiid()}"/>
 
 			<c:set var="onSelectCode">
-				$$.bgbilling.voice.accountTypeChanged('${typeSelectUiid}', ${ui.json(types)});
+				$$.bgbilling.voice.accountTypeChanged('${uiidTypeSelect}', ${ui.json(types)});
 			</c:set>
 
-			<ui:select-single id="${typeSelectUiid}" name="typeId" value="${account.typeId}" list="${types}"
+			<ui:select-single id="${uiidTypeSelect}" name="typeId" value="${account.typeId}" list="${types}"
 					onChange="${onSelectCode}" inputAttrs="${account.id gt 0 ? 'disabled' : ''}"
 					style="width: 100%;"/>
 

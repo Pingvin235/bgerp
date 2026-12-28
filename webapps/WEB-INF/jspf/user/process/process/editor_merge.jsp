@@ -6,8 +6,8 @@
 	<html:hidden property="id"/>
 	<input type="hidden" name="method" value="processMerge"/>
 
-	<c:set var="mergeProcessUiid" value="${u:uiid()}"/>
-	<ui:combo-single name="processId" id="${mergeProcessUiid}" style="width: 100%;"/>
+	<c:set var="uiidMergeProcess" value="${u:uiid()}"/>
+	<ui:combo-single name="processId" id="${uiidMergeProcess}" style="width: 100%;"/>
 
 	<script>
 		$(() => {
@@ -17,8 +17,8 @@
 				html += '<li value=\'' + this.id + '\'>' + this.title + '</li>';
 			});
 
-			$('#${mergeProcessUiid} ul.drop').html(html);
-			$$.ui.combo.single.init($('#${mergeProcessUiid}'));
+			$('#${uiidMergeProcess} ul.drop').html(html);
+			$$.ui.combo.single.init($('#${uiidMergeProcess}'));
 		})
 	</script>
 

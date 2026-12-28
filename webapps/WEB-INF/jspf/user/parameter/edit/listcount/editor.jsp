@@ -20,8 +20,8 @@ Incoming variables:
 						${l.l('Amount')}
 					</td>
 					<td>
-						<c:set var="addButtonUiid" value="${u:uiid()}"/>
-						<ui:button type="add" id="${addButtonUiid}" styleClass="btn-small" onclick="$$.param.listcount.addValue(this, ${parameter.multiple})" />
+						<c:set var="uiidAddButton" value="${u:uiid()}"/>
+						<ui:button type="add" id="${uiidAddButton}" styleClass="btn-small" onclick="$$.param.listcount.addValue(this, ${parameter.multiple})" />
 					</td>
 				</tr>
 				<c:forEach var="item" items="${listValues}">
@@ -37,9 +37,9 @@ Incoming variables:
 			</table>
 			<script>
 				<c:if test="${empty values}">
-					document.getElementById('${addButtonUiid}').click();
+					document.getElementById('${uiidAddButton}').click();
 				</c:if>
-				$$.param.listcount.toggleAddButton(document.getElementById('${addButtonUiid}'), ${parameter.multiple});
+				$$.param.listcount.toggleAddButton(document.getElementById('${uiidAddButton}'), ${parameter.multiple});
 			</script>
 		</u:sc>
 	</c:when>

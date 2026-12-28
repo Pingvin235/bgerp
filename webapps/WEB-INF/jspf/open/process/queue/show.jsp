@@ -22,7 +22,7 @@
 
 	<script>
 		$(function () {
-			const $dataTable = $('#${tableUiid}');
+			const $dataTable = $('#${uiidTable}');
 
 			$$.ui.tableRowHl($dataTable);
 

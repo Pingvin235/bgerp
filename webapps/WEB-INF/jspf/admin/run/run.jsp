@@ -2,8 +2,8 @@
 <%@ include file="/WEB-INF/jspf/taglibs.jsp"%>
 
 <p:check action="/admin/run:runClass">
-	<c:set var="runFormUiid" value="${u:uiid()}"/>
-	<html:form action="/admin/run" onsubmit="return false;" styleId="${runFormUiid}" style="display: inline-block;">
+	<c:set var="uiidRunForm" value="${u:uiid()}"/>
+	<html:form action="/admin/run" onsubmit="return false;" styleId="${uiidRunForm}" style="display: inline-block;">
 		<input type="hidden" name="method" value="runClass"/>
 		<input type="hidden" name="iface" value="runnable"/>
 

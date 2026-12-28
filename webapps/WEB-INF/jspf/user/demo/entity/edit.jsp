@@ -18,13 +18,13 @@
 			<input type="text" name="title" value="${entity.title}" class="w100p"/>
 		</div>
 		<%-- second line --%>
-		<c:set var="taUiid" value="${u:uiid()}"/>
+		<c:set var="uiidTa" value="${u:uiid()}"/>
 		<div style="flex-basis: 100%;">
 			<h2>Configuration</h2>
-			<textarea name="config" id="${taUiid}" rows="20" class="w100p">${entity.config}</textarea>
+			<textarea name="config" id="${uiidTa}" rows="20" class="w100p">${entity.config}</textarea>
 		</div>
 		<script>
-			$$.config.codeMirror('${taUiid}');
+			$$.config.codeMirror('${uiidTa}');
 		</script>
 	</div>
 

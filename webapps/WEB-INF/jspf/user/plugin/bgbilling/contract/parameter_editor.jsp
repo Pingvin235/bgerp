@@ -14,12 +14,12 @@
 	<input type="hidden" name="paramType" value="${form.param.paramType}"/>
 
 	<c:set var="saveCommand">$$.ajax.post(this.form).done(() => $$.ajax.load('${form.returnUrl}', $('#${parametersInfo}').parent()))</c:set>
-	<c:set var="focusFieldUiid" value="${u:uiid()}"/>
+	<c:set var="uiidFocusField" value="${u:uiid()}"/>
 
 	<c:set var="paramType" value="${form.param.paramType}"/>
 	<c:choose>
 		<c:when test="${paramType eq 1}"> <!-- text -->
-			<input type="text" style="width:100%;" id="${focusFieldUiid}" class="mb1"
+			<input type="text" style="width:100%;" id="${uiidFocusField}" class="mb1"
 					name="value" value="${u.escapeXml( form.param.value )}"
 					onkeypress="if ($$.keys.enterPressed(event)) { ${saveCommand} }"
 					onchange="$(this).attr('changed', '1')"/>
@@ -90,12 +90,12 @@
 			<c:choose>
 				<c:when test="${dbInfo.getVersion().compareTo('9.1') gt 0 }">
 					<div class="mb1">
-						<c:set var="addButtonUiid" value="${u:uiid()}"/>
+						<c:set var="uiidAddButton" value="${u:uiid()}"/>
 						<table class="data hl">
 							<tr>
 								<td width="50%">Email</td>
 								<td width="50%">Имя</td>
-								<td><ui:button type="add" id="${addButtonUiid}" styleClass="btn-small" onclick="$$.param.email.addValue(this)"/></td>
+								<td><ui:button type="add" id="${uiidAddButton}" styleClass="btn-small" onclick="$$.param.email.addValue(this)"/></td>
 							</tr>
 							<c:forEach var="item" items="${frd.emails.entityAttrEmail.contactList}">
 								<tr>
@@ -108,14 +108,14 @@
 						<c:if test="${empty frd.emails.entityAttrEmail.contactList}">
 							<script>
 								$(function() {
-									document.getElementById('${addButtonUiid}').click();
+									document.getElementById('${uiidAddButton}').click();
 								})
 							</script>
 						</c:if>
 					</div>
 				</c:when>
 				<c:otherwise>
-					<textarea name="emails" style="width:100%;" rows="4" id="${focusFieldUiid}">${frd.emails.getEmailsAsString()}</textarea>
+					<textarea name="emails" style="width:100%;" rows="4" id="${uiidFocusField}">${frd.emails.getEmailsAsString()}</textarea>
 					<div class="hint">Вводите каждый адрес с новой строки</div>
 					<input type="hidden" name="eid" value="${frd.emails.eid}">
 				</c:otherwise>
@@ -144,7 +144,7 @@
 		</c:when>
 
 		<c:when test="${paramType eq 6}"> <!-- date -->
-			<ui:date-time name="value" value="${form.param.value}" onChange="${saveCommand}" id="${focusFieldUiid}" styleClass="mr1"/>
+			<ui:date-time name="value" value="${form.param.value}" onChange="${saveCommand}" id="${uiidFocusField}" styleClass="mr1"/>
 			<c:set var="hideButtons" value="1"/>
 		</c:when>
 
@@ -182,7 +182,7 @@
 	</c:choose>
 
 	<script>
-		$$.ui.inputFocus("${focusFieldUiid}");
+		$$.ui.inputFocus("${uiidFocusField}");
 	</script>
 
 	<c:if test="${empty hideButtons}">

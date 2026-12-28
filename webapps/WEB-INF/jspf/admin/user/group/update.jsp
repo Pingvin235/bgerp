@@ -27,8 +27,8 @@
 	--%><div style="width: 50%;">
 			<h2>${l.l('Configuration')}</h2>
 			<div id="${uiidTo}">
-				<c:set var="taUiid" value="${u:uiid()}"/>
-				<textarea name="groupConfig" id="${taUiid}" style="width:100%; height: 100%; resize: none;" wrap="off">${group.config}</textarea>
+				<c:set var="uiidTa" value="${u:uiid()}"/>
+				<textarea name="groupConfig" id="${uiidTa}" style="width:100%; height: 100%; resize: none;" wrap="off">${group.config}</textarea>
 			</div>
 		</div>
 	</div>
@@ -59,6 +59,6 @@
 
 <script>
 	$(function () {
-		$$.config.codeMirror('${taUiid}');
+		$$.config.codeMirror('${uiidTa}');
 	})
 </script>

@@ -212,7 +212,7 @@
 								<html:form action="/user/parameter" styleId="1"><input type="hidden" value="1"/></html:form>
 
 								<u:sc>
-									<c:set var="paramLinkUiid" value="${u:uiid()}"/>
+									<c:set var="uiidParamLink" value="${u:uiid()}"/>
 
 									<html:form action="/user/parameter" styleId="${editFormId}">
 										<html:hidden property="objectType"/>
@@ -222,7 +222,7 @@
 										<input type="hidden" name="tableId" value="${tableId}"/>
 										<input type="hidden" name="paramId" value="${parameter.id}"/>
 
-										<a id="${paramLinkUiid}" href="#" onclick="$$.ajax.load($('#${editFormId}'), $('#${editDivId}')).done(() => { ${startEdit} }); return false;">
+										<a id="${uiidParamLink}" href="#" onclick="$$.ajax.load($('#${editFormId}'), $('#${editDivId}')).done(() => { ${startEdit} }); return false;">
 											<c:choose>
 												<c:when test="${empty valueTitle}">${l.l('undefined')}</c:when>
 												<c:otherwise>${valueTitle}</c:otherwise>
@@ -242,7 +242,7 @@
 										<c:set var="uiid" value="${u:uiid()}"/>
 										<ui:popup-menu id="${uiid}">${menuItems}</ui:popup-menu>
 
-										<script>$$.param.menuInit('${paramLinkUiid}', '${uiid}');</script>
+										<script>$$.param.menuInit('${uiidParamLink}', '${uiid}');</script>
 									</c:if>
 								</u:sc>
 							</c:otherwise>

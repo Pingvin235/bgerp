@@ -6,14 +6,14 @@
 <c:set var="message" scope="request" value="${frd.message}"/>
 <c:set var="config" value="${ctxSetup.getConfig('MessageTypeConfig')}"/>
 
-<c:set var="editorUiid" value="${u:uiid()}"/>
-<c:set var="typeComboUiid" value="${u:uiid()}"/>
+<c:set var="uiidEditor" value="${u:uiid()}"/>
+<c:set var="uiidTypeCombo" value="${u:uiid()}"/>
 
 <c:set var="typeChangedScript">
-	$$.message.editorTypeChanged('${editorUiid}', '${typeComboUiid}', '${uploadFormId}');
+	$$.message.editorTypeChanged('${uiidEditor}', '${uiidTypeCombo}', '${uploadFormId}');
 </c:set>
 
-<html:form action="/user/message" styleId="${editorUiid}" styleClass="editorStopReload">
+<html:form action="/user/message" styleId="${uiidEditor}" styleClass="editorStopReload">
 	<input type="hidden" name="method" value="processMessageUpdate"/>
 	<html:hidden property="processId"/>
 	<html:hidden property="id"/>
@@ -44,7 +44,7 @@
 				<c:set var="allowedTypeIds" value="${u.toIntegerSet(perm['allowedTypeIds'])}"/>
 
 				<ui:combo-single
-					id="${typeComboUiid}" name="typeId" widthTextValue="10em"
+					id="${uiidTypeCombo}" name="typeId" widthTextValue="10em"
 					value="${value}" disabled="${disable}" onChange="${typeChangedScript}">
 					<jsp:attribute name="valuesHtml">
 						<c:forEach var="item" items="${config.typeMap}">
@@ -76,7 +76,7 @@
 <c:forEach var="messageType" items="${config.typeMap.values()}">
 	<c:set var="editorJsp" value="${messageType.editorJsp}"/>
 	<c:if test="${not empty editorJsp}">
-		<html:form action="/user/message" styleId="${editorUiid}-${messageType.id}" styleClass="editorStopReload" style="display: none;">
+		<html:form action="/user/message" styleId="${uiidEditor}-${messageType.id}" styleClass="editorStopReload" style="display: none;">
 			<input type="hidden" name="method" value="${form.method eq 'processMessageCreateEdit' ? 'processMessageCreateUpdate' : 'processMessageUpdate'}"/>
 			<html:hidden property="processId"/>
 			<html:hidden property="id"/>

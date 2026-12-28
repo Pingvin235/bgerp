@@ -3,7 +3,7 @@
 
 <%--
 Incoming variables:
-        searchTabsUiid - ID of tab div with message
+        uiidSearchTabs - ID of tab div with message
 --%>
 <u:sc>
 	<table class="data mt05">

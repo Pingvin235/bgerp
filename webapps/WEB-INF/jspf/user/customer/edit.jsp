@@ -3,8 +3,8 @@
 
 <c:set var="customer" value="${frd.customer}"/>
 
-<c:set var="formUiid" value="${u:uiid()}"/>
-<html:form action="/user/customer" onsubmit="return false;" styleClass="center500 in-w100p" styleId="${formUiid}">
+<c:set var="uiidForm" value="${u:uiid()}"/>
+<html:form action="/user/customer" onsubmit="return false;" styleClass="center500 in-w100p" styleId="${uiidForm}">
 	<html:hidden property="id"/>
 	<input type="hidden" name="method" value="customerUpdate"/>
 
@@ -16,7 +16,7 @@
 
 	<h2>${l.l('Title pattern')}</h2>
 	<ui:combo-single name="titlePatternId" value="${customer.titlePatternId}" onChange="
-		var form = $('#${formUiid}')[0];
+		var form = $('#${uiidForm}')[0];
 		form.elements['title'].disabled = form.elements.titlePatternId.value!=-1;
 		form.elements['titlePattern'].disabled = form.elements.titlePatternId.value!=0;
 	">

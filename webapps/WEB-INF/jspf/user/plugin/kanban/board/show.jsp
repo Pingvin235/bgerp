@@ -10,15 +10,15 @@
 	<c:otherwise>
 		<c:set var="queue" value="${frd.queue}"/>
 
-		<c:set var="queueSelectUiid" value="${u:uiid()}"/>
-		<ui:combo-single id="${queueSelectUiid}"
+		<c:set var="uiidQueueSelect" value="${u:uiid()}"/>
+		<ui:combo-single id="${uiidQueueSelect}"
 			value="${queue.id}"
 			widthTextValue="18em"
 			prefixText="${l.l('Queue')}:"
 			list="${queues}"
 			onChange="$$.ajax.loadContent('/user/plugin/kanban/board.do?queueId=' + this.value, this)"/>
 
-		<shell:state moveSelector="#${queueSelectUiid}" help="plugin/pln/kanban#usage"/>
+		<shell:state moveSelector="#${uiidQueueSelect}" help="plugin/pln/kanban#usage"/>
 
 		<c:choose>
 			<c:when test="${empty queue}">

@@ -43,26 +43,26 @@
 			<form action="/user/message.do">
 				<input type="hidden" name="method" value="messageDelete"/>
 
-				<c:set var="menuUiid" value="${u:uiid()}"/>
-				<c:set var="selectedUiid" value="${u:uiid()}"/>
+				<c:set var="uiidMenu" value="${u:uiid()}"/>
+				<c:set var="uiidSelected" value="${u:uiid()}"/>
 
-				<ui:popup-menu id="${menuUiid}">
-					<li><a href="#" onclick="$$.table.select($('#${uiid}'), $('#${selectedUiid}'), 'all'); return false;"><i class="ti-check-box"></i> ${l.l("Select All")}</a></li>
-					<li><a href="#" onclick="$$.table.select($('#${uiid}'), $('#${selectedUiid}'), 'nothing'); return false;"><i class="ti-control-stop"></i> ${l.l("Deselect All")}</a></li>
-					<li><a href="#" onclick="$$.table.select($('#${uiid}'), $('#${selectedUiid}'), 'invert'); return false;"><i class="ti-control-shuffle"></i> ${l.l("Invert Selection")}</a></li>
+				<ui:popup-menu id="${uiidMenu}">
+					<li><a href="#" onclick="$$.table.select($('#${uiid}'), $('#${uiidSelected}'), 'all'); return false;"><i class="ti-check-box"></i> ${l.l("Select All")}</a></li>
+					<li><a href="#" onclick="$$.table.select($('#${uiid}'), $('#${uiidSelected}'), 'nothing'); return false;"><i class="ti-control-stop"></i> ${l.l("Deselect All")}</a></li>
+					<li><a href="#" onclick="$$.table.select($('#${uiid}'), $('#${uiidSelected}'), 'invert'); return false;"><i class="ti-control-shuffle"></i> ${l.l("Invert Selection")}</a></li>
 					<%-- script var is provided by parent JSP --%>
 					<li><a href="#" onclick="
-							if (!($('#${selectedUiid}').text() > 0) || !confirm('${l.l("Delete Selected")}?'))
+							if (!($('#${uiidSelected}').text() > 0) || !confirm('${l.l("Delete Selected")}?'))
 								return false;
 							$$.ajax.post($(this).closest('form')).done(() => { ${script} });
 							return false;
-						"><i class="ti-trash"></i> ${l.l('Delete Selected')} [<span id="${selectedUiid}"></span>]</a></li>
+						"><i class="ti-trash"></i> ${l.l('Delete Selected')} [<span id="${uiidSelected}"></span>]</a></li>
 				</ui:popup-menu>
 
 				<table class="data hl fixed-header" id="${uiid}">
 					<tr>
 						<td width="30">
-							<ui:button type="more" styleClass="btn-small" onclick="$$.ui.menuInit($(this), $('#${menuUiid}'), 'left', true);"/>
+							<ui:button type="more" styleClass="btn-small" onclick="$$.ui.menuInit($(this), $('#${uiidMenu}'), 'left', true);"/>
 						</td>
 						<c:if test="${form.param.typeId le 0}">
 							<td>${l.l('Type')}</td>
@@ -104,6 +104,6 @@
 	</c:choose>
 
 	<script>
-		$$.message.subjectTableInit('${uiid}', '${editorUiid}', '${selectedUiid}');
+		$$.message.subjectTableInit('${uiid}', '${uiidEditor}', '${uiidSelected}');
 	</script>
 </u:sc>

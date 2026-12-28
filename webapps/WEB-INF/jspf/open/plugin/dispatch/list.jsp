@@ -6,7 +6,7 @@
 	<div class="pl2 pr2">
 		<c:set var="config" value="${ctxSetup.getConfig('ru.bgcrm.plugin.dispatch.Config')}"/>
 
-		<table class="data" id="${tableUiid}">
+		<table class="data" id="${uiidTable}">
 			<tr>
 				<td width="40%">${l.l('Title')}</td>
 				<td width="60%">${l.l('Description')}</td>

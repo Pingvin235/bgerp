@@ -5,9 +5,9 @@
 <c:set var="user" value="${frd.user}" />
 <c:set var="grantedPermission" value="${frd.grantedPermission}" scope="request" />
 
-<c:set var="formUiid" value="${u:uiid()}"/>
+<c:set var="uiidForm" value="${u:uiid()}"/>
 
-<html:form action="/admin/user" styleId="${formUiid}">
+<html:form action="/admin/user" styleId="${uiidForm}">
 	<input type="hidden" name="method" value="userUpdate" />
 	<html:hidden property="id" />
 
@@ -87,14 +87,14 @@
 
 			<c:if test="${empty perm['configDisable']}">
 				<h2>${l.l('Configuration')}</h2>
-				<c:set var="taUiid" value="${u:uiid()}"/>
+				<c:set var="uiidTa" value="${u:uiid()}"/>
 
 				<u:sc>
 					<c:set var="uiid" value="${u:uiid()}"/>
 					<div id="${uiid}">
 						<c:set var="selectorSample" value="#${uiidMainBlock} > div:first > div:nth-of-type(2)"/>
 						<c:set var="selectorTo" value="#${uiid}"/>
-						<textarea id="${taUiid}" style="width: 100%; height: 100%; resize: none;" name="userConfig">${user.config}</textarea>
+						<textarea id="${uiidTa}" style="width: 100%; height: 100%; resize: none;" name="userConfig">${user.config}</textarea>
 						<%@ include file="/WEB-INF/jspf/same_height.jsp"%>
 					</div>
 				</u:sc>
@@ -113,7 +113,7 @@
 	<c:choose>
 		<c:when test="${form.id le 0}">
 			<button type="button" class="btn-grey" onclick="$$.ajax
-				.post($('#${formUiid}'))
+				.post($('#${uiidForm}'))
 				.done((result) => {
 					$$.ajax.loadContent(
 						'/admin/user.do?method=userGet&id=' + result.data.newUserId + '&returnUrl=' + encodeURIComponent('${form.returnUrl}'),
@@ -124,7 +124,7 @@
 		</c:when>
 		<c:otherwise>
 			<ui:button type="ok" onclick="$$.ajax
-				.post($('#${formUiid}'), {control: this})
+				.post($('#${uiidForm}'), {control: this})
 				.done(() => $$.ajax.loadContent('${form.returnUrl}', this))"/>
 		</c:otherwise>
 	</c:choose>
@@ -171,6 +171,6 @@
 
 <script>
 	$(function () {
-		$$.config.codeMirror('${taUiid}');
+		$$.config.codeMirror('${uiidTa}');
 	})
 </script>

@@ -13,24 +13,24 @@
 
 		<c:if test="${not empty patternList}">
 			<div style="width: 100%;">
-				<c:set var="selectUiid" value="${u:uiid()}"/>
-				<c:set var="saveUiid" value="${u:uiid()}"/>
-				<c:set var="streamUiid" value="${u:uiid()}"/>
-				<c:set var="dynamParamDivUiid" value="${u:uiid()}"/>
+				<c:set var="uiidSelect" value="${u:uiid()}"/>
+				<c:set var="uiidSave" value="${u:uiid()}"/>
+				<c:set var="uiidStream" value="${u:uiid()}"/>
+				<c:set var="uiidDynamParamDiv" value="${u:uiid()}"/>
 
 				<c:set var="onChangeCode">
-					var $selected = $('#${selectUiid}').find('li[selected]');
+					var $selected = $('#${uiidSelect}').find('li[selected]');
 					if( $selected.length > 0 )
 					{
-						$$.ajax.load('${form.requestURI}?method=additionalParameters&scope=${form.param.scope}&patternId=' + $selected.val(), $('#${dynamParamDivUiid}'));
+						$$.ajax.load('${form.requestURI}?method=additionalParameters&scope=${form.param.scope}&patternId=' + $selected.val(), $('#${uiidDynamParamDiv}'));
 
-						$('#${saveUiid}').toggle($selected.attr('save') == 'true');
-						$('#${streamUiid}').toggle($selected.attr('stream') == 'true');
+						$('#${uiidSave}').toggle($selected.attr('save') == 'true');
+						$('#${uiidStream}').toggle($selected.attr('stream') == 'true');
 					}
 				</c:set>
 
 				<ui:combo-single
-					id="${selectUiid}" name="patternId"
+					id="${uiidSelect}" name="patternId"
 					prefixText="Шаблон:" style="width: 100%;"
 					onChange="${onChangeCode}">
 					<jsp:attribute name="valuesHtml">
@@ -42,12 +42,12 @@
 			</div>
 		</c:if>
 
-		<div id ="${dynamParamDivUiid}" style="white-space: nowrap;">
+		<div id ="${uiidDynamParamDiv}" style="white-space: nowrap;">
 			<!-- additional parameter form is dynamically loaded here -->
 		</div>
 
 		<div class="pl1" style="white-space: nowrap;">
-			<button type="button" class="btn-green" id="${saveUiid}"
+			<button type="button" class="btn-green" id="${uiidSave}"
 				title="Сгенерировать документ с сохранением"
 				onclick="$$.ajax.post(this.form).done(() => $$.ajax.load('${form.requestUrl}', $('#${uiid}').parent()))"
 				style="display: none;">+</button>
@@ -60,7 +60,7 @@
 				window.open( formUrl(this.form) + '&responseType=stream' + debug, 'Print', 'menubar=1, scrollbars=1, height=800, width=800' );
 			</c:set>
 
-			<button type="button" class="btn-grey" id="${streamUiid}"
+			<button type="button" class="btn-grey" id="${uiidStream}"
 				title="Сгенерировать документ 'на лету', без сохранения"
 				onclick="${script}"
 				style="display: none;">=&gt;</button>

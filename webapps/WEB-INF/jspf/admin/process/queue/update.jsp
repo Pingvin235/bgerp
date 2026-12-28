@@ -2,9 +2,9 @@
 <%@ include file="/WEB-INF/jspf/taglibs.jsp"%>
 
 <c:set var="queue" value="${frd.queue}"/>
-<c:set var="formUiid" value="${u:uiid()}"/>
+<c:set var="uiidForm" value="${u:uiid()}"/>
 
-<html:form action="/admin/process/queue" styleId="${formUiid}" styleClass="center1020">
+<html:form action="/admin/process/queue" styleId="${uiidForm}" styleClass="center1020">
 	<input type="hidden" name="method" value="queueUpdate"/>
 
 	<u:sc>
@@ -45,8 +45,8 @@
 					<%@ include file="/WEB-INF/jspf/admin/config/version/versions.jsp"%>
 				</u:sc>
 			</h2>
-			<c:set var="taUiid" value="${u:uiid()}"/>
-			<textarea id="${taUiid}" name="config" class="layout-height-rest" style="width: 100%; resize: none;" wrap="off">${queue.config}</textarea>
+			<c:set var="uiidTa" value="${u:uiid()}"/>
+			<textarea id="${uiidTa}" name="config" class="layout-height-rest" style="width: 100%; resize: none;" wrap="off">${queue.config}</textarea>
 		</div>
 	</div>
 
@@ -74,7 +74,7 @@
 
 <script>
 	$(function () {
-		$$.config.codeMirror('${taUiid}');
+		$$.config.codeMirror('${uiidTa}');
 	})
 </script>
 

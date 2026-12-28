@@ -35,6 +35,6 @@
 		</c:url>
 
 		<button class="btn-grey" type="button"
-			onclick="$$.ajax.post('${url}').done(() => { $$.ajax.load('${form.requestUrl}', $('#${editorContainerUiid}').parent()) })">Прочитано</button>
+			onclick="$$.ajax.post('${url}').done(() => { $$.ajax.load('${form.requestUrl}', $('#${uiidEditorContainer}').parent()) })">Прочитано</button>
 	</div>
 </c:if>

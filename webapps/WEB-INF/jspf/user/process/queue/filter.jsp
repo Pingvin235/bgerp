@@ -26,10 +26,10 @@
 
 	<c:set var="uiidMoreButton" value="${u:uiid()}"/>
 	<c:set var="uiidMoreMenu" value="${u:uiid()}"/>
-	<c:set var="saveFilterFormUiid" value="${u:uiid()}"/>
-	<c:set var="savedFiltersFormsDivUiid" value="${u:uiid()}"/>
+	<c:set var="uiidSaveFilterForm" value="${u:uiid()}"/>
+	<c:set var="uiidSavedFiltersFormsDiv" value="${u:uiid()}"/>
 
-	<c:set var="addActionFormUiid" value="${u:uiid()}"/>
+	<c:set var="uiidAddActionForm" value="${u:uiid()}"/>
 
 	<jsp:useBean id="curdate" class="java.util.Date"/>
 
@@ -98,7 +98,7 @@
 				<li id="savedFilters" ${hideWhenFullFilter}><a onclick="delCounterFromPanel();">${l.l('Delete Counter from Panel')}</a></li>
 
 				<li id="${queue.id}-0" ${hideWhenSavedFilter}><a onclick="$$.process.queue.changed(1);">${l.l('Saved')}</a></li>
-				<li id="${queue.id}-0" ${hideWhenSavedFilter}><a onclick="$('#${saveFilterFormUiid}').css('display','');">${l.l('Save')}</a></li>
+				<li id="${queue.id}-0" ${hideWhenSavedFilter}><a onclick="$('#${uiidSaveFilterForm}').css('display','');">${l.l('Save')}</a></li>
 				<li id="${queue.id}-0" ${hideWhenSavedFilter}>
 					<a onclick="if( !confirm( '${l.l('Reset the full filter?')}' ) ){ return; }
 						$$.ajax.post('/user/process/queue.do?method=queueSavedFilterSet&queueId=${queue.id}&id=0&command=toFullFilter').done(() => {
@@ -114,11 +114,11 @@
 				<c:set var="script">
 					<c:choose>
 						<c:when test="${not empty processor.jsp}">
-							$('div[id*=${addActionFormUiid}]').hide();
-							$('#${addActionFormUiid}-${processor.id}').show().trigger('show');
+							$('div[id*=${uiidAddActionForm}]').hide();
+							$('#${uiidAddActionForm}-${processor.id}').show().trigger('show');
 						</c:when>
 						<c:otherwise>
-							$('#${addActionFormUiid}-${processor.id} #okButton').click();
+							$('#${uiidAddActionForm}-${processor.id} #okButton').click();
 						</c:otherwise>
 					</c:choose>
 				</c:set>
@@ -136,7 +136,7 @@
 	processors
 --%><div style="display: inline-block;">
 		<c:forEach var="processor" items="${queue.getProcessors('user')}">
-			<form action="/user/process/queue.do" id="${addActionFormUiid}-${processor.id}" style="display: none;" class="in-mb1-all">
+			<form action="/user/process/queue.do" id="${uiidAddActionForm}-${processor.id}" style="display: none;" class="in-mb1-all">
 				<input type="hidden" name="method" value="processor"/>
 				<input type="hidden" name="queueId" value="${queue.id}"/>
 				<input type="hidden" name="processorId" value="${processor.id}"/>
@@ -177,7 +177,7 @@
 		</c:forEach>
 	</div><%--
 	saving filter
---%><form action="/user/process/queue.do" style="display: none;" id="${saveFilterFormUiid}" class="mb1 mr1 in-mr05">
+--%><form action="/user/process/queue.do" style="display: none;" id="${uiidSaveFilterForm}" class="mb1 mr1 in-mr05">
 		<input type="hidden" name="method" value="queueSavedFilterSet"/>
 		<input type="hidden" name="queueId" value="${queue.id}"/>
 		<input type="hidden" name="command" value="add"/>

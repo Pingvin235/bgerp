@@ -3,9 +3,9 @@
 <%@ page contentType="text/html; charset=UTF-8"%>
 <%@ include file="/WEB-INF/jspf/taglibs.jsp"%>
 
-<c:set var="formUiid" value="${u:uiid()}"/>
+<c:set var="uiidForm" value="${u:uiid()}"/>
 
-<html:form action="/user/plugin/bgbilling/proto/bill" styleId="${formUiid}">
+<html:form action="/user/plugin/bgbilling/proto/bill" styleId="${uiidForm}">
 	<html:hidden property="method"/>
 	<html:hidden property="billingId"/>
 	<html:hidden property="moduleId"/>
@@ -23,7 +23,7 @@
 		</c:otherwise>
 	</c:choose>
 
-	<c:set var="sendForm">$$.ajax.load($('#${formUiid}'), $('#${formUiid}').parent());</c:set>
+	<c:set var="sendForm">$$.ajax.load($('#${uiidForm}'), $('#${uiidForm}').parent());</c:set>
 
 	<button type="button" class="${btnStyleBill}" onclick="this.form.mode.value='bill'; ${sendForm}">Счета</button>
 	<button type="button" class="ml1 ${btnStyleInvoice}" onclick="this.form.mode.value='invoice'; ${sendForm}">Счета-фактуры, акты</button>

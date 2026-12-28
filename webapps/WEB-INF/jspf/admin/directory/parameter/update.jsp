@@ -1,20 +1,20 @@
 <%@ page contentType="text/html; charset=UTF-8"%>
 <%@ include file="/WEB-INF/jspf/taglibs.jsp"%>
 
-<c:set var="formUiid" value="${u:uiid()}"/>
+<c:set var="uiidForm" value="${u:uiid()}"/>
 
-<c:set var="heightSampleUiid" value="${u:uiid()}"/>
-<c:set var="heightToUiid" value="${u:uiid()}"/>
+<c:set var="uiidHeightSample" value="${u:uiid()}"/>
+<c:set var="uiidHeightTo" value="${u:uiid()}"/>
 
 <c:set var="typeChangedScript">
-	$$.param.editorTypeChanged('${formUiid}', '${heightSampleUiid}', '${heightToUiid}');
+	$$.param.editorTypeChanged('${uiidForm}', '${uiidHeightSample}', '${uiidHeightTo}');
 </c:set>
 
 <%@ include file="/WEB-INF/jspf/admin/directory/directory.jsp"%>
 
 <c:set var="parameter" value="${frd.parameter}"/>
 
-<html:form action="/admin/directory" styleClass="center1020" styleId="${formUiid}">
+<html:form action="/admin/directory" styleClass="center1020" styleId="${uiidForm}">
 	<input type="hidden" name="method" value="parameterUpdate"/>
 	<html:hidden property="directoryId"/>
 
@@ -23,7 +23,7 @@
 			<h2>ID</h2>
 			<input type="text" name="id" value="${form.id}" disabled="disabled" style="width: 100%;"/>
 
-			<div id="${heightSampleUiid}">
+			<div id="${uiidHeightSample}">
 				<h2>${l.l('Title')}</h2>
 				<input type="text" name="title" style="width: 100%" value="${u.escapeXml( parameter.title )}"/>
 
@@ -56,7 +56,7 @@
 			<input type="text" name="comment" style="width: 100%" value="${u.escapeXml( parameter.comment )}"/>
 
 			<h2>${l.l('Configuration')}</h2>
-			<textarea id="${heightToUiid}" name="config" rows="7" style="width: 100%; resize:none;" wrap="off">${parameter.config}</textarea>
+			<textarea id="${uiidHeightTo}" name="config" rows="7" style="width: 100%; resize:none;" wrap="off">${parameter.config}</textarea>
 		</div>
 	</div>
 

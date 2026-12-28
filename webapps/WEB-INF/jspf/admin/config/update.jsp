@@ -7,9 +7,9 @@
 	<c:param name="returnUrl" value="${form.returnUrl}"/>
 </c:url>
 
-<c:set var="formUiid" value="${u:uiid()}"/>
+<c:set var="uiidForm" value="${u:uiid()}"/>
 
-<html:form action="/admin/config" styleId="${formUiid}">
+<html:form action="/admin/config" styleId="${uiidForm}">
 	<html:hidden property="method" value="update"/>
 
 	<c:set var="config" value="${frd.config}"/>
@@ -44,8 +44,8 @@
 						<%@ include file="/WEB-INF/jspf/admin/config/version/versions.jsp"%>
 					</u:sc>
 				</h2>
-				<c:set var="taUiid" value="${u:uiid()}"/>
-				<textarea id="${taUiid}" name="data" style="width: 100%;" rows="40">${config.data}</textarea>
+				<c:set var="uiidTa" value="${u:uiid()}"/>
+				<textarea id="${uiidTa}" name="data" style="width: 100%;" rows="40">${config.data}</textarea>
 			</div>
 		</div>
 	</div>
@@ -63,10 +63,10 @@
 		<c:if test="${allowedUpdate}">
 			<span style="float: right;">
 				<button type="button" class="btn-grey mr1"
-					onclick="$$.ajax.post(this).done(() => $$.ajax.load('${urlEdit}', $('#${formUiid}').parent()))"
+					onclick="$$.ajax.post(this).done(() => $$.ajax.load('${urlEdit}', $('#${uiidForm}').parent()))"
 					title="${l.l('Save without leaving editor')}">${l.l('Save')}</button>
 				<button type="button" class="btn-grey"
-					onclick="$$.ajax.load('${urlEdit}', $('#${formUiid}').parent());">${l.l('Restore')}</button>
+					onclick="$$.ajax.load('${urlEdit}', $('#${uiidForm}').parent());">${l.l('Restore')}</button>
 			</span>
 		</c:if>
 	</div>
@@ -75,5 +75,5 @@
 <shell:state text="${l.l('Editor')}" help="kernel/setup.html#config"/>
 
 <script>
-	$$.config.codeMirror('${taUiid}');
+	$$.config.codeMirror('${uiidTa}');
 </script>

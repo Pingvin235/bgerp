@@ -12,17 +12,17 @@
 			<li value="${id}">${l.l('FullText: Customer')}</li>
 		</c:set>
 		<c:set var="linkObjectForms" scope="request">
-			<c:set var="resultUiid" value="${u:uiid()}"/>
+			<c:set var="uiidResult" value="${u:uiid()}"/>
 
 			${linkObjectForms}
-			<form action="/user/plugin/fulltext/search.do" id="${id}" style="display: none;" onsubmit="$$.ajax.load(this, $('#${resultUiid}')); return false;">
+			<form action="/user/plugin/fulltext/search.do" id="${id}" style="display: none;" onsubmit="$$.ajax.load(this, $('#${uiidResult}')); return false;">
 				<input type="hidden" name="method" value="customerSearchProcessLink"/>
 				<input type="hidden" name="processId" value="${form.id}"/>
 
 				<ui:input-text style="width: 100%;" name="filter" placeholder="${l.l('Customer search string')}"
-					onChange="$$.ajax.load($(this).closest('form'), $('#${resultUiid}'))"/>
+					onChange="$$.ajax.load($(this).closest('form'), $('#${uiidResult}'))"/>
 
-				<div id="${resultUiid}"></div>
+				<div id="${uiidResult}"></div>
 			</form>
 		</c:set>
 	</c:if>

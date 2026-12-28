@@ -31,13 +31,13 @@
 				<u:sc>
 					<c:set var="uiid" value="${u:uiid()}"/>
 					<div>
-						<c:set var="mergeButtonUiid" value="${u:uiid()}"/>
-						<c:set var="mergeFormUiid" value="${u:uiid()}"/>
-						<c:set var="mergeCustomersUiid" value="${u:uiid()}"/>
+						<c:set var="uiidMergeButton" value="${u:uiid()}"/>
+						<c:set var="uiidMergeForm" value="${u:uiid()}"/>
+						<c:set var="uiidMergeCustomers" value="${u:uiid()}"/>
 
 						<c:set var="script">
-							$('#${mergeButtonUiid}').toggle();
-							$('#${mergeFormUiid}').toggle();
+							$('#${uiidMergeButton}').toggle();
+							$('#${uiidMergeForm}').toggle();
 
 							var customerList = openedObjectList( {'selected': ['customer-${customer.id}'], 'typesInclude' : ['customer'] } );
 
@@ -46,18 +46,18 @@
 								html += '<li value=\'' + this.id + '\'>' + this.title + '</li>';
 							});
 
-							$('#${mergeCustomersUiid} ul.drop').html( html );
-							$$.ui.combo.single.init( $('#${mergeCustomersUiid}') );
+							$('#${uiidMergeCustomers} ul.drop').html( html );
+							$$.ui.combo.single.init( $('#${uiidMergeCustomers}') );
 						</c:set>
-						<button class="btn-white btn-small mr1" onclick="${script}" id="${mergeButtonUiid}">${l.l('Merge')}</button>
+						<button class="btn-white btn-small mr1" onclick="${script}" id="${uiidMergeButton}">${l.l('Merge')}</button>
 
-						<div style="display:none" id="${mergeFormUiid}">
+						<div style="display:none" id="${uiidMergeForm}">
 							<form action="customer.do">
 								<input type="hidden" name="method" value="customerMerge"/>
 								<input type="hidden" name="customerId" value="${customer.id}"/>
 
 								${l.l('Merge with')}:
-								<ui:combo-single name="mergingCustomerId" id="${mergeCustomersUiid}"/>
+								<ui:combo-single name="mergingCustomerId" id="${uiidMergeCustomers}"/>
 
 								<button type="button" class="btn-grey ml1"
 									onclick="
@@ -73,7 +73,7 @@
 										$$.shell.removeCommandDiv('customer-'.concat(this.form.mergingCustomerId.value));
 										$$.ajax.loadContent('${form.requestUrl}', this);
 									})">OK</button>
-								<button type="button" class="btn-white ml05 mr1" onclick="$('#${mergeButtonUiid}').toggle(); $('#${mergeFormUiid}').toggle();">${l.l('Cancel')}</button>
+								<button type="button" class="btn-white ml05 mr1" onclick="$('#${uiidMergeButton}').toggle(); $('#${uiidMergeForm}').toggle();">${l.l('Cancel')}</button>
 							</form>
 						</div>
 					</div>

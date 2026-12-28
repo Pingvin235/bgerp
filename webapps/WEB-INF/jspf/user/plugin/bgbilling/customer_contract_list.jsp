@@ -1,16 +1,16 @@
 <%@ page contentType="text/html; charset=UTF-8"%>
 <%@ include file="/WEB-INF/jspf/taglibs.jsp"%>
 
-<c:set var="createButtonsUiid" value="${u:uiid()}"/>
-<c:set var="createContractUiid" value="${u:uiid()}"/>
+<c:set var="uiidCreateButtons" value="${u:uiid()}"/>
+<c:set var="uiidCreateContract" value="${u:uiid()}"/>
 
-<c:set var="tabsUiid" value="bgbilling-customerContractList-${customer.id}"/>
+<c:set var="uiidTabs" value="bgbilling-customerContractList-${customer.id}"/>
 
-<div id="${createButtonsUiid}">
-	<button type="button" class="btn-green" onclick="$('#${createButtonsUiid}').hide(); $('#${createContractUiid}').show();">Создать договор</button>
+<div id="${uiidCreateButtons}">
+	<button type="button" class="btn-green" onclick="$('#${uiidCreateButtons}').hide(); $('#${uiidCreateContract}').show();">Создать договор</button>
 </div>
 
-<html:form action="${form.requestURI}" style="display: none;" styleClass="in-table-cell nowrap in-pr05" styleId="${createContractUiid}">
+<html:form action="${form.requestURI}" style="display: none;" styleClass="in-table-cell nowrap in-pr05" styleId="${uiidCreateContract}">
 	<input type="hidden" name="method" value="contractCreate"/>
 	<input type="hidden" name="date" value="${currentDate}"/>
 	<html:hidden property="customerId"/>
@@ -21,7 +21,7 @@
 		<input type="text" name="title"/>
 	</div>
 
-	<c:set var="typeChangedCode" value="$$.bgbilling.contract.createTariff('${createContractUiid}')"/>
+	<c:set var="typeChangedCode" value="$$.bgbilling.contract.createTariff('${uiidCreateContract}')"/>
 
 	<div style="width: 50%;">
 		<ui:combo-single name="typeId" onChange="${typeChangedCode}" prefixText="Тип договора:" style="width: 100%;">
@@ -39,13 +39,13 @@
 		<ui:button type="ok" styleClass="ml1" onclick="
 			$$.bgbilling.contract
 				.create(this)
-				.done(() => $$.ajax.load('${form.requestUrl}', $('#${createContractUiid}').parent()))
+				.done(() => $$.ajax.load('${form.requestUrl}', $('#${uiidCreateContract}').parent()))
 		"/>
-		<ui:button type="cancel" styleClass="ml05" onclick="$('#${createContractUiid}').hide(); $('#${createButtonsUiid}').show();"/>
+		<ui:button type="cancel" styleClass="ml05" onclick="$('#${uiidCreateContract}').hide(); $('#${uiidCreateButtons}').show();"/>
 	</div>
 </html:form>
 
-<div id="${tabsUiid}" class="mt1">
+<div id="${uiidTabs}" class="mt1">
 	<ul></ul>
 </div>
 
@@ -53,7 +53,7 @@
 	$(function () {
 		${typeChangedCode}
 
-		const $tabs = $("#${tabsUiid}").tabs({ refreshButton: true });
+		const $tabs = $("#${uiidTabs}").tabs({ refreshButton: true });
 
 		<c:forEach items="${frd.list}" var="link">
 			<c:set var="billingId" value="${su.substringAfter( link.linkObjectType, ':')}"/>

@@ -6,9 +6,9 @@
 	<tr>
 		<c:if test="${empty form.param.inlineEditor}">
 			<td width="20px" valign="top">
-				<c:set var="formUiid" value="${u:uiid()}"/>
+				<c:set var="uiidForm" value="${u:uiid()}"/>
 
-				<html:form action="/user/directory/address" disabled="${disabled}" styleId="${formUiid}">
+				<html:form action="/user/directory/address" disabled="${disabled}" styleId="${uiidForm}">
 					<html:hidden property="method" value="address"/>
 
 					<html:hidden property="selectTab" styleId="selectTab"/>
@@ -59,13 +59,13 @@
 						<tr><td class="nowrap" style="padding: 0px;">
 							<table class="menu"><tr>
 							<c:set var="cl" value="nosel"/><c:if test="${selectTab eq 'street'}"><c:set var="cl" value="sel"/></c:if>
-							<td class="${cl}"><a href="#" onclick="$('#${formUiid} #selectTab').attr('value', 'street'); $('#${formUiid} input[name=addressItemTitle]').attr('value', ''); $$.ajax.loadContent($('#${formUiid}')[0]); return false;">${l.l('STREET')}</a></td>
+							<td class="${cl}"><a href="#" onclick="$('#${uiidForm} #selectTab').attr('value', 'street'); $('#${uiidForm} input[name=addressItemTitle]').attr('value', ''); $$.ajax.loadContent($('#${uiidForm}')[0]); return false;">${l.l('STREET')}</a></td>
 
 							<c:set var="cl" value="nosel"/><c:if test="${selectTab eq 'area'}"><c:set var="cl" value="sel"/></c:if>
-							<td class="${cl}"><a href="#" onclick="$('#${formUiid} #selectTab').attr('value', 'area'); $('#${formUiid} input[name=addressItemTitle]').attr('value', ''); $$.ajax.loadContent($('#${formUiid}')[0]); return false;">${l.l('AREA')}</a></td>
+							<td class="${cl}"><a href="#" onclick="$('#${uiidForm} #selectTab').attr('value', 'area'); $('#${uiidForm} input[name=addressItemTitle]').attr('value', ''); $$.ajax.loadContent($('#${uiidForm}')[0]); return false;">${l.l('AREA')}</a></td>
 
 							<c:set var="cl" value="nosel"/><c:if test="${selectTab eq 'quarter'}"><c:set var="cl" value="sel"/></c:if>
-							<td class="${cl}"><a href="#" onclick="$('#${formUiid} #selectTab').attr('value', 'quarter'); $('#${formUiid} input[name=addressItemTitle]').attr('value', ''); $$.ajax.loadContent($('#${formUiid}')[0]); return false;">${l.l('QUARTER')}</a></td>
+							<td class="${cl}"><a href="#" onclick="$('#${uiidForm} #selectTab').attr('value', 'quarter'); $('#${uiidForm} input[name=addressItemTitle]').attr('value', ''); $$.ajax.loadContent($('#${uiidForm}')[0]); return false;">${l.l('QUARTER')}</a></td>
 							<td width="90%" style="border: 0px;">&nbsp;</td></tr></table>
 						</td></tr>
 

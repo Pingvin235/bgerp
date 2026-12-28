@@ -7,13 +7,13 @@
 	<c:param name="returnUrl" value="${form.returnUrl}"/>
 </c:url>
 
-<c:set var="formUiid" value="${u:uiid()}"/>
+<c:set var="uiidForm" value="${u:uiid()}"/>
 
 <c:set var="properties" value="${frd.properties}"/>
 
-<c:set var="saveCommand" value="$$.ajax.post($('#${formUiid}'), {control: this}).done(() => $$.ajax.load('${form.requestUrl}', $('#${formUiid}').parent()));"/>
+<c:set var="saveCommand" value="$$.ajax.post($('#${uiidForm}'), {control: this}).done(() => $$.ajax.load('${form.requestUrl}', $('#${uiidForm}').parent()));"/>
 
-<html:form action="/admin/process" styleId="${formUiid}">
+<html:form action="/admin/process" styleId="${uiidForm}">
 	<input type="hidden" name="method" value="propertiesUpdate"/>
 	<input type="hidden" name="returnUrl" value="${form.returnUrl}"/>
 	<html:hidden property="id"/>
@@ -24,23 +24,23 @@
 	</u:sc>
 
 	<ul>
-		<li><a href="#${formUiid}-1">${l.l('Properties')}</a></li><%--
-	--%><li><a href="#${formUiid}-2">${l.l('Transition Matrix')}</a></li><%--
-	--%><li><a href="#${formUiid}-3">${l.l('Groups')}</a></li>
+		<li><a href="#${uiidForm}-1">${l.l('Properties')}</a></li><%--
+	--%><li><a href="#${uiidForm}-2">${l.l('Transition Matrix')}</a></li><%--
+	--%><li><a href="#${uiidForm}-3">${l.l('Groups')}</a></li>
 	</ul>
 
-	<div id="${formUiid}-1">
+	<div id="${uiidForm}-1">
 		<div class="in-table-cell in-va-top">
 			<div style="min-width: 350px; max-width: 350px;">
-				<c:set var="applyButtonUiid" value="${u:uiid()}"/>
+				<c:set var="uiidApplyButton" value="${u:uiid()}"/>
 
 				<h2>${l.l('Allowed Statuses')}</h2>
 				<ui:select-mult name="status"
 						showId="1" moveOn="true" style="width: 100%;"
 						list="${ctxProcessStatusList}" map="${ctxProcessStatusMap}" values="${properties.statusIds}"
-						onChange="document.getElementById('${applyButtonUiid}').style.display = 'block'"/>
+						onChange="document.getElementById('${uiidApplyButton}').style.display = 'block'"/>
 
-				<button id="${applyButtonUiid}" type="button" onclick="${saveCommand}" class="btn-grey mt1 w100p"
+				<button id="${uiidApplyButton}" type="button" onclick="${saveCommand}" class="btn-grey mt1 w100p"
 					style="${not empty properties.statusIds ? 'display: none;' : ''}">${l.l('Apply')}</button>
 
 				<c:if test="${not empty properties.statusIds}">
@@ -65,18 +65,18 @@
 						<%@ include file="/WEB-INF/jspf/admin/config/version/versions.jsp"%>
 					</u:sc>
 				</h2>
-				<c:set var="taUiid" value="${u:uiid()}"/>
-				<textarea id="${taUiid}" name="config" style="resize: none; width: 100%;" rows="40">${frd.config}</textarea>
+				<c:set var="uiidTa" value="${u:uiid()}"/>
+				<textarea id="${uiidTa}" name="config" style="resize: none; width: 100%;" rows="40">${frd.config}</textarea>
 			</div>
 		</div>
 	</div>
-	<div id="${formUiid}-2" style="min-height: 500px;">
+	<div id="${uiidForm}-2" style="min-height: 500px;">
 		<table class="data">
 			<tr>
 				<td>
 					<input type="checkbox"
 						title="${l.l('Select or deselect all')}"
-						onchange="$('#${formUiid}-2 input[name=checker]').prop('checked', this.checked).trigger('change');"/>
+						onchange="$('#${uiidForm}-2 input[name=checker]').prop('checked', this.checked).trigger('change');"/>
 					${l.l('status.From')}: &#8595; ${l.l('status.To')}: &#8594;
 				</td>
 				<c:forEach var="itemTo" items="${statusList}" varStatus="statusTo">
@@ -137,10 +137,10 @@
 			</c:forEach>
 		</table>
 	</div>
-	<div id="${formUiid}-3" style="height: 500px;" class="in-inline-block">
+	<div id="${uiidForm}-3" style="height: 500px;" class="in-inline-block">
 		<div style="width: 50%; height: 500px;">
 			<h2>${l.l('groups.creation')}</h2>
-			<div id="roleTabsBegin${formUiid}" class="layout-height-rest">
+			<div id="roleTabsBegin${uiidForm}" class="layout-height-rest">
 				<c:set var="groups" value="${properties.groups}"/>
 				<c:set var="hiddenName" value="beginGroupRole"/>
 				<%@ include file="groups_editor.jsp"%>
@@ -148,7 +148,7 @@
 		</div><%--
 	--%><div style="width: 50%; height: 500px;" class="pl1">
 			<h2>${l.l('groups.allowed')}</h2>
-			<div id="roleTabsAllowed${formUiid}" class="layout-height-rest">
+			<div id="roleTabsAllowed${uiidForm}" class="layout-height-rest">
 				<c:set var="groups" value="${properties.allowedGroups}"/>
 				<c:set var="hiddenName" value="allowedGroupRole"/>
 				<%@ include file="groups_editor.jsp"%>
@@ -161,18 +161,18 @@
 		<span style="float: right;">
 			<button type="button" class="btn-grey mr1" onclick="${saveCommand}"
 				title="${l.l('Save without leaving editor')}">${l.l('Save')}</button>
-			<button type="button" class="btn-grey" onclick="$$.ajax.load('${urlEdit}', $('#${formUiid}').parent())">${l.l('Restore')}</button>
+			<button type="button" class="btn-grey" onclick="$$.ajax.load('${urlEdit}', $('#${uiidForm}').parent())">${l.l('Restore')}</button>
 		</span>
 	</div>
 </html:form>
 
 <script>
-	$('#${formUiid}').tabs();
-	$("div#roleTabsBegin${formUiid}").tabs();
-	$("div#roleTabsAllowed${formUiid}").tabs();
+	$('#${uiidForm}').tabs();
+	$("div#roleTabsBegin${uiidForm}").tabs();
+	$("div#roleTabsAllowed${uiidForm}").tabs();
 
 	$(function () {
-		$$.config.codeMirror('${taUiid}');
+		$$.config.codeMirror('${uiidTa}');
 	})
 </script>
 

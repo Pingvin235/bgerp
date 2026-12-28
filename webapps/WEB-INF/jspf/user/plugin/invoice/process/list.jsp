@@ -34,8 +34,8 @@
 	<c:forEach var="item" items="${frd.list}" >
 		<tr>
 			<td>
-				<c:set var="menuUiid" value="${u:uiid()}"/>
-				<ui:popup-menu id="${menuUiid}">
+				<c:set var="uiidMenu" value="${u:uiid()}"/>
+				<ui:popup-menu id="${uiidMenu}">
 					<p:check action="/user/plugin/invoice/invoice:get">
 						<c:url var="url" value="${form.requestURI}">
 							<c:param name="method" value="get"/>
@@ -90,7 +90,7 @@
 						</li>
 					</p:check>
 				</ui:popup-menu>
-				<ui:button type="more" styleClass="btn-small" onclick="$$.ui.menuInit($(this), $('#${menuUiid}'), 'left', true);"/>
+				<ui:button type="more" styleClass="btn-small" onclick="$$.ui.menuInit($(this), $('#${uiidMenu}'), 'left', true);"/>
 			</td>
 			<td>${item.id}</td>
 			<td class="nowrap">${tu.format(item.dateFrom, 'ymd')} - ${tu.format(item.dateTo, 'ymd')}</td>

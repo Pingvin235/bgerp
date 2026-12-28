@@ -60,8 +60,8 @@
 				<td>
 					<c:if test="${allowedClose or allowedFinish}">
 						<u:sc>
-							<c:set var="menuUiid" value="${u:uiid()}"/>
-							<ui:popup-menu id="${menuUiid}">
+							<c:set var="uiidMenu" value="${u:uiid()}"/>
+							<ui:popup-menu id="${uiidMenu}">
 								<c:if test="${allowedClose}">
 									<c:url var="url" value="/user/plugin/bgbilling/proto/inet.do">
 										<c:param name="method" value="connectionClose"/>
@@ -94,7 +94,7 @@
 								</c:if>
 							</ui:popup-menu>
 
-							<ui:button type="more" styleClass="btn-small" onclick="$$.ui.menuInit($(this), $('#${menuUiid}'), 'left', true);"/>
+							<ui:button type="more" styleClass="btn-small" onclick="$$.ui.menuInit($(this), $('#${uiidMenu}'), 'left', true);"/>
 						</u:sc>
 					</c:if>
 				</td>

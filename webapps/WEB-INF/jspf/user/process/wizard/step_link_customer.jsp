@@ -2,7 +2,7 @@
 <%@ include file="/WEB-INF/jspf/taglibs.jsp"%>
 
 <c:set var="uiid" value="${u:uiid()}"/>
-<c:set var="inputUiid" value="${u:uiid()}"/>
+<c:set var="uiidInput" value="${u:uiid()}"/>
 
 <div id="${uiid}">
 	<c:set var="editCommand">
@@ -37,7 +37,7 @@
 			<div style="display: table-cell; width: 100%;">
 				<input type="text" name="title"
 						id="customerTitle"
-						style="width: 100%;" id="${inputUiid}"
+						style="width: 100%;" id="${uiidInput}"
 						value="${stepData.customer.title}"
 						onkeypress="if ($$.keys.enterPressed(event)) { ${sendFormCommand} }"/>
 			</div>

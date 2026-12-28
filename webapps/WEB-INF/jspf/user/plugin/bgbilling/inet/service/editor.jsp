@@ -26,15 +26,15 @@
 
 	<div class="in-table-cell in-pl1">
 		<div class="w100p">
-			<c:set var="typeSelectUiid" value="${u:uiid()}"/>
+			<c:set var="uiidTypeSelect" value="${u:uiid()}"/>
 
 			<c:set var="onSelectCode">
-				$$.bgbilling.inet.serviceTypeChanged('${typeSelectUiid}', ${ui.json(typeList)});
+				$$.bgbilling.inet.serviceTypeChanged('${uiidTypeSelect}', ${ui.json(typeList)});
 			</c:set>
 
 			<h2>Тип</h2>
 
-			<ui:select-single id="${typeSelectUiid}" name="typeId" value="${service.typeId}" list="${typeList}"
+			<ui:select-single id="${uiidTypeSelect}" name="typeId" value="${service.typeId}" list="${typeList}"
 				onChange="${onSelectCode}" inputAttrs="${service.id gt 0 ? 'disabled' : ''}"
 				style="width: 100%;"/>
 

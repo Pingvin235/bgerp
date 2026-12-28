@@ -6,12 +6,12 @@ Incoming variables:
 	frd.values - list of ParameterEmailValue
 --%>
 <u:sc>
-	<c:set var="addButtonUiid" value="${u:uiid()}"/>
+	<c:set var="uiidAddButton" value="${u:uiid()}"/>
 	<table class="data">
 		<tr>
 			<td width="50%">Email or ${l.l('Domain')}</td>
 			<td width="50%">${l.l('Name')}</td>
-			<td><ui:button type="add" id="${addButtonUiid}" styleClass="btn-small" onclick="$$.param.email.addValue(this)"/></td>
+			<td><ui:button type="add" id="${uiidAddButton}" styleClass="btn-small" onclick="$$.param.email.addValue(this)"/></td>
 		</tr>
 		<c:forEach var="item" items="${frd.values}">
 			<tr>
@@ -24,7 +24,7 @@ Incoming variables:
 	<c:if test="${empty frd.values}">
 		<script>
 			$(function() {
-				document.getElementById('${addButtonUiid}').click();
+				document.getElementById('${uiidAddButton}').click();
 			})
 		</script>
 	</c:if>

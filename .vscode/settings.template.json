@@ -27,6 +27,7 @@
         "pers",
         "servlet",
         "strikethrough",
-        "warnd"
+        "warnd",
+        "uiid"
     ]
 }

@@ -1,8 +1,8 @@
 <%@ page contentType="text/html; charset=UTF-8"%>
 <%@ include file="/WEB-INF/jspf/taglibs.jsp"%>
 
-<c:set var="formUiid" value="${u:uiid()}"/>
-<c:set var="editorContainerUiid" value="${u:uiid()}" scope="request"/>
+<c:set var="uiidForm" value="${u:uiid()}"/>
+<c:set var="uiidEditorContainer" value="${u:uiid()}" scope="request"/>
 
 <c:set var="tagConfig" value="${ctxSetup.getConfig('org.bgerp.model.msg.config.TagConfig')}"/>
 <c:set var="TAG_ATTACH_ID"><%=org.bgerp.model.msg.config.TagConfig.Tag.TAG_ATTACH_ID%></c:set>
@@ -14,7 +14,7 @@
 <c:set var="allowedTags" value="${ctxUser.checkPerm('/user/message:messageUpdateTags')}"/>
 
 <ui:when type="user">
-	<html:form action="${form.requestURI}" styleId="${formUiid}">
+	<html:form action="${form.requestURI}" styleId="${uiidForm}">
 		<html:hidden property="method"/>
 		<html:hidden property="processId"/>
 		<html:hidden property="linkProcess"/>
@@ -24,14 +24,14 @@
 				<c:param name="method" value="processMessageCreateEdit"/>
 				<c:param name="areaId" value="process-message-add"/>
 				<c:param name="processId" value="${form.param.processId}"/>
-				<c:param name="returnChildUiid" value="${editorContainerUiid}"/>
+				<c:param name="returnChildUiid" value="${uiidEditorContainer}"/>
 				<c:param name="returnUrl" value="${form.requestUrl}"/>
 			</c:url>
-			<ui:button type="add" onclick="$$.ajax.load('${url}', $('#${editorContainerUiid}'))" styleClass="mr1" />
+			<ui:button type="add" onclick="$$.ajax.load('${url}', $('#${uiidEditorContainer}'))" styleClass="mr1" />
 		</p:check>
 
 		<html:hidden property="attach"/>
-		<c:set var="sendCommand">$$.ajax.load($('#${formUiid}')[0], $('#${formUiid}').parent())</c:set>
+		<c:set var="sendCommand">$$.ajax.load($('#${uiidForm}')[0], $('#${uiidForm}').parent())</c:set>
 
 		<ui:combo-single name="tagId" value="${form.param.tagId}" onChange="${sendCommand}" widthTextValue="10em">
 			<jsp:attribute name="valuesHtml">
@@ -61,15 +61,15 @@
 		</div>
 	</html:form>
 
-	<div id="${editorContainerUiid}"></div>
+	<div id="${uiidEditorContainer}"></div>
 </ui:when>
 
 <c:set var="config" value="${ctxSetup.getConfig('MessageTypeConfig')}"/>
 
-<c:set var="messagesUiid" value="${u:uiid()}"/>
-<div class="mt1" id='${messagesUiid}'>
+<c:set var="uiidMessages" value="${u:uiid()}"/>
+<div class="mt1" id='${uiidMessages}'>
 	<c:forEach var="message" items="${frd.list}" varStatus="status">
-		<c:set var="messageTextUiid" value="${u:uiid()}"/>
+		<c:set var="uiidMessageText" value="${u:uiid()}"/>
 
 		<c:set var="style" value=""/>
 		<c:if test="${form.param.markMessageId eq message.id }">
@@ -104,7 +104,7 @@
 									</c:url>
 									style="cursor: pointer;"
 									title="${l.l('Unpin')}"
-									onclick="$$.ajax.post('${url}').done(() => $$.ajax.load('${form.requestUrl}', document.getElementById('${formUiid}').parentElement))"; return false;
+									onclick="$$.ajax.post('${url}').done(() => $$.ajax.load('${form.requestUrl}', document.getElementById('${uiidForm}').parentElement))"; return false;
 								</c:if>
 							</c:set>
 							<span ${spanAttrs} class="process-message-tag ti-pin-alt"></span>
@@ -168,26 +168,26 @@
 					</c:choose>
 				</td>
 				<td width="30px" style="white-space: nowrap;">
-					<c:set var="actionButtonUiid" value="${u:uiid()}"/>
+					<c:set var="uiidActionButton" value="${u:uiid()}"/>
 					<%-- previous td with message header --%>
-					<c:set var="actionButtonHideArea">$('#${actionButtonUiid}').closest('td').prev()</c:set>
-					<c:set var="actionButtonStartEdit">.show(); $('#${actionButtonUiid}').parent().find('>button').hide(); ${actionButtonHideArea}.hide(); return false;</c:set>
-					<c:set var="actionButtonCancelEdit">$(this.form).hide(); $('#${actionButtonUiid}').parent().find('>button').show(); ${actionButtonHideArea}.show();</c:set>
+					<c:set var="actionButtonHideArea">$('#${uiidActionButton}').closest('td').prev()</c:set>
+					<c:set var="actionButtonStartEdit">.show(); $('#${uiidActionButton}').parent().find('>button').hide(); ${actionButtonHideArea}.hide(); return false;</c:set>
+					<c:set var="actionButtonCancelEdit">$(this.form).hide(); $('#${uiidActionButton}').parent().find('>button').show(); ${actionButtonHideArea}.show();</c:set>
 
-					<c:set var="linkFormUiid" value="${u:uiid()}"/>
-					<html:form action="${form.requestURI}" styleId="${linkFormUiid}" style="display: none;" onsubmit="return false;">
+					<c:set var="uiidLinkForm" value="${u:uiid()}"/>
+					<html:form action="${form.requestURI}" styleId="${uiidLinkForm}" style="display: none;" onsubmit="return false;">
 						<input type="hidden" name="method" value="messageUpdateProcess"/>
 						<input type="hidden" name="id" value="${message.id}"/>
 
 						<c:set var="command">
 							if (confirm('${l.l('Link the message to the process?')}'))
 								$$.ajax.post(this).done(() => {
-									$$.ajax.load('${form.requestUrl}', $('#${messagesUiid}').parent());
+									$$.ajax.load('${form.requestUrl}', $('#${uiidMessages}').parent());
 								});
 						</c:set>
 
-						<c:set var="targetProcessUiid" value="${u:uiid()}"/>
-						<ui:combo-single name="processId" id="${targetProcessUiid}" style="width: 100%;"/>
+						<c:set var="uiidTargetProcess" value="${u:uiid()}"/>
+						<ui:combo-single name="processId" id="${uiidTargetProcess}" style="width: 100%;"/>
 
 						<c:set var="actionButtonStartEditMerge">
 							const processList = openedObjectList({'typesInclude' : ['process']});
@@ -196,21 +196,21 @@
 								html += '<li value=\'' + this.id + '\'>' + this.title + '</li>';
 							});
 
-							$('#${targetProcessUiid} ul.drop').html(html);
-							$$.ui.combo.single.init($('#${targetProcessUiid}'));
+							$('#${uiidTargetProcess} ul.drop').html(html);
+							$$.ui.combo.single.init($('#${uiidTargetProcess}'));
 						</c:set>
 
 						<%@ include file="editor_buttons.jsp"%>
 					</html:form>
 
-					<c:set var="tagFormUiid" value="${u:uiid()}"/>
-					<html:form action="${form.requestURI}" styleId="${tagFormUiid}" style="display: none;" onsubmit="return false;">
+					<c:set var="uiidTagForm" value="${u:uiid()}"/>
+					<html:form action="${form.requestURI}" styleId="${uiidTagForm}" style="display: none;" onsubmit="return false;">
 						<input type="hidden" name="method" value="messageUpdateTags"/>
 						<input type="hidden" name="id" value="${message.id}"/>
 
 						<ui:select-mult list="${tagConfig.tagList}" values="${messageTagIds}" name="tagId"/>
 
-						<c:set var="command">$$.ajax.post(this).done(() => { $$.ajax.load('${form.requestUrl}', $('#${messagesUiid}').parent()) });</c:set>
+						<c:set var="command">$$.ajax.post(this).done(() => { $$.ajax.load('${form.requestUrl}', $('#${uiidMessages}').parent()) });</c:set>
 
 						<%@ include file="editor_buttons.jsp"%>
 					</html:form>
@@ -220,9 +220,9 @@
 						<c:param name="id" value="${message.id}"/>
 					</c:url>
 
-					<c:set var="menuUiid" value="${u:uiid()}"/>
-					<ui:popup-menu id="${menuUiid}" style="display: inline-block;">
-						<li><a href="#" onclick="$$.message.lineBreak(this, '${messageTextUiid}'); return false;">
+					<c:set var="uiidMenu" value="${u:uiid()}"/>
+					<ui:popup-menu id="${uiidMenu}" style="display: inline-block;">
+						<li><a href="#" onclick="$$.message.lineBreak(this, '${uiidMessageText}'); return false;">
 							<i class="ti-check" style="display: none;"></i>
 							${l.l('Toggle line breaks')}
 						</a></li>
@@ -237,26 +237,26 @@
 									</c:url>
 									<li><a href="#" onclick="
 										$$.ajax.post('${url}').done(() => {
-											$$.ajax.load('${form.requestUrl}', $('#${formUiid}').parent());
+											$$.ajax.load('${form.requestUrl}', $('#${uiidForm}').parent());
 										});
 										return false;
 									"><i class="ti-pin-alt"></i>&nbsp;${l.l('Pin')}</a></li>
 								</c:if>
 
-								<li><a href="#" onclick="$('#${tagFormUiid}')${actionButtonStartEdit}">${l.l('Tags')}</a></li>
+								<li><a href="#" onclick="$('#${uiidTagForm}')${actionButtonStartEdit}">${l.l('Tags')}</a></li>
 							</c:if>
 
 							<c:if test="${messageType.readable and message.read and ctxUser.checkPerm('/user/message:messageUpdateRead')}">
 								<li><a href="#" onclick="
 									$$.ajax.post('${urlRead}&value=0').done(() => {
-										$$.ajax.load('${form.requestUrl}', $('#${editorContainerUiid}').parent());
+										$$.ajax.load('${form.requestUrl}', $('#${uiidEditorContainer}').parent());
 									});
 									">${l.l('Mark as unread')}</a></li>
 							</c:if>
 							<li>
 								<a href="#">${l.l('Change process to')}</a>
 								<ul>
-									<li><a href="#" onclick="${actionButtonStartEditMerge} $('#${linkFormUiid}')${actionButtonStartEdit}">${l.l('Another existing')}</a></li>
+									<li><a href="#" onclick="${actionButtonStartEditMerge} $('#${uiidLinkForm}')${actionButtonStartEdit}">${l.l('Another existing')}</a></li>
 
 									<c:if test="${messageType.processChangeSupport}">
 										<c:forTokens items = " ,processDepend,processMade,processLink" delims = "," var = "linkType">
@@ -293,14 +293,14 @@
 							<c:if test="${message.incoming and messageType.answerSupport}">
 								<c:url var="urlAnswer" value="${form.requestURI}">
 									<c:param name="method" value="processMessageCreateEdit"/>
-									<c:param name="returnChildUiid" value="${editorContainerUiid}"/>
+									<c:param name="returnChildUiid" value="${uiidEditorContainer}"/>
 									<c:param name="returnUrl" value="${form.requestUrl}"/>
 									<c:param name="processId" value="${message.processId}"/>
 									<c:param name="replyToId" value="${message.id}"/>
 								</c:url>
 
 								<c:set var="answerCommand" value="$$.ajax
-										.load('${urlAnswer}', $('#${editorContainerUiid}'))
+										.load('${urlAnswer}', $('#${uiidEditorContainer}'))
 										.done(function () {$(window).scrollTop(150)});"/>
 
 								<li><a href="#" onclick="${answerCommand}return false;">${l.l('Replay')}</a></li>
@@ -312,12 +312,12 @@
 										<c:param name="method" value="processMessageEdit"/>
 										<c:param name="id" value="${message.id}"/>
 										<c:param name="processId" value="${message.processId}"/>
-										<c:param name="returnChildUiid" value="${editorContainerUiid}"/>
+										<c:param name="returnChildUiid" value="${uiidEditorContainer}"/>
 										<c:param name="returnUrl" value="${form.requestUrl}"/>
 									</c:url>
 
 									<li><a href="#" onclick="$$.lock.add('${message.lockEdit}').done(() => {
-											$$.ajax.load('${urlEdit}', $('#${editorContainerUiid}')).done(() => $(window).scrollTop(150));
+											$$.ajax.load('${urlEdit}', $('#${uiidEditorContainer}')).done(() => $(window).scrollTop(150));
 										});
 										return false;">${l.l('Edit')}</a></li>
 								</c:if>
@@ -332,7 +332,7 @@
 										<a href="#" onclick="
 										if (confirm('${l.l('Delete the message?')}'))
 											$$.ajax.post('${urlDelete}').done(() => {
-												$$.ajax.load('${form.requestUrl}', $('#${formUiid}').parent());
+												$$.ajax.load('${form.requestUrl}', $('#${uiidForm}').parent());
 											});
 										return false;
 										"><i class="ti-trash"></i> ${l.l('Delete')}</a>
@@ -346,7 +346,7 @@
 					<c:if test="${messageType.readable and message.unread and ctxUser.checkPerm('/user/message:messageUpdateRead')}">
 						<button class="btn-white icon mr05" title="${l.l('Mark as read')}" onclick="
 							$$.ajax.post('${urlRead}&value=1').done(() => {
-								$$.ajax.load('${form.requestUrl}', $('#${formUiid}').parent());
+								$$.ajax.load('${form.requestUrl}', $('#${uiidForm}').parent());
 							});
 						"><i class="ti-eye"></i></button>
 					</c:if>
@@ -355,13 +355,13 @@
 						<ui:button type="reply" onclick="${answerCommand}" styleClass="mr05"/>
 					</c:if>
 
-					<ui:button id="${actionButtonUiid}" type="more" onclick="$$.ui.menuInit($('#${actionButtonUiid}'), $('#${menuUiid}'), 'right', true);"/>
+					<ui:button id="${uiidActionButton}" type="more" onclick="$$.ui.menuInit($('#${uiidActionButton}'), $('#${uiidMenu}'), 'right', true);"/>
 				</td>
 			</tr>
 		</table>
 
 		<%-- split into separate tables because Chrome increases the size of the upper-right cell containing buttons when the table is combined --%>
-		<table id="${messageTextUiid}" class="hdata" style="width: 100%; table-layout:fixed;">
+		<table id="${uiidMessageText}" class="hdata" style="width: 100%; table-layout:fixed;">
 			<tr>
 				<td id="msgBox" style="border-top: none; padding-bottom: 0.5em;">
 					<pre class="pre-wrap" style="overflow-x: auto;"><ui:text-prepare text="${message.text}"/></pre>
@@ -384,11 +384,11 @@
 </div>
 
 <ui:when type="user">
-	<ui:page-control pageFormId="${formUiid}" nextCommand="; ${sendCommand}" />
+	<ui:page-control pageFormId="${uiidForm}" nextCommand="; ${sendCommand}" />
 
 	<script>
 		$(function () {
-			$('#${messagesUiid} a.preview').preview();
+			$('#${uiidMessages} a.preview').preview();
 		})
 	</script>
 </ui:when>

@@ -11,7 +11,7 @@
 
 		<c:set var="uiid" value="${u:uiid()}"/>
 		<script id="${uiid}">
-			$$.bgbilling.contract.onCheckTabOpen('${searchTabsUiid}', '${uiid}', '${item.linkObjectTitle}', '${billingId}', '${contractId}');
+			$$.bgbilling.contract.onCheckTabOpen('${uiidSearchTabs}', '${uiid}', '${item.linkObjectTitle}', '${billingId}', '${contractId}');
 		</script>
 	</c:when>
 </c:choose>

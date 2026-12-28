@@ -31,7 +31,7 @@
 
 <c:choose>
 	<c:when test="${empty wizardData}">
-		<c:set var="processTabsUiid" scope="request" value="${u:uiid()}"></c:set>
+		<c:set var="uiidProcessTabs" scope="request" value="${u:uiid()}"></c:set>
 		<c:set var="customJsp" value="${processType.properties.configMap['processCardJsp']}"/>
 
 		<c:if test="${not empty customJsp}">

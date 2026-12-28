@@ -7,16 +7,16 @@
 <c:set var="uiid" value="${u:uiid()}"/>
 
 <c:if test="${not empty form.returnUrl}">
-	<c:set var="stateUiid" value="${u:uiid()}"/>
-	<div id="${stateUiid}">
+	<c:set var="uiidState" value="${u:uiid()}"/>
+	<div id="${uiidState}">
 		<h1 style="display: inline-block;"><a href="#" onclick="$$.ajax.loadContent('${form.requestUrl}', $('#${uiid}')); return false;">${l.l('Processing')}</a></h1>
 		<ui:button type="back" styleClass="ml1" onclick="$$.ajax.loadContent('${form.returnUrl}', $('#${uiid}'));"/>
 	</div>
-	<shell:state moveSelector="#${stateUiid}"/>
+	<shell:state moveSelector="#${uiidState}"/>
 </c:if>
 
 <%-- tabs with links, e.g. BGBilling contracts --%>
-<c:set var="searchTabsUiid" value="${u:uiid()}" scope="request"/>
+<c:set var="uiidSearchTabs" value="${u:uiid()}" scope="request"/>
 
 <div id="${uiid}" class="in-inline-block in-va-top">
 	<div style="width: 50%;">
@@ -52,8 +52,8 @@
 
 		<c:choose>
 			<c:when test="${empty message.process}">
-				<c:set var="processTabsUiid" value="${u:uiid()}"/>
-				<div id="${processTabsUiid}">
+				<c:set var="uiidProcessTabs" value="${u:uiid()}"/>
+				<div id="${uiidProcessTabs}">
 					<ul>
 						<li><a href="#process-create">${l.l('New Process')}</a></li><%--
 					--%><li><a href="#process-exists">${l.l('Use Existing')}<span class='iface-state'></span></a></li>
@@ -117,7 +117,7 @@
 				</div>
 
 				<script>
-					$("#${processTabsUiid}").tabs();
+					$("#${uiidProcessTabs}").tabs();
 				</script>
 			</c:when>
 			<%-- has a process --%>
@@ -197,7 +197,7 @@
 		</html:form>
 	</div><%--
 --%><div style="width: 50%;" class="pl1">
-		<div id="${searchTabsUiid}">
+		<div id="${uiidSearchTabs}">
 			<ul><li><a href="#message">${l.l('Message')}</a></li></ul>
 			<div id="message">
 				<c:set var="viewerJsp" value="${messageType.viewerJsp}"/>
@@ -217,7 +217,7 @@
 			</div>
 		</div>
 		<script>
-			$("#${searchTabsUiid}").tabs();
+			$("#${uiidSearchTabs}").tabs();
 		</script>
 	</div>
 </div>

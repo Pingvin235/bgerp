@@ -45,13 +45,13 @@
 								<c:choose>
 									<c:when test="${p.type eq 'date' or p.type eq 'datetime'}">
 										${p.title}:
-										<c:set var="dateInputUiid" value="${u:uiid()}"/>
-										<input type="text" name="param${p.id}" id="${dateInputUiid}"/>
-										<ui:date-time selector="#${dateInputUiid}" parameter="${p}"/>
+										<c:set var="uiidDateInput" value="${u:uiid()}"/>
+										<input type="text" name="param${p.id}" id="${uiidDateInput}"/>
+										<ui:date-time selector="#${uiidDateInput}" parameter="${p}"/>
 										<script>
 											$(function () {
-												$("#${dateInputUiid}").closest("form").on("show", () => {
-													$$.ui.inputFocus("${dateInputUiid}");
+												$("#${uiidDateInput}").closest("form").on("show", () => {
+													$$.ui.inputFocus("${uiidDateInput}");
 												});
 											});
 										</script>

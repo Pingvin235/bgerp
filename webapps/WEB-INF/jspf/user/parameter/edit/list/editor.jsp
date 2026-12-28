@@ -14,20 +14,20 @@ Incoming variables:
 		<c:forEach var="item" items="${listValues}">
 			<table style="width: 100%;" class="nopad">
 				<tr>
-					<c:set var="checkUiid" value="${u:uiid()}" />
-					<c:set var="tdUiid" value="${u:uiid()}" />
+					<c:set var="uiidCheck" value="${u:uiid()}" />
+					<c:set var="uiidTd" value="${u:uiid()}" />
 
 					<c:set var="commentInputShow"
 						value="${not empty listParamConfig.commentValues[item.id]}" />
 
 					<c:set var="scriptCheck">
 						<c:if test="${commentInputShow}">
-							onchange="if( this.checked ){ $('#${tdUiid}').show() } else { $('#${tdUiid}').hide() }"
+							onchange="if( this.checked ){ $('#${uiidTd}').show() } else { $('#${uiidTd}').hide() }"
 						</c:if>
 					</c:set>
 					<c:set var="scriptInput">
 						<c:if test="${commentInputShow}">
-							onchange="$('#${checkUiid}').val( ${item.id} + ':' + this.value )"
+							onchange="$('#${uiidCheck}').val( ${item.id} + ':' + this.value )"
 						</c:if>
 					</c:set>
 
@@ -38,11 +38,11 @@ Incoming variables:
 					</c:set>
 
 					<td width="30" align="center">
-						<input type="checkbox" name="value" value="${item.id}:${value[item.id]}" id="${checkUiid}"	${u:checkedFromCollection( value, item.id )} ${scriptCheck} />
+						<input type="checkbox" name="value" value="${item.id}:${value[item.id]}" id="${uiidCheck}"	${u:checkedFromCollection( value, item.id )} ${scriptCheck} />
 					</td>
 					<td>
 						${item.title}
-						<span id="${tdUiid}" ${hideStyle}>
+						<span id="${uiidTd}" ${hideStyle}>
 							<input type="text" size="30" value="${value[item.id]}" ${scriptInput} />
 							<c:if test="${not empty listParamConfig.needCommentValues[item.id]}">
 								*
@@ -54,9 +54,9 @@ Incoming variables:
 		</c:forEach>
 	</c:when>
 	<c:otherwise>
-		<c:set var="valueUiid" value="${u:uiid()}"/>
-		<c:set var="commentUiid" value="${u:uiid()}"/>
-		<c:set var="fullUiid" value="${u:uiid()}"/>
+		<c:set var="uiidValue" value="${u:uiid()}"/>
+		<c:set var="uiidComment" value="${u:uiid()}"/>
+		<c:set var="uiidFull" value="${u:uiid()}"/>
 
 		<c:set var="currentValue" value="0"/>
 		<c:set var="currentComment" value=""/>
@@ -68,8 +68,8 @@ Incoming variables:
 			<c:set var="currentFull" value="${item.key}:${item.value}"/>
 		</c:forEach>
 
-		<input id="${valueUiid}" type="hidden" value="${currentValue}" />
-		<input id="${fullUiid}" type="hidden" name="value" value="${currentFull}" />
+		<input id="${uiidValue}" type="hidden" value="${currentValue}" />
+		<input id="${uiidFull}" type="hidden" name="value" value="${currentFull}" />
 
 		<%-- values with comments --%>
 		<c:set var="commentValues" value="" />
@@ -85,10 +85,10 @@ Incoming variables:
 		<c:set var="commentValues" value="[${commentValues}]" />
 
 		<c:set var="changeScript">
-			var val = $('#${valueUiid}').val();
+			var val = $('#${uiidValue}').val();
 			console.log( val );
-			$('#${fullUiid}').val( val + ':' + $('#${commentUiid}').val() );
-			if( ${commentValues}.indexOf( val ) >= 0 ){ $('#${commentUiid}').show() } else { $('#${commentUiid}').hide() };
+			$('#${uiidFull}').val( val + ':' + $('#${uiidComment}').val() );
+			if( ${commentValues}.indexOf( val ) >= 0 ){ $('#${uiidComment}').show() } else { $('#${uiidComment}').hide() };
 			<c:if test="${saveOn eq 'select'}">
 				${saveCommand}
 			</c:if>
@@ -101,23 +101,23 @@ Incoming variables:
 				<div>
 					<input type="radio" name="rValue" value="0"
 						checked="1"
-						onchange="if( this.checked ){ $('#${valueUiid}').val( this.value );  ${changeScript} }"/>
+						onchange="if( this.checked ){ $('#${uiidValue}').val( this.value );  ${changeScript} }"/>
 						&#160;-- ${l.l('undefined')} --
 				</div>
 				<c:forEach var="item" items="${listValues}">
 					<div class="mt05">
 						<input type="radio" id="${radioId}" name="rValue"
 							value="${item.id}" ${u:checkedFromCollection( value, item.id )}
-							onchange="if( this.checked ){ $('#${valueUiid}').val( this.value );  ${changeScript} }"/>
+							onchange="if( this.checked ){ $('#${uiidValue}').val( this.value );  ${changeScript} }"/>
 						&#160;${item.title}
 					</div>
 				</c:forEach>
 			</c:when>
 			<c:when test="${editAs eq 'select'}">
-				<ui:select-single list="${listValues}" value="${currentValue}" onChange="$('#${valueUiid}').val(this.value); ${changeScript}" styleClass="w100p"/>
+				<ui:select-single list="${listValues}" value="${currentValue}" onChange="$('#${uiidValue}').val(this.value); ${changeScript}" styleClass="w100p"/>
 			</c:when>
 			<c:otherwise>
-				<ui:combo-single value="${currentValue}" style="width: 100%;" onChange="$('#${valueUiid}').val(this.value); ${changeScript}">
+				<ui:combo-single value="${currentValue}" style="width: 100%;" onChange="$('#${uiidValue}').val(this.value); ${changeScript}">
 					<jsp:attribute name="valuesHtml">
 						<li value="0">-- ${l.l('value is undefined')} --</li>
 						<c:forEach var="item" items="${listValues}">
@@ -133,7 +133,7 @@ Incoming variables:
 			<c:remove var="commentDisplayStyle"/>
 		</c:if>
 
-		<input id="${commentUiid}" type="text" style="width: 100%; ${commentDisplayStyle}" onchange="${changeScript}"
+		<input id="${uiidComment}" type="text" style="width: 100%; ${commentDisplayStyle}" onchange="${changeScript}"
 				value="${currentComment}" placeholder="${l.l('Comment')}" class="mt1"/>
 	</c:otherwise>
 </c:choose>

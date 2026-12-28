@@ -1,7 +1,7 @@
 <%@ page contentType="text/html; charset=UTF-8"%>
 <%@ include file="/WEB-INF/jspf/taglibs.jsp"%>
 
-<c:set var="resultUiid" value="${u:uiid()}"/>
+<c:set var="uiidResult" value="${u:uiid()}"/>
 
 <form action="${form.requestURI}">
 	<input type="hidden" name="method" value="calc"/>
@@ -23,9 +23,9 @@
 			alert('${l.l('Choose products!')}');
 			return;
 		}
-		$$.ajax.load($$.ajax.formUrl(this.form) + '&processIds=' + processIds, $('#${resultUiid}'));
+		$$.ajax.load($$.ajax.formUrl(this.form) + '&processIds=' + processIds, $('#${uiidResult}'));
 	">${l.l('Calculate')}</button>
 </form>
-<div id="${resultUiid}" class="in-inline-block">
+<div id="${uiidResult}" class="in-inline-block">
 	<%-- calculation result will be put here --%>
 </div>

@@ -12,7 +12,7 @@
 <c:set var="workTypeMap" value="${frd.workTypeMap}"/>
 
 <c:set var="uiid" value="${u:uiid()}"/>
-<c:set var="groupSelectUiid" value="${u:uiid()}"/>
+<c:set var="uiidGroupSelect" value="${u:uiid()}"/>
 
 <div id="${uiid}">
 	<div id="groupFilters" style="display: none;">
@@ -25,14 +25,14 @@
 	</c:forEach>
 	</div>
 
-	<form id="${groupSelectUiid}" action="/user/plugin/callboard/work.do"  class="in-table-cell in-pr05" style="display: inline-block;">
+	<form id="${uiidGroupSelect}" action="/user/plugin/callboard/work.do"  class="in-table-cell in-pr05" style="display: inline-block;">
 		<input type="hidden" name="method" value="planGet" />
 
 		<c:set var="onSelectGroupScript">
-			var selectedCallboard = $('#${groupSelectUiid} #callboardSelect-${uiid} li[selected]').attr('value');
+			var selectedCallboard = $('#${uiidGroupSelect} #callboardSelect-${uiid} li[selected]').attr('value');
 
-			$('#${groupSelectUiid} #groupFilter > div').appendTo( $('#${uiid} #groupFilters') );
-			$('#${uiid} #groupFilters > div[id^=' + selectedCallboard + ']').appendTo( $('#${groupSelectUiid} #groupFilter') );
+			$('#${uiidGroupSelect} #groupFilter > div').appendTo( $('#${uiid} #groupFilters') );
+			$('#${uiid} #groupFilters > div[id^=' + selectedCallboard + ']').appendTo( $('#${uiidGroupSelect} #groupFilter') );
 		</c:set>
 
 		<div>
@@ -61,7 +61,7 @@
 			var $state = $$.shell.$state();
 			$state.html( "" );
 
-			$('#${groupSelectUiid}').appendTo( $state );
+			$('#${uiidGroupSelect}').appendTo( $state );
 
 			var $tableDiv = $('#${uiid} div.plan');
 

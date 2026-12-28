@@ -18,7 +18,7 @@
 
 <c:set var="saveCommand" value="$('#${uiid} input').attr('onblurstop','1'); ${confirmEncryptedParam} $$.ajax.post($('#${editFormId}')).done(() => $$.ajax.load('${form.returnUrl}', $('#${tableId}').parent())).fail(() =>  $('#${uiid} input').removeAttr('onblurstop'))"/>
 <c:set var="refreshCommand" value="$$.ajax.load('${form.returnUrl}', $('#${tableId}').parent());"/>
-<c:set var="focusFieldUiid" value="${u:uiid()}"/>
+<c:set var="uiidFocusField" value="${u:uiid()}"/>
 
 <html:form method="GET" action="/user/parameter" styleId="${editFormId}" style="width: 100%;" onsubmit="return false;">
 	<html:hidden property="id" />
@@ -138,14 +138,14 @@
 
 			<c:when test="${parameter.type eq 'blob'}">
 				<c:set var="rows" value="rows='${u.maskEmpty(parameter.configMap.rows, '4')}'"/>
-				<textarea id="${focusFieldUiid}" name="value" ${rows}  style="width: 100%;" ${changeAttrs} ${onBlur}>${frd.value}</textarea>
+				<textarea id="${uiidFocusField}" name="value" ${rows}  style="width: 100%;" ${changeAttrs} ${onBlur}>${frd.value}</textarea>
 			</c:when>
 
 			<c:when test="${parameter.type eq 'date' or parameter.type eq 'datetime'}">
 				<c:set var="hideButtons" value="1"/>
 				<c:set var="type" value="${u.maskEmpty(parameter.configMap.type, 'ymd')}"/>
-				<input type="text" name="value" value="${tu.format(frd.value, type)}" id="${focusFieldUiid}" ${changeAttrs}/>
-				<ui:date-time selector="#${focusFieldUiid}" type="${type}" onChange="${saveCommand}"/>
+				<input type="text" name="value" value="${tu.format(frd.value, type)}" id="${uiidFocusField}" ${changeAttrs}/>
+				<ui:date-time selector="#${uiidFocusField}" type="${type}" onChange="${saveCommand}"/>
 			</c:when>
 
 			<c:when test="${parameter.type eq 'email'}">
@@ -165,7 +165,7 @@
 			</c:when>
 
 			<c:when test="${parameter.type eq 'money'}">
-				<input id="${focusFieldUiid}" type="text" name="value" value="${frd.value}" size="10" onkeydown="if ($$.keys.enterPressed(event)) { ${saveCommand} }; return $$.keys.numericPressed(event)" ${changeAttrs} ${onBlur}/>
+				<input id="${uiidFocusField}" type="text" name="value" value="${frd.value}" size="10" onkeydown="if ($$.keys.enterPressed(event)) { ${saveCommand} }; return $$.keys.numericPressed(event)" ${changeAttrs} ${onBlur}/>
 				<span class="hint">${l.l('Use dot as a decimal separator')}</span>
 			</c:when>
 
@@ -184,7 +184,7 @@
 					</c:otherwise>
 				</c:choose>
 
-				<input id="${focusFieldUiid}" type="text" name="value" value="${checkedParamValue}" style="width: 100%;" ${changeAttrs} ${onBlur} ${onEnter}/>
+				<input id="${uiidFocusField}" type="text" name="value" value="${checkedParamValue}" style="width: 100%;" ${changeAttrs} ${onBlur} ${onEnter}/>
 			</c:when>
 
 			<c:when test="${parameter.type eq 'tree'}">
@@ -231,5 +231,5 @@
 </html:form>
 
 <script>
-	$$.ui.inputFocus("${focusFieldUiid}");
+	$$.ui.inputFocus("${uiidFocusField}");
 </script>

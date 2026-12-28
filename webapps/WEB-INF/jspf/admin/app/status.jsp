@@ -5,12 +5,12 @@
 	<h2>${l.l('Status')}</h2>
 	<pre>${frd.statusApp}</pre>
 
-	<c:set var="traceUiid" value="${u:uiid()}"/>
+	<c:set var="uiidTrace" value="${u:uiid()}"/>
 
-	<h2>${l.l('DB')} <span class="normal"> [<a href="#" onclick="$('#${traceUiid}').toggle(); $(this).toggleClass('bold'); return false;">trace</a>]</span></h2>
+	<h2>${l.l('DB')} <span class="normal"> [<a href="#" onclick="$('#${uiidTrace}').toggle(); $(this).toggleClass('bold'); return false;">trace</a>]</span></h2>
 	<pre>${frd.statusDb}</pre>
 
-	<div id="${traceUiid}" style="display: none;">
+	<div id="${uiidTrace}" style="display: none;">
 		<h2>${l.l('DB Trace')}</h2>
 		<pre class="box cmd" style="overflow-x: auto;">${frd.dbTrace}</pre>
 	</div>

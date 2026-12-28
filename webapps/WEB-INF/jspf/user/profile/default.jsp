@@ -74,16 +74,16 @@
 						<plugin:include endpoint="user.profile.options.jsp"/>
 					</table>
 
-					<c:set var="configTextUiid" value="${u:uiid()}"/>
+					<c:set var="uiidConfigText" value="${u:uiid()}"/>
 					<c:set var="saveCommand" value="$$.ajax.post(this).done(() => { alert('${l.l('Saved, for applying reboot the interface by Ctrl+F5')}') })"/>
 
 					<div class="mt1">
 						<button class="btn-grey" type="button" onclick="${saveCommand}">${l.l('Save options')}</button>
 						<button class="btn-white ml2" type="button"
-							onclick="$('#${configTextUiid}').toggle(); $(this).toggleClass(['btn-white', 'btn-blue'])" title="${l.l("Show option's configuration text")}">${l.l('Text')}</button>
+							onclick="$('#${uiidConfigText}').toggle(); $(this).toggleClass(['btn-white', 'btn-blue'])" title="${l.l("Show option's configuration text")}">${l.l('Text')}</button>
 					</div>
 
-					<div id="${configTextUiid}" style="display: none;">
+					<div id="${uiidConfigText}" style="display: none;">
 						<h2>${l.l('Options configuration text')}</h2>
 
 						<textarea style="width: 100%; height: 400px; resize: vertical;">${ctxUser.pers.getDataString().replace('&', '&amp;')}</textarea>
