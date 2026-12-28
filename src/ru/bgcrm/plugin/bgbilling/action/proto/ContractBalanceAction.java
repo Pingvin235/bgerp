@@ -51,7 +51,7 @@ public class ContractBalanceAction extends BaseAction {
             }
         } else if ("contractPayment".equals(item)) {
             DBInfo dbInfo = DBInfoManager.getDbInfo(billingId);
-            if (dbInfo.getPluginSet().contains(CashCheckDAO.MODULE_ID)) {
+            if (dbInfo.getPluginSet().contains(CashCheckDAO.MODULE)) {
                 form.setResponseData("currentPrinter", new CashCheckDAO(form.getUser(), billingId).getCurrentPrinter());
             }
 

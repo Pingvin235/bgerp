@@ -33,9 +33,9 @@ public class BillingDAO {
 
     protected TransferData transferData;
 
-    /** Converter of JSON response to POJO: {@code TypeTreeItem childItem = jsonMapper.convertValue(transferData.postDataReturn(req, user), TypeTreeItem.class);} */
+    /** Converter of JSON response to POJO */
     private ObjectMapper jsonMapper;
-    /** Constructor of complex Java types parsed from JSON: {@code jsonTypeFactory.constructCollectionType(List.class, VoiceAccount.class))} */
+    /** Constructor of complex Java types parsed from JSON */
     private TypeFactory jsonTypeFactory;
 
     public static String getVersion(User user, String billingId) {

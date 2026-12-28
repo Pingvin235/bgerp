@@ -16,7 +16,6 @@ import org.bgerp.app.exception.BGMessageExceptionWithoutL10n;
 import org.bgerp.cache.ParameterCache;
 import org.bgerp.dao.param.ParamValueDAO;
 import org.bgerp.model.base.IdTitle;
-import org.bgerp.model.base.tree.IdStringTitleTreeItem;
 import org.bgerp.model.param.Parameter;
 import org.bgerp.model.user.iface.UserAccount;
 import org.bgerp.util.xml.XMLUtils;
@@ -166,17 +165,12 @@ public class ContractParamDAO extends BillingDAO {
     public List<IdTitle> getParamListValues(int paramId) {
 
         if (dbInfo.versionCompare("9.2") >= 0) {
-
-            RequestJsonRpc req = new RequestJsonRpc(KERNEL_CONTRACT_API,
-                    "ContractParameterService",
-                    "contractParameterListItemList");
-
+            RequestJsonRpc req = new RequestJsonRpc(KERNEL_CONTRACT_API, "ContractParameterService", "contractParameterListItemList");
             req.setParam("parameterTypeId", paramId);
+
             JsonNode ret = transferData.postDataReturn(req, user);
             return readJsonValue(ret, List.class, IdTitle.class);
-
         } else {
-
             List<IdTitle> valueList = new ArrayList<>();
 
             Request req = new Request();
@@ -211,12 +205,7 @@ public class ContractParamDAO extends BillingDAO {
 
         Element phone = XMLUtils.selectElement(doc, "/data/phone");
         if (phone != null) {
-            int itemCount = Utils.parseInt(phone.getAttribute("count"));
-
-            // up to 5.1 it was simply hardcoded to 5 phones
-            if (dbInfo.versionCompare("5.1") <= 0) {
-                itemCount = 5;
-            }
+            int itemCount = Utils.parseInt(phone.getAttribute("count"), 5);
 
             for (int i = 1; i <= itemCount; i++) {
                 String number = phone.getAttribute("phone" + i);
@@ -238,24 +227,6 @@ public class ContractParamDAO extends BillingDAO {
         }
 
         return result;
-    }
-
-    private List<IdStringTitleTreeItem> getEmailSubscrTree(Element treeElm) {
-        // Recursive collection of tree elements
-        List<IdStringTitleTreeItem> treeValues = new ArrayList<>();
-
-        for (Element e : XMLUtils.selectElements(treeElm, "item")) {
-            IdStringTitleTreeItem cur = new IdStringTitleTreeItem();
-            cur.setId(e.getAttribute("id"));
-            cur.setTitle(e.getAttribute("title"));
-            if (e.getAttribute("type").equals("1")) // if there are children
-            {
-                cur.setChildren(getEmailSubscrTree(e));
-            }
-            treeValues.add(cur);
-        }
-
-        return treeValues;
     }
 
     public ParamEmailValue getEmailParam(int contractId, int paramId) {
@@ -291,35 +262,9 @@ public class ContractParamDAO extends BillingDAO {
             List<String> emails = new ArrayList<>();
             result.setEmails(emails);
 
-            if (dbInfo.versionCompare("5.2") < 0) {
-                Element data = XMLUtils.selectElement(doc, "/data");
-                for (Element e : XMLUtils.selectElements(data, "email_list/row")) {
-                    emails.add(e.getAttribute("text"));
-                }
-
-                // list of activated subscriptions
-                result.setSubscrs(Utils.toList(data.getAttribute("buf")));
-
-                // eid
-                result.setEid(Utils.parseInt(data.getAttribute("id")));
-
-                // list of existing subscriptions id: title
-                billingRequest = new Request();
-                billingRequest.setModule(CONTRACT_MODULE_ID);
-                billingRequest.setAction("GetEmailTree");
-                doc = transferData.postData(billingRequest, user);
-
-                Element treeElm = XMLUtils.selectElement(doc, "/data/tree");
-                List<IdStringTitleTreeItem> treeValues = null;
-                if (treeElm != null) {
-                    treeValues = getEmailSubscrTree(treeElm);
-                }
-                result.setSubscrsTree(treeValues);
-            } else {
-                /*c 5.2 xml = <?xml version="1.0" encoding="windows-1251"?><data buf="" error="false" id="1850" status="ok"><table><data><row email="shamil@bitel.ru" name=""/></data></table></data>*/
-                for (Element e : XMLUtils.selectElements(doc, "/data/table/data/row")) {
-                    emails.add(e.getAttribute("name") + " <" + e.getAttribute("email") + ">");
-                }
+            /*c 5.2 xml = <?xml version="1.0" encoding="windows-1251"?><data buf="" error="false" id="1850" status="ok"><table><data><row email="shamil@bitel.ru" name=""/></data></table></data>*/
+            for (Element e : XMLUtils.selectElements(doc, "/data/table/data/row")) {
+                emails.add(e.getAttribute("name") + " <" + e.getAttribute("email") + ">");
             }
 
             return result;
@@ -554,11 +499,7 @@ public class ContractParamDAO extends BillingDAO {
 
             List<ParameterPhoneValueItem> phones = phoneValue.getItemList();
 
-            int itemCount = phones.size();
-            // up to 5.1 it was simply hardcoded to 5 phones
-            if (dbInfo.versionCompare("5.1") <= 0) {
-                itemCount = 5;
-            }
+            final int itemCount = phones.size();
 
             for (int i = 0; i < itemCount; i++) {
                 req.setAttribute("phone" + (i + 1), i < phones.size() ? phones.get(i).getPhone() : "");

@@ -23,16 +23,6 @@ import ru.bgcrm.plugin.bgbilling.proto.model.UserInfo;
 import ru.bgcrm.util.Utils;
 
 public class DirectoryDAO extends BillingDAO {
-    private static final List<IdTitle> FIXED_OLD_STATUS_LIST = new ArrayList<>();
-    static {
-        FIXED_OLD_STATUS_LIST.add(new IdTitle(0, "активен"));
-        // 1 disconnecting
-        FIXED_OLD_STATUS_LIST.add(new IdTitle(2, "заблокирован"));
-        FIXED_OLD_STATUS_LIST.add(new IdTitle(3, "закрыт"));
-        FIXED_OLD_STATUS_LIST.add(new IdTitle(4, "приостановлен"));
-        // 5 connecting
-    }
-
     public DirectoryDAO(User user, String billingId) {
         super(user, billingId);
     }
@@ -44,10 +34,7 @@ public class DirectoryDAO extends BillingDAO {
     public List<IdTitle> getContractStatusList(boolean onlyManual) {
         List<IdTitle> result = null;
 
-        if (dbInfo.versionCompare("5.2") < 0) {
-            result = FIXED_OLD_STATUS_LIST;
-        }
-        else if (dbInfo.versionCompare("8.0") > 0) {
+        if (dbInfo.versionCompare("8.0") > 0) {
             RequestJsonRpc req = new RequestJsonRpc(ContractDAO.KERNEL_CONTRACT_API, "ContractStatusService", "getStatusList");
             req.setParam("onlyManual", onlyManual);
             result = readJsonValue(transferData.postDataReturn(req, user), List.class, IdTitle.class);
@@ -57,6 +44,7 @@ public class DirectoryDAO extends BillingDAO {
             req.setParam("onlyManual", onlyManual);
             result = readJsonValue(transferData.postDataReturn(req, user), List.class, IdTitle.class);
         }
+
         return result;
     }
 

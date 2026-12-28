@@ -686,35 +686,21 @@ public class ContractDAO extends BillingDAO {
     }
 
     private void updateGroup(String command, int contractId, int groupId) {
-        if (dbInfo.versionCompare("5.2") < 0) {
-            Request request = new Request();
-            request.setModule("contract");
-            request.setContractId(contractId);
-            request.setAttribute("value", groupId);
-            request.setAttribute("id", contractId);
+        RequestJsonRpc req = null;
 
-            if ("add".equals(command)) {
-                request.setAction("UpdateContractGroup");
-            } else if ("del".equals(command)) {
-                request.setAction("ClearContractGroup");
-            }
+        if ("add".equals(command)) {
+            req = new RequestJsonRpc(KERNEL_CONTRACT_API,
+                    "ContractService", "contractGroupAdd");
 
-            transferData.postData(request, user);
-        } else {
-            RequestJsonRpc req = null;
-            if ("add".equals(command)) {
-                req = new RequestJsonRpc(KERNEL_CONTRACT_API,
-                        "ContractService", "contractGroupAdd");
+        } else if ("del".equals(command)) {
+            req = new RequestJsonRpc(KERNEL_CONTRACT_API,
+                    "ContractService", "contractGroupRemove");
+        }
 
-            } else if ("del".equals(command)) {
-                req = new RequestJsonRpc(KERNEL_CONTRACT_API,
-                        "ContractService", "contractGroupRemove");
-            }
-            if (req != null) {
-                req.setParamContractId(contractId);
-                req.setParam("contractGroupId", groupId);
-                transferData.postDataReturn(req, user);
-            }
+        if (req != null) {
+            req.setParamContractId(contractId);
+            req.setParam("contractGroupId", groupId);
+            transferData.postDataReturn(req, user);
         }
     }
 
