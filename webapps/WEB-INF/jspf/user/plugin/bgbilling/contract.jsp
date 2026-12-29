@@ -30,6 +30,15 @@
 			</c:url>
 			$tabs.tabs("add", "${url}", "Карточки");
 
+			<c:set var="dbInfo" value="${ctxPluginManager.pluginMap.bgbilling.dbInfoManager.dbInfoMap[form.param.billingId]}"/>
+			<c:if test="${ctxUser.checkPerm('/user/plugin/bgbilling/proto/document:null') and dbInfo.pluginSet.contains('ru.bitel.bgbilling.plugins.documents')}">
+				<c:url var="url" value="/user/plugin/bgbilling/proto/document.do">
+					<c:param name="billingId" value="${billingId}"/>
+					<c:param name="contractId" value="${contractId}"/>
+				</c:url>
+				$tabs.tabs("add", "${url}", "Документы");
+			</c:if>
+
 			<c:url var="url" value="/user/process/link.do">
 				<c:param name="method" value="linkedProcessList"/>
 				<c:param name="objectType" value="contract:${billingId}"/>

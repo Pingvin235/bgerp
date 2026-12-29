@@ -14,6 +14,7 @@ import org.bgerp.app.cfg.ConfigMap;
 import org.bgerp.app.exception.BGException;
 import org.bgerp.cache.UserCache;
 import org.bgerp.model.user.iface.UserAccount;
+import org.bgerp.util.Dynamic;
 import org.bgerp.util.sql.pool.ConnectionPool;
 
 import com.google.common.collect.BiMap;
@@ -99,6 +100,7 @@ public class DBInfo {
         return setup.getInt("customerIdParam", 0);
     }
 
+    @Dynamic
     public Set<String> getPluginSet() {
         return pluginSet;
     }

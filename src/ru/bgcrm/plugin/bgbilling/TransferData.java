@@ -33,6 +33,7 @@ import org.bgerp.action.base.BaseAction;
 import org.bgerp.app.cfg.Preferences;
 import org.bgerp.app.exception.BGException;
 import org.bgerp.app.exception.BGMessageException;
+import org.bgerp.model.file.FileData;
 import org.bgerp.model.user.iface.UserAccount;
 import org.bgerp.util.Log;
 import org.bgerp.util.xml.XMLUtils;
@@ -368,15 +369,18 @@ public class TransferData {
      * @param handler a string like kernel/0/method, module/id/method, plugin.id/method
      * @param bgServerFile the file metadata
      * @param inputStream the file content
+     * @param user the accessing user account
+     * @return the file ID
      * @throws IOException
      * @throws URISyntaxException
      */
     public int uploadFile(String handler, BGServerFile bgServerFile, InputStream inputStream, UserAccount user) throws IOException, URISyntaxException {
         UserAccount userAccount = BillingUserAccount.getUserAccount(dbInfo.getId(), user);
-
         String userAndPswd = userAccount.getLogin() + ":" + userAccount.getPassword();
+
         final HttpURLConnection con = (HttpURLConnection) (new URI(url.toString() + "/upload").toURL()).openConnection();
         con.setRequestMethod("POST");
+        timeout(con);
         con.setRequestProperty("Content-Type", "application/octet-stream");
         con.setRequestProperty("Authorization", "Basic " + Base64.getEncoder().encodeToString(userAndPswd.getBytes(StandardCharsets.UTF_8)));
         con.setRequestProperty( "bgbilling-handler", handler );
@@ -396,9 +400,81 @@ public class TransferData {
         outputStream.close();
         con.disconnect();
 
-        log.debug("{} {} => {}", handler, json, id);
+        log.debug("upload {} {} => {}", handler, json, id);
 
         return id;
+    }
+
+    /**
+     * Downloads a file from the billing server
+     * @param handler a string like kernel/0/method, module/id/method, plugin.id/method
+     * @param fileId the file ID
+     * @param contractId the contract ID
+     * @param user the accessing user account
+     * @return the file data
+     * @throws IOException
+     */
+    public FileData downloadFile(String handler, int fileId, int contractId, UserAccount user) throws IOException {
+        UserAccount userAccount = BillingUserAccount.getUserAccount(dbInfo.getId(), user);
+        String userAndPswd = userAccount.getLogin() + ":" + userAccount.getPassword();
+
+        HttpURLConnection con = (HttpURLConnection) URI.create(url.toString() + "/download").toURL().openConnection();
+        con.setRequestMethod("GET");
+        timeout(con);
+        con.setRequestProperty("Authorization", "Basic " + Base64.getEncoder().encodeToString(userAndPswd.getBytes(StandardCharsets.UTF_8)));
+        con.setRequestProperty("bgbilling-handler", handler);
+        con.setRequestProperty("bgbilling-file-id", String.valueOf(fileId));
+        con.setRequestProperty("bgbilling-contract-id", String.valueOf(contractId));
+        con.setDoInput(true);
+
+        try {
+            int responseCode = con.getResponseCode();
+
+            BGServerFile bgServerFile = null;
+
+            String fileInfo = con.getHeaderField("bgbilling-file-info");
+            if (fileInfo != null) {
+                String json = new String(Base64.getDecoder().decode(fileInfo), StandardCharsets.UTF_8);
+                bgServerFile = jsonMapper.readValue(json, BGServerFile.class);
+            }
+
+            if (responseCode == HttpURLConnection.HTTP_OK) {
+                if (bgServerFile == null) {
+                    throw new IOException(
+                            "(http-error 200) Сервер не вернул информацию о файле (нет заголовка bgbilling-file-info).\nФайл, возможно, отсутствует на сервере.");
+                }
+
+                byte[] data;
+                try (InputStream inputStream = con.getInputStream()) {
+                    data = IOUtils.toByteArray(inputStream);
+                }
+
+                FileData result = new FileData(bgServerFile.getTitle(), data);
+                result.setId(bgServerFile.getId());
+
+                log.debug("download file id = {}", bgServerFile.getId());
+
+                return result;
+            }
+
+            String msg = "(http-error " + responseCode + ")";
+            try (InputStream inputStream = con.getInputStream()) {
+                msg += " " + new String(IOUtils.toByteArray(inputStream), StandardCharsets.UTF_8);
+            }
+
+            if (responseCode >= 400) {
+                log.error("download file id = {}: {}", bgServerFile != null ? bgServerFile.getId() : -1, msg);
+            }
+
+            throw new IOException(msg);
+        } finally {
+            con.disconnect();
+        }
+    }
+
+    private void timeout(HttpURLConnection con) {
+        con.setConnectTimeout(30_000);
+        con.setReadTimeout(30_000);
     }
 
     public void initSession(UserAccount user) {

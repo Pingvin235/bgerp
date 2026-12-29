@@ -175,6 +175,12 @@
 				<item title="Просмотр доступных регистраторов(ККМ)" action="/user/plugin/bgbilling/proto/cashcheck:registratorList, ru.bgcrm.plugin.bgbilling.proto.struts.action.CashCheckAction:registratorList"/>
 				<item title="Печать чека" action="/user/plugin/bgbilling/proto/cashcheck:printCheck, ru.bgcrm.plugin.bgbilling.proto.struts.action.CashCheckAction:printCheck"/>
 			</item>
+			<item title="Документы">
+				<item title="Документы договора" action="/user/plugin/bgbilling/proto/document:null">
+					<item title="Сгенерировать" action="/user/plugin/bgbilling/proto/document:generate"/>
+					<item title="Скачать" action="/user/plugin/bgbilling/proto/document:download"/>
+				</item>
+			</item>
 			<item title="HelpDesk">
 				<item title="Получение вложения" action="/user/plugin/bgbilling/proto/helpdesk:getAttach, ru.bgcrm.plugin.bgbilling.proto.struts.action.HelpDeskAction:getAttach"/>
 				<item title="Пометка сообщения прочитанным" action="/user/plugin/bgbilling/proto/helpdesk:markMessageRead, ru.bgcrm.plugin.bgbilling.proto.struts.action.HelpDeskAction:markMessageRead"/>
