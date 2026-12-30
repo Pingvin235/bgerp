@@ -1,25 +1,28 @@
 package org.bgerp.plugin.telegram;
 
+import java.net.URI;
 import java.sql.Connection;
 import java.util.Arrays;
-import java.util.HashMap;
+import java.util.List;
 import java.util.Map;
 import java.util.Set;
+import java.util.concurrent.ConcurrentHashMap;
+import java.util.concurrent.Executors;
+import java.util.concurrent.ScheduledExecutorService;
+import java.util.concurrent.TimeUnit;
 import java.util.stream.Collectors;
 
 import org.bgerp.app.cfg.Setup;
 import org.bgerp.cache.UserCache;
 import org.bgerp.dao.param.ParamValueDAO;
 import org.bgerp.util.Log;
-import org.telegram.telegrambots.bots.DefaultBotOptions;
-import org.telegram.telegrambots.bots.TelegramLongPollingBot;
-import org.telegram.telegrambots.meta.TelegramBotsApi;
+import org.telegram.telegrambots.meta.TelegramUrl;
 import org.telegram.telegrambots.meta.api.methods.send.SendMessage;
-import org.telegram.telegrambots.meta.api.objects.Message;
+import org.telegram.telegrambots.meta.api.methods.updates.DeleteWebhook;
+import org.telegram.telegrambots.meta.api.methods.updates.GetUpdates;
 import org.telegram.telegrambots.meta.api.objects.Update;
+import org.telegram.telegrambots.meta.api.objects.message.Message;
 import org.telegram.telegrambots.meta.exceptions.TelegramApiException;
-import org.telegram.telegrambots.meta.generics.BotSession;
-import org.telegram.telegrambots.updatesreceivers.DefaultBotSession;
 
 import com.google.common.annotations.VisibleForTesting;
 
@@ -27,182 +30,301 @@ import ru.bgcrm.model.user.User;
 import ru.bgcrm.util.Utils;
 import ru.bgcrm.util.sql.SQLUtils;
 
-public class Bot extends TelegramLongPollingBot {
+public class Bot {
     private static final Log log = Log.getLog();
 
     private static final Set<String> SPECIAL_CHARACTERS = Set.of("_", "~", "`", ">", "#", "+", "-", "=", "|", "{", "}", ".", "!");
+
+    private static final int UPDATES_LIMIT = 100;
+    private static final int MAX_ERROR_DELAY_SECONDS = 60;
+    private static final int CONFIG_CHECK_SECONDS = 30;
+    private static final int STOP_WAIT_MILLIS = 5000;
 
     private static class UserData {
         private String login;
     }
 
-    private static Bot instance;
+    private static volatile Bot instance;
+    private static List<Object> appliedSettings;
+    private static ScheduledExecutorService configWatcher;
 
-    private final Map<String, UserData> userMap = new HashMap<>();
+    private static String savedToken;
+    private static int savedOffset;
 
-    private static BotSession botSession;
+    private final Map<String, UserData> userMap = new ConcurrentHashMap<>();
+
+    private final TelegramApi api;
+    private final String token;
+
+    private volatile boolean running;
+    private volatile int offset;
+    private Thread pollingThread;
 
     @VisibleForTesting
-    Bot() {}
+    Bot() {
+        this.api = null;
+        this.token = null;
+    }
+
+    private Bot(TelegramApi api, String token, int offset) {
+        this.api = api;
+        this.token = token;
+        this.offset = offset;
+    }
 
     public static Bot getInstance() {
-        if (instance == null)
-            reinit();
-
-        if (instance == null)
-            log.info("In config server not enable bot (telegram:botStart)");
-
         return instance;
     }
 
-    private static void reinit() {
-        log.info("Re init.... telegramBot");
-        Config config = Setup.getSetup().getConfig(Config.class);
+    public static synchronized void start() {
+        try {
+            startBot(Setup.getSetup().getConfig(Config.class));
+        } catch (Exception e) {
+            log.error("Telegram bot start error", e);
+        }
+
+        if (configWatcher == null) {
+            configWatcher = Executors.newSingleThreadScheduledExecutor(r -> {
+                Thread t = new Thread(r, "telegram-bot-config-watcher");
+                t.setDaemon(true);
+                return t;
+            });
+            configWatcher.scheduleWithFixedDelay(Bot::checkConfig, CONFIG_CHECK_SECONDS, CONFIG_CHECK_SECONDS, TimeUnit.SECONDS);
+        }
+    }
+
+    public static synchronized void shutdown() {
+        if (configWatcher != null) {
+            configWatcher.shutdownNow();
+            configWatcher = null;
+        }
+        stopBot();
+        appliedSettings = null;
+    }
+
+    public static synchronized void checkConfig() {
+        try {
+            Config config = Setup.getSetup().getConfig(Config.class);
+            if (config.getConnectionSettings().equals(appliedSettings))
+                return;
+
+            log.info("Telegram bot connection settings changed, restarting");
+            stopBot();
+            startBot(config);
+        } catch (Exception e) {
+            log.error("Telegram bot config check error", e);
+        }
+    }
+
+    private static void startBot(Config config) {
+        appliedSettings = config.getConnectionSettings();
+
         if (!config.isBotStart()) {
-            log.info("Skipping telegramBot start.");
+            log.info("Telegram bot is disabled (telegram:botStart)");
             return;
         }
-        try {
-            instance = init();
-        } catch (Throwable t) {
-            log.error("telegramBot start ERROR", t);
+
+        int startOffset = config.getToken().equals(savedToken) ? savedOffset : 0;
+
+        Bot bot = new Bot(new TelegramApi(config, buildTelegramUrl(config)), config.getToken(), startOffset);
+        log.info("Starting telegram bot, proxy: " + config.getProxyType() + ":" + config.getProxyHost() + ":" + config.getProxyPort());
+        bot.startPolling();
+        instance = bot;
+    }
+
+    private static void stopBot() {
+        Bot bot = instance;
+        instance = null;
+        if (bot != null) {
+            bot.stopPolling();
+            savedToken = bot.token;
+            savedOffset = bot.offset;
         }
     }
 
-    private static Bot init() throws Exception {
+    private void startPolling() {
+        running = true;
+        pollingThread = new Thread(this::pollLoop, "telegram-bot-polling");
+        pollingThread.setDaemon(true);
+        pollingThread.start();
+        log.info("Telegram bot polling started");
+    }
 
-        // trying to stop the old one
+    private void stopPolling() {
+        running = false;
+        pollingThread.interrupt();
+        api.close();
         try {
-            if (botSession != null) {
-                botSession.stop();
-                botSession = null;
-            }
-        } catch (Exception e) {
-            log.error("Catch exception", e);
+            pollingThread.join(STOP_WAIT_MILLIS);
+        } catch (InterruptedException e) {
+            Thread.currentThread().interrupt();
         }
+        log.info("Telegram bot polling stopped");
+    }
 
-        TelegramBotsApi botapi = new TelegramBotsApi(DefaultBotSession.class);
-        DefaultBotOptions botOptions = new DefaultBotOptions();
-        Config config = Setup.getSetup().getConfig(Config.class);
-        if (Utils.notBlankString(config.getBotUrl())) {
-            botOptions.setBaseUrl(config.getBotUrl());
-        }
-        if (config.getProxyHost() != null) {
-            botOptions.setProxyHost(config.getProxyHost());
-            botOptions.setProxyPort(Utils.parseInt(config.getProxyPort(), -1));
-            DefaultBotOptions.ProxyType type = DefaultBotOptions.ProxyType.NO_PROXY;
-            if (config.getProxyType().toUpperCase().equals("SOCKS5")) {
-                type = DefaultBotOptions.ProxyType.SOCKS5;
-            } else if (config.getProxyType().toUpperCase().equals("HTTP")) {
-                type = DefaultBotOptions.ProxyType.HTTP;
-            }
-            botOptions.setProxyType(type);
+    private void pollLoop() {
+        boolean webhookDeleted = false;
+        int errors = 0;
 
-        }
-
-        Bot bot = new Bot(botOptions);
-        for (int i = 0; i < 3; i++) {
+        while (running) {
             try {
-                log.info("try start botSession... on " + config.getProxyType() + ":" + config.getProxyHost() + ":" + config.getProxyPort());
-                botSession = botapi.registerBot(bot);
-                log.info("botSession=" + botSession);
-                break;
-            } catch (TelegramApiException e) {
-                log.error("Error start telegram bot", e);
-            }
-        }
-        return bot;
-    }
+                if (!webhookDeleted) {
+                    api.execute(new DeleteWebhook());
+                    webhookDeleted = true;
+                }
 
-    private Bot(DefaultBotOptions botOptions) {
-        super(botOptions);
-    }
+                GetUpdates getUpdates = GetUpdates.builder()
+                        .offset(offset)
+                        .limit(UPDATES_LIMIT)
+                        .timeout(TelegramApi.POLLING_TIMEOUT)
+                        .build();
 
-    @Override
-    public String getBotUsername() {
-        Config config = Setup.getSetup().getConfig(Config.class);
-        return config.getUserName();
-    }
+                List<Update> updates = api.execute(getUpdates);
+                errors = 0;
 
-    @Override
-    public String getBotToken() {
-        Config config = Setup.getSetup().getConfig(Config.class);
-        return config.getToken();
-    }
+                for (Update update : updates) {
+                    if (!running)
+                        break;
+                    offset = Math.max(offset, update.getUpdateId() + 1);
+                    consume(update);
+                }
+            } catch (Exception e) {
+                if (!running)
+                    break;
 
-    @Override
-    public void onUpdateReceived(Update e) {
-        // This will be what is executed when a private message is received.
-        if (e.getMessage().isUserMessage() && e.hasMessage() && e.getMessage().hasText()) {
-            Config config = Setup.getSetup().getConfig(Config.class);
-            Message msg = e.getMessage();
-            String text = msg.getText().toLowerCase();
-            String chatId = Long.toString(msg.getChatId());
-
-            log.debug("Message: {}", text);
-
-            if (text.equals("/start")) {
-                sendMessage(chatId, config.getMsgDefaultAnswer());
-                return;
-            }
-            if (text.equals("/login")) {
-                userMap.put(chatId, new UserData());
-                sendMessage(chatId, config.getMsgAskLogin());
-                return;
-            }
-            if (text.equals("/getid")) {
-                userMap.put(chatId, null);
-                sendMessage(chatId, "Your telegramId=" + chatId);
-                return;
-            }
-            if (text.equals("/help")) {
-                userMap.put(chatId, null);
-                sendMessage(chatId, config.getMsgUrlHelp());
-                return;
-            }
-
-            UserData userData = userMap.get(chatId);
-            if (userData != null) {
-                if (userData.login == null) {
-                    // waiting for input login
-                    userData.login = text;
-                    sendMessage(chatId, config.getMsgAskPassword());
-                } else {
-                    User user = UserCache.getUser(userData.login);
-                    if (user == null || !UserCache.password(user.getId()).equals(text)) {
-                        sendMessage(chatId, config.getMsgWrongPassword());
-                        userMap.put(chatId, new UserData());
-                        sendMessage(chatId, config.getMsgAskLogin());
-                        return;
-                    }
-                    // Save in user param
-                    Connection con = Setup.getSetup().getDBConnectionFromPool();
-                    try {
-                        ParamValueDAO paramDAO = new ParamValueDAO(con);
-                        paramDAO.updateParamText(user.getId(), config.getUserParamId(), chatId);
-                        con.commit();
-                        userMap.put(chatId, null);
-                        sendMessage(chatId, config.getMsgLinkChange());
-                    } catch (Exception ex) {
-                        log.error("Error storing subscription in Telegram ", ex);
-                    } finally {
-                        SQLUtils.closeConnection(con);
-                    }
+                errors++;
+                long delay = Math.min(MAX_ERROR_DELAY_SECONDS, 1L << Math.min(errors, 6));
+                log.error("Error getting telegram updates, retry in " + delay + "s", e);
+                try {
+                    Thread.sleep(delay * 1000);
+                } catch (InterruptedException ie) {
+                    break;
                 }
             }
         }
     }
 
-    void sendMessage(String chatId, String text) {
-        SendMessage message = SendMessage.builder()
-                .chatId(chatId)
-                .text(text)
+    /**
+     * Builds Bot API server address.
+     * Priority:
+     * <ol>
+     * <li>{@code telegram:botUrlHost}, {@code telegram:botUrlSchema} (default {@code https}), {@code telegram:botUrlPort} (default by schema);</li>
+     * <li>{@code telegram:botUrl} - legacy, only scheme, host and port are taken, a path is ignored with a warning;</li>
+     * <li>default {@code https://api.telegram.org:443}.</li>
+     * </ol>
+     */
+    @VisibleForTesting
+    static TelegramUrl buildTelegramUrl(Config config) {
+        if (Utils.notBlankString(config.getBotUrlHost()))
+            return telegramUrl(config.getBotUrlSchema(), config.getBotUrlHost().trim(), config.getBotUrlPort());
+
+        String botUrl = config.getBotUrl();
+        if (Utils.isBlankString(botUrl))
+            return TelegramUrl.DEFAULT_URL;
+
+        URI uri = URI.create(botUrl.trim());
+
+        if (Utils.notBlankString(uri.getPath()) && !"/".equals(uri.getPath()) && !"/bot".equals(uri.getPath()))
+            log.warn("Path '{}' in telegram:botUrl is ignored, use telegram:botUrlSchema, telegram:botUrlHost, telegram:botUrlPort", uri.getPath());
+
+        return telegramUrl(uri.getScheme(), uri.getHost(), uri.getPort());
+    }
+
+    private static TelegramUrl telegramUrl(String schema, String host, int port) {
+        if (Utils.isBlankString(schema))
+            schema = "https";
+        schema = schema.trim().toLowerCase();
+
+        if (port <= 0)
+            port = "http".equals(schema) ? 80 : 443;
+
+        log.info("Telegram Bot API URL: {}://{}:{}", schema, host, port);
+
+        return TelegramUrl.builder()
+                .schema(schema)
+                .host(host)
+                .port(port)
                 .build();
+    }
+
+    @VisibleForTesting
+    void consume(Update update) {
         try {
-            execute(message);
-        } catch (TelegramApiException e) {
-            log.error("Message was not sent ", e);
+            processUpdate(update);
+        } catch (Exception e) {
+            log.error("Error processing telegram update", e);
         }
+    }
+
+    private void processUpdate(Update update) {
+        if (!update.hasMessage())
+            return;
+
+        Message msg = update.getMessage();
+        if (!msg.isUserMessage() || !msg.hasText())
+            return;
+
+        Config config = Setup.getSetup().getConfig(Config.class);
+        String text = msg.getText().trim();
+        String command = text.toLowerCase();
+        String chatId = Long.toString(msg.getChatId());
+
+        log.debug("Message: {}", command);
+
+        if (command.equals("/start")) {
+            sendMessage(chatId, config.getMsgDefaultAnswer());
+            return;
+        }
+        if (command.equals("/login")) {
+            userMap.put(chatId, new UserData());
+            sendMessage(chatId, config.getMsgAskLogin());
+            return;
+        }
+        if (command.equals("/getid")) {
+            userMap.remove(chatId);
+            sendMessage(chatId, "Your telegramId=" + chatId);
+            return;
+        }
+        if (command.equals("/help")) {
+            userMap.remove(chatId);
+            sendMessage(chatId, config.getMsgUrlHelp());
+            return;
+        }
+
+        UserData userData = userMap.get(chatId);
+        if (userData == null)
+            return;
+
+        if (userData.login == null) {
+            userData.login = text;
+            sendMessage(chatId, config.getMsgAskPassword());
+            return;
+        }
+
+        User user = UserCache.getUser(userData.login);
+        if (user == null || !text.equals(UserCache.password(user.getId()))) {
+            sendMessage(chatId, config.getMsgWrongPassword());
+            userMap.put(chatId, new UserData());
+            sendMessage(chatId, config.getMsgAskLogin());
+            return;
+        }
+
+        Connection con = Setup.getSetup().getDBConnectionFromPool();
+        try {
+            ParamValueDAO paramDAO = new ParamValueDAO(con);
+            paramDAO.updateParamText(user.getId(), config.getUserParamId(), chatId);
+            con.commit();
+            userMap.remove(chatId);
+            sendMessage(chatId, config.getMsgLinkChange());
+        } catch (Exception ex) {
+            log.error("Error storing subscription in Telegram ", ex);
+        } finally {
+            SQLUtils.closeConnection(con);
+        }
+    }
+
+    void sendMessage(String chatId, String text) {
+        sendMessage(chatId, text, null);
     }
 
     void sendMessage(String chatId, String text, String parseMode) {
@@ -212,7 +334,7 @@ public class Bot extends TelegramLongPollingBot {
                 .parseMode(parseMode)
                 .build();
         try {
-            execute(message);
+            api.execute(message);
         } catch (TelegramApiException e) {
             log.error("Message was not sent ", e);
         }
@@ -225,5 +347,4 @@ public class Bot extends TelegramLongPollingBot {
             else return c;
         }).collect(Collectors.joining());
     }
-
 }

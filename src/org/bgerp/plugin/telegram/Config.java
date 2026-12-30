@@ -4,6 +4,9 @@ import org.bgerp.app.cfg.ConfigMap;
 import org.bgerp.app.dist.App;
 import org.bgerp.app.exception.BGMessageException;
 
+import java.util.Arrays;
+import java.util.List;
+
 public class Config extends org.bgerp.app.cfg.Config {
 
     private final String token;
@@ -19,6 +22,9 @@ public class Config extends org.bgerp.app.cfg.Config {
     private final String msgDefaultAnswer;
     private final String msgUrlHelp;
     private final String botUrl;
+    private final String botUrlSchema;
+    private final String botUrlHost;
+    private final int botUrlPort;
     private final String proxyHost;
     private final String proxyPort;
     private final String proxyType;
@@ -31,11 +37,14 @@ public class Config extends org.bgerp.app.cfg.Config {
         botStart = config.getSokBoolean(false, validate, "botStart", "bot_start");
 
         token = config.get("token", "");
-        userName = config.getSok("botName", validate,"botName", "bot_name");
+        userName = config.getSok("botName", validate, "botName", "bot_name");
         userParamId = config.getInt("userParamId", -1);
         processParamId = config.getInt("processParamId", -1);
 
         botUrl = config.get("botUrl", "");
+        botUrlSchema = config.get("botUrlSchema", "https");
+        botUrlHost = config.get("botUrlHost", "");
+        botUrlPort = config.getInt("botUrlPort", -1);
         proxyHost = config.get("proxyHost");
         proxyPort = config.get("proxyPort");
         proxyType = config.get("proxyType");
@@ -94,6 +103,22 @@ public class Config extends org.bgerp.app.cfg.Config {
 
     public String getBotUrl() {
         return botUrl;
+    }
+
+    public String getBotUrlSchema() {
+        return botUrlSchema;
+    }
+
+    public String getBotUrlHost() {
+        return botUrlHost;
+    }
+
+    public int getBotUrlPort() {
+        return botUrlPort;
+    }
+
+    public List<Object> getConnectionSettings() {
+        return Arrays.asList(botStart, token, botUrl, botUrlSchema, botUrlHost, botUrlPort, proxyHost, proxyPort, proxyType);
     }
 
     public String getProxyHost() {

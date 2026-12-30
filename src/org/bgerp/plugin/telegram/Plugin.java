@@ -17,7 +17,7 @@ public class Plugin extends ru.bgcrm.plugin.Plugin {
     public void init(Connection con) throws Exception {
         super.init(con);
 
-        Bot.getInstance();
+        Bot.start();
 
         EventProcessor.subscribe((e, conSet) -> {
             new ExpressionObject().toContext(e.getContext());
