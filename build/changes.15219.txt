@@ -1,0 +1,1 @@
+A: Skip missing MAX recipients in process notifications. https://bgerp.org/change/0/doc/plugin/msg/max/#usage

@@ -41,7 +41,7 @@ public class ExpressionObject implements org.bgerp.dao.expression.ExpressionObje
      * Sends a plain text message to a chat
      * @param chatId the chat ID
      * @param text the message
-     * @return true if sent successfully
+     * @return true if sent successfully, false if the chat ID is blank or delivery failed
      */
     public boolean sendMessage(String chatId, String text) {
         return sendMessage(chatId, text, null);
@@ -51,22 +51,39 @@ public class ExpressionObject implements org.bgerp.dao.expression.ExpressionObje
      * Sends a message to a chat with a specific format
      * @param chatId the chat ID
      * @param text the message
-     * @param parseMode the format: {@code null} - plain text, {@code MarkdownV2}, {@code HTML}
-     * @return true if sent successfully
+     * @param parseMode the format: {@code null} - plain text, {@code markdown}, {@code html}
+     * @return true if sent successfully, false if the chat ID is blank or delivery failed
      */
     public boolean sendMessage(String chatId, String text, String parseMode) {
+        if (Utils.isBlankString(chatId))
+            return false;
+
         Bot bot = Bot.getInstance();
         if (bot == null)
             throw new IllegalStateException("MAX bot is not running");
 
-        if (Utils.isBlankString(chatId))
-            throw new IllegalArgumentException("chatId is not defined");
+        log.debug("MAX send message: {}, chatId: {}, parseMode: {}", text, chatId, parseMode);
+        return bot.sendMessage(chatId, text, parseMode);
+    }
 
-        if (chatId != null && !chatId.trim().isEmpty()) {
-            log.debug("MAX send message: {}, chatId: {}, parseMode: {}", text, chatId, parseMode);
-            return bot.sendMessage(chatId, text, parseMode);
-        }
+    /**
+     * Resolves a null recipient in JEXL, where it has no declared type
+     * @param recipient the missing recipient
+     * @param text the message
+     * @return false
+     */
+    public boolean sendMessage(Void recipient, String text) {
+        return false;
+    }
 
+    /**
+     * Resolves a null recipient for formatted messages in JEXL
+     * @param recipient the missing recipient
+     * @param text the message
+     * @param parseMode the format
+     * @return false
+     */
+    public boolean sendMessage(Void recipient, String text, String parseMode) {
         return false;
     }
 
@@ -88,10 +105,11 @@ public class ExpressionObject implements org.bgerp.dao.expression.ExpressionObje
     public boolean sendMessage(Collection<Integer> userIds, String text, String parseMode) {
         Config config = Setup.getSetup().getConfig(Config.class);
 
+        Map<Integer, User> users = UserCache.getUserMap();
         Collection<Integer> activeUserIds = userIds.stream()
-                .map(UserCache::getUser)
-                .filter(user -> user != null && user.getStatus() != User.STATUS_DISABLED)
-                .map(User::getId)
+                // UserCache supplies a placeholder for unknown IDs on get().
+                .filter(users::containsKey)
+                .filter(id -> users.get(id).getStatus() != User.STATUS_DISABLED)
                 .collect(Collectors.toList());
 
         if (activeUserIds.isEmpty())
